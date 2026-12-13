@@ -861,5 +861,20 @@
         applyLanguage(btn.getAttribute("data-lang"));
       });
     });
+
+    // Close slide-in sidebar when clicking outside the menu list
+    const navMenuEl = document.querySelector("#navmenu");
+    const toggleBtnEl = document.querySelector(".mobile-nav-toggle");
+    if (navMenuEl) {
+      navMenuEl.addEventListener("click", function (e) {
+        if (document.body.classList.contains("mobile-nav-active") && e.target === navMenuEl) {
+          document.body.classList.remove("mobile-nav-active");
+          if (toggleBtnEl) {
+            toggleBtnEl.classList.add("bi-list");
+            toggleBtnEl.classList.remove("bi-x");
+          }
+        }
+      });
+    }
   });
 })();
