@@ -16,6 +16,12 @@
       "nav.security": "Keamanan Aplikasi",
       "nav.tutorial": "Tutorial &amp; Panduan",
       "nav.contact": "Kontak",
+      "nav.donate": "Donasi",
+      "donate.title": "Dukung Pengembangan JawaLens",
+      "donate.desc": "Pindai QR Saweria di bawah ini atau buka tautan langsung untuk mendukung riset dan pelestarian Aksara Jawa.",
+      "donate.loading": "Memuat QR Saweria...",
+      "donate.open_link": '<i class="bi bi-box-arrow-up-right me-1"></i> Buka Saweria',
+      "donate.close": "Tutup",
       "nav.download": "Download",
 
       // Hero
@@ -24,6 +30,7 @@
       "hero.desc": "Kenali dan lestarikan warisan budaya Nusantara dengan mudah melalui JawaLens, aplikasi berbasis teknologi Augmented Reality yang mampu melakukan transliterasi aksara Jawa ke Latin secara real-time. Belajar aksara Jawa menjadi lebih interaktif, praktis, dan menyenangkan di era modern.",
       "hero.btn_download": '<i class="bi bi-android2"></i> Download App',
       "hero.btn_news": '<i class="bi bi-newspaper"></i> Liputan Riset USD',
+      "hero.btn_donate": '<i class="bi bi-heart-fill text-danger"></i> Donasi',
       "hero.users_badge": "1.000+ pengguna sudah mencoba aplikasi JawaLens",
       "hero.stat1_t": "Mudah Digunakan",
       "hero.stat1_d": "Intuitif dan praktis",
@@ -412,6 +419,12 @@
       "nav.security": "App Security",
       "nav.tutorial": "Tutorial &amp; Guide",
       "nav.contact": "Contact",
+      "nav.donate": "Donate",
+      "donate.title": "Support JawaLens Development",
+      "donate.desc": "Scan the Saweria QR below or open the direct link to support Javanese script research and preservation.",
+      "donate.loading": "Loading Saweria QR...",
+      "donate.open_link": '<i class="bi bi-box-arrow-up-right me-1"></i> Open Saweria',
+      "donate.close": "Close",
       "nav.download": "Download",
 
       // Hero
@@ -420,6 +433,7 @@
       "hero.desc": "Discover and preserve Indonesian cultural heritage effortlessly with JawaLens—an Augmented Reality application that transliterates Javanese script (Aksara Jawa) into Latin characters in real time. Learning traditional script is now interactive, practical, and engaging.",
       "hero.btn_download": '<i class="bi bi-android2"></i> Download App',
       "hero.btn_news": '<i class="bi bi-newspaper"></i> USD Research Feature',
+      "hero.btn_donate": '<i class="bi bi-heart-fill text-danger"></i> Donate',
       "hero.users_badge": "1,000+ users have already tried the JawaLens app",
       "hero.stat1_t": "Easy to Use",
       "hero.stat1_d": "Intuitive &amp; practical",
@@ -877,4 +891,52 @@
       });
     }
   });
+})();
+
+// Saweria Donation Modal Controller
+(function () {
+  function initDonateModal() {
+    var backdrop = document.getElementById('jlDonateBackdrop');
+    if (!backdrop) return;
+    var closeBtn = document.getElementById('jlDonateClose');
+    var cancelBtn = document.getElementById('jlDonateCancel');
+    var frame = document.getElementById('jlDonateFrame');
+    var spinner = document.getElementById('jlDonateSpinner');
+
+    function openModal() {
+      if (frame && !frame.getAttribute('src')) {
+        frame.addEventListener('load', function () {
+          if (spinner) spinner.style.display = 'none';
+        }, { once: true });
+        frame.setAttribute('src', frame.getAttribute('data-src'));
+      }
+      backdrop.classList.add('show');
+      backdrop.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+      backdrop.classList.remove('show');
+      backdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('.jl-donate-trigger').forEach(function (btn) {
+      btn.addEventListener('click', openModal);
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && backdrop.classList.contains('show')) {
+        closeModal();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDonateModal);
+  } else {
+    initDonateModal();
+  }
 })();

@@ -688,3 +688,118 @@ button.mobile-nav-toggle {
   border: 0;
   padding: 0;
 }
+
+/* Saweria Donation Modal & Footer Trigger */
+.footer-donate-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.footer-donate-btn:hover {
+  color: var(--accent-color);
+}
+
+.jl-donate-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(15, 10, 10, 0.65);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.jl-donate-backdrop.show {
+  display: flex;
+}
+
+.jl-donate-card {
+  width: 100%;
+  max-width: 390px;
+  background: var(--surface-color, #ffffff);
+  color: var(--default-color, #2d2522);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(125, 20, 24, 0.14);
+}
+
+[data-theme="dark"] .jl-donate-card {
+  background: #1f1b1a;
+  color: #f4ece8;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.jl-donate-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.jl-donate-close {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-size: 18px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.jl-donate-close:hover {
+  background: rgba(125, 20, 24, 0.1);
+}
+
+.jl-donate-desc {
+  font-size: 13px;
+  opacity: 0.85;
+  margin-bottom: 14px;
+}
+
+.jl-donate-frame-wrap {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #7d1418;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jl-donate-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.jl-donate-spinner {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.jl-donate-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
