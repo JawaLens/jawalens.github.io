@@ -1,0 +1,128 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  keywords: string;
+  canonical: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  bodyClass?: string;
+  activePage?: 'home' | 'haki' | 'keamanan' | 'tutorial';
+}
+
+const {
+  title,
+  description,
+  keywords,
+  canonical,
+  ogTitle = title,
+  ogDescription = description,
+  bodyClass = 'index-page',
+  activePage = 'home',
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="keywords" content={keywords} />
+  <meta name="author" content="JawaLens Team" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#7d1418" />
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="JawaLens" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:title" content={ogTitle} />
+  <meta property="og:description" content={ogDescription} />
+  <meta property="og:image" content="https://jawalens.github.io/assets/img/logo.webp" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:type" content="website" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={ogTitle} />
+  <meta name="twitter:description" content={ogDescription} />
+  <meta name="twitter:image" content="https://jawalens.github.io/assets/img/logo.webp" />
+  <meta name="twitter:url" content={canonical} />
+
+  <!-- Favicons -->
+  <link href="/assets/img/favicon.webp" rel="icon" />
+  <link href="/assets/img/apple-touch-icon.webp" rel="apple-touch-icon" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Vendor CSS -->
+  <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
+  <link href="/assets/vendor/aos/aos.css" rel="stylesheet" />
+  <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" />
+  <link href="/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" />
+
+  <!-- Main CSS -->
+  <link href="/assets/css/main.css" rel="stylesheet" />
+  <link href="/assets/css/jawalens-refresh.css" rel="stylesheet" />
+  <link href="/assets/css/jawalens-theme.css" rel="stylesheet" />
+
+  <script is:inline>
+    (function () {
+      var t = localStorage.getItem('jawalens_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <slot name="head" />
+</head>
+
+<body class={bodyClass}>
+  <Header activePage={activePage} />
+
+  <main class="main">
+    <slot />
+  </main>
+
+  <Footer />
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+    <i class="bi bi-arrow-up-short"></i>
+  </a>
+
+  <!-- Vendor JS -->
+  <script is:inline src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script is:inline src="/assets/vendor/aos/aos.js"></script>
+  <script is:inline src="/assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script is:inline src="/assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script is:inline src="/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+
+  <!-- Main JS -->
+  <script is:inline src="/assets/js/main.js"></script>
+  <script is:inline src="/assets/js/jawalens-i18n-theme.js"></script>
+
+  <slot name="scripts" />
+
+  <!-- Google tag (gtag.js) -->
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-CTD34VXVMR"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-CTD34VXVMR');
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+---
+interface Props {
+  activePage?: 'home' | 'haki' | 'keamanan' | 'tutorial';
+}
+const { activePage = 'home' } = Astro.props;
+const isHome = activePage === 'home';
+const isSub = !isHome;
+---
+
+<header id="header" class="header d-flex align-items-center fixed-top">
+  <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+    <a href="/" class="logo d-flex align-items-center me-auto me-xl-0">
+      <img src="/assets/img/logo.webp" style="border-radius: 50%;" alt="Logo JawaLens" />
+      <h1 class="sitename">JawaLens</h1>
+    </a>
+
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a href={isHome ? '#beranda' : '/#beranda'} class={isHome ? 'active' : ''} data-i18n="nav.home">Beranda</a></li>
+        <li><a href={isHome ? '#tentang' : '/#tentang'} data-i18n="nav.about">Tentang</a></li>
+        <li><a href={isHome ? '#fitur' : '/#fitur'} data-i18n="nav.features">Fitur</a></li>
+        <li><a href={isHome ? '#aplikasi' : '/#aplikasi'} data-i18n="nav.app">Aplikasi</a></li>
+        <li><a href={isHome ? '#tim' : '/#tim'} data-i18n="nav.team">Tim</a></li>
+        <li><a href={isHome ? '#testimonials' : '/#testimonials'} data-i18n="nav.testimonials">Testimoni</a></li>
+        <li><a href={isHome ? '#faq' : '/#faq'} data-i18n="nav.faq">FAQ</a></li>
+        <li class="dropdown">
+          <a href="#" class={isSub ? 'active' : ''}>
+            <span data-i18n="nav.more">Lainnya</span>
+            <i class="bi bi-chevron-down toggle-dropdown"></i>
+          </a>
+          <ul>
+            <li><a href="/haki/" class={activePage === 'haki' ? 'active' : ''} data-i18n="nav.haki">Sertifikasi HAKI</a></li>
+            <li><a href="/keamanan/" class={activePage === 'keamanan' ? 'active' : ''} data-i18n="nav.security">Keamanan Aplikasi</a></li>
+            <li><a href="/tutorial/" class={activePage === 'tutorial' ? 'active' : ''} data-i18n="nav.tutorial">Tutorial &amp; Panduan</a></li>
+          </ul>
+        </li>
+        <li><a href={isHome ? '#contact' : '/#contact'} data-i18n="nav.contact">Kontak</a></li>
+      </ul>
+      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+    </nav>
+
+    <div class="jl-header-actions">
+      <div class="jl-lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" class="jl-lang-btn active" data-lang="id">ID</button>
+        <button type="button" class="jl-lang-btn" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="jl-theme-btn" aria-label="Switch to Dark Mode" title="Mode Gelap / Dark Mode">
+        <i class="bi bi-moon-stars-fill"></i>
+      </button>
+      <a class="btn-getstarted" href="https://s.id/jawalens" target="_blank" rel="noopener">
+        <i class="bi bi-android2"></i>
+        <span data-i18n="nav.download">Download</span>
+      </a>
+    </div>
+
+  </div>
+</header>

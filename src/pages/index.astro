@@ -1,40 +1,18 @@
-<!DOCTYPE html>
-<html lang="id">
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
 
-<head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>JawaLens — Aplikasi AR Transliterasi Aksara Jawa Real-Time</title>
-  <meta name="description"
-    content="JawaLens adalah aplikasi Augmented Reality (AR) untuk transliterasi aksara Jawa ke aksara Latin secara real-time. Dikembangkan bersama Universitas Sanata Dharma.">
-  <meta name="keywords"
-    content="JawaLens, Augmented Reality, AR, aksara Jawa, transliterasi aksara Jawa, belajar aksara Jawa, aplikasi Android, Universitas Sanata Dharma">
-  <meta name="author" content="JawaLens Team">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://jawalens.github.io/">
-  <meta name="theme-color" content="#7d1418">
-
-  <!-- Open Graph Meta Tags -->
-  <meta property="og:site_name" content="JawaLens">
-  <meta property="og:locale" content="id_ID">
-  <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="JawaLens — Aplikasi AR Transliterasi Aksara Jawa">
-  <meta property="og:description"
-    content="Kenali dan lestarikan warisan budaya Nusantara dengan JawaLens, aplikasi Augmented Reality transliterasi aksara Jawa ke Latin secara real-time.">
-  <meta property="og:image" content="https://jawalens.github.io/assets/img/logo.webp">
-  <meta property="og:url" content="https://jawalens.github.io/">
-  <meta property="og:type" content="website">
-
-  <!-- Twitter Cards Meta Tags -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="JawaLens — Aplikasi AR Transliterasi Aksara Jawa">
-  <meta name="twitter:description"
-    content="Aplikasi Augmented Reality untuk transliterasi aksara Jawa ke Latin secara real-time di perangkat Android.">
-  <meta name="twitter:image" content="https://jawalens.github.io/assets/img/logo.webp">
-  <meta name="twitter:url" content="https://jawalens.github.io/">
-
-  <!-- Structured Data (JSON-LD) -->
-  <script type="application/ld+json">
+<BaseLayout
+  title="JawaLens — Aplikasi AR Transliterasi Aksara Jawa Real-Time"
+  description="JawaLens adalah aplikasi Augmented Reality (AR) untuk transliterasi aksara Jawa ke aksara Latin secara real-time. Dikembangkan bersama Universitas Sanata Dharma."
+  keywords="JawaLens, Augmented Reality, AR, aksara Jawa, transliterasi aksara Jawa, belajar aksara Jawa, aplikasi Android, Universitas Sanata Dharma"
+  canonical="https://jawalens.github.io/"
+  ogTitle="JawaLens — Aplikasi AR Transliterasi Aksara Jawa"
+  bodyClass="index-page"
+  activePage="home"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -60,91 +38,9 @@
     }
   }
   </script>
+  </Fragment>
 
-  <!-- Favicons -->
-  <link href="./assets/img/favicon.webp" rel="icon">
-  <link href="./assets/img/apple-touch-icon.webp" rel="apple-touch-icon">
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-    rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="./assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="./assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="./assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="./assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="./assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Main CSS Files -->
-  <link href="./assets/css/main.css" rel="stylesheet">
-  <link href="./assets/css/jawalens-refresh.css" rel="stylesheet">
-  <link href="./assets/css/jawalens-theme.css" rel="stylesheet">
-  <script>
-    (function () {
-      var t = localStorage.getItem('jawalens_theme') || 'light';
-      document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
-</head>
-
-<body class="index-page">
-
-  <header id="header" class="header d-flex align-items-center fixed-top">
-    <div
-      class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
-
-      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
-        <img src="./assets/img/logo.webp" style="border-radius: 50%;" alt="Logo JawaLens">
-        <h1 class="sitename">JawaLens</h1>
-      </a>
-
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="#beranda" class="active" data-i18n="nav.home">Beranda</a></li>
-          <li><a href="#tentang" data-i18n="nav.about">Tentang</a></li>
-          <li><a href="#fitur" data-i18n="nav.features">Fitur</a></li>
-          <li><a href="#aplikasi" data-i18n="nav.app">Aplikasi</a></li>
-          <li><a href="#tim" data-i18n="nav.team">Tim</a></li>
-          <li><a href="#testimonials" data-i18n="nav.testimonials">Testimoni</a></li>
-          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
-          <li class="dropdown">
-            <a href="#"><span data-i18n="nav.more">Lainnya</span>
-              <i class="bi bi-chevron-down toggle-dropdown"></i>
-            </a>
-            <ul>
-              <li><a href="./haki.html" data-i18n="nav.haki">Sertifikasi HAKI</a></li>
-              <li><a href="./keamanan.html" data-i18n="nav.security">Keamanan Aplikasi</a></li>
-              <li><a href="./tutorial.html" data-i18n="nav.tutorial">Tutorial &amp; Panduan</a></li>
-            </ul>
-          </li>
-          <li><a href="#contact" data-i18n="nav.contact">Kontak</a></li>
-        </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-      </nav>
-      <div class="jl-header-actions">
-        <div class="jl-lang-switch" role="group" aria-label="Language Switcher">
-          <button type="button" class="jl-lang-btn active" data-lang="id">ID</button>
-          <button type="button" class="jl-lang-btn" data-lang="en">EN</button>
-        </div>
-        <button type="button" class="jl-theme-btn" aria-label="Switch to Dark Mode" title="Mode Gelap / Dark Mode">
-          <i class="bi bi-moon-stars-fill"></i>
-        </button>
-        <a class="btn-getstarted" href="https://s.id/jawalens" target="_blank" rel="noopener">
-          <i class="bi bi-android2"></i>
-          <span data-i18n="nav.download">Download</span>
-        </a>
-      </div>
-
-    </div>
-  </header>
-
-  <main class="main">
-
-    <!-- Hero Section -->
+  <!-- Hero Section -->
     <section id="beranda" class="hero section">
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -186,7 +82,7 @@
 
           <div class="col-lg-6">
             <div class="hero-image" data-aos="zoom-out" data-aos-delay="300">
-              <img src="./assets/img/illustration-1.webp" alt="Ilustrasi JawaLens AR" class="img-fluid">
+              <img src="/assets/img/illustration-1.webp" alt="Ilustrasi JawaLens AR" class="img-fluid">
 
               <div class="customers-badge">
                 <div class="customer-avatars d-flex align-items-center">
@@ -297,7 +193,7 @@
               <div class="row gy-4">
                 <div class="col-lg-6">
                   <div class="profile d-flex align-items-center gap-3">
-                    <img src="./assets/img/ceo.webp" alt="Prof. Dr. Ir. Anastasia Rita Widiarti" class="profile-image">
+                    <img src="/assets/img/ceo.webp" alt="Prof. Dr. Ir. Anastasia Rita Widiarti" class="profile-image">
                     <div>
                       <h4 class="profile-name">Prof. Dr. Ir. Anastasia Rita Widiarti</h4>
                       <p class="profile-position">Founder &amp; CEO</p>
@@ -322,7 +218,7 @@
           <div class="col-xl-6" data-aos="fade-up" data-aos-delay="300">
             <div class="image-wrapper">
               <div class="images position-relative" data-aos="zoom-out" data-aos-delay="400">
-                <img src="./assets/img/tim.webp" alt="Team JawaLens" class="img-fluid main-image rounded-4 shadow-lg">
+                <img src="/assets/img/tim.webp" alt="Team JawaLens" class="img-fluid main-image rounded-4 shadow-lg">
               </div>
               <div class="experience-badge floating">
                 <h3 data-i18n="about.exp_years">2+ <span>Tahun</span></h3>
@@ -411,7 +307,7 @@
                 </ul>
               </div>
               <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="./assets/img/features-illustration-1.webp" alt="Fitur JawaLens" class="img-fluid">
+                <img src="/assets/img/features-illustration-1.webp" alt="Fitur JawaLens" class="img-fluid">
               </div>
             </div>
           </div><!-- End tab content item -->
@@ -446,7 +342,7 @@
                 </ul>
               </div>
               <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="./assets/img/features-illustration-2.webp" alt="Cara Penggunaan JawaLens" class="img-fluid">
+                <img src="/assets/img/features-illustration-2.webp" alt="Cara Penggunaan JawaLens" class="img-fluid">
               </div>
             </div>
           </div><!-- End tab content item -->
@@ -482,14 +378,14 @@
                   2. Atau tekan tombol kembali di kiri bawah layar untuk kembali ke menu utama, lalu klik "Play" lagi.
                 </p>
                 <div class="mt-2">
-                  <a href="./tutorial.html" class="btn btn-sm btn-outline-cultural rounded-pill px-3"
+                  <a href="/tutorial/" class="btn btn-sm btn-outline-cultural rounded-pill px-3"
                     data-i18n="feat.t3_btn">
                     <i class="bi bi-journal-text me-1"></i> Baca Panduan Lengkap
                   </a>
                 </div>
               </div>
               <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="./assets/img/features-illustration-3.webp" alt="Tips dan Trik JawaLens" class="img-fluid">
+                <img src="/assets/img/features-illustration-3.webp" alt="Tips dan Trik JawaLens" class="img-fluid">
               </div>
             </div>
           </div><!-- End tab content item -->
@@ -510,7 +406,7 @@
           <div class="col-xl-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
             <div class="feature-box orange">
               <i class="bi bi-award"></i>
-              <h4><a href="./haki.html" data-i18n="nav.haki">Sertifikasi HAKI</a></h4>
+              <h4><a href="/haki/" data-i18n="nav.haki">Sertifikasi HAKI</a></h4>
               <p data-i18n="fc.c1_d">Telah memperoleh pengakuan resmi melalui sertifikasi HAKI untuk menjamin keaslian
                 dan perlindungan hak cipta.</p>
             </div>
@@ -537,7 +433,7 @@
           <div class="col-xl-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
             <div class="feature-box red">
               <i class="bi bi-shield-check"></i>
-              <h4><a href="./keamanan.html" data-i18n="fc.c4_t">Aman Digunakan</a></h4>
+              <h4><a href="/keamanan/" data-i18n="fc.c4_t">Aman Digunakan</a></h4>
               <p data-i18n="fc.c4_d">Telah melalui pengujian pemindaian malware melalui VirusTotal dan Jotti's Malware
                 Scan.</p>
             </div>
@@ -599,7 +495,7 @@
 
           <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="200">
             <div class="phone-mockup text-center">
-              <img src="./assets/img/apps.webp" alt="Tampilan Aplikasi JawaLens" class="img-fluid">
+              <img src="/assets/img/apps.webp" alt="Tampilan Aplikasi JawaLens" class="img-fluid">
             </div>
           </div>
 
@@ -671,7 +567,7 @@
           <div class="col-lg-4 col-md-6">
             <div class="team-card is-ceo">
               <div class="team-card-top">
-                <img src="./assets/img/ceo.webp" alt="Prof. Dr. Ir. Anastasia Rita Widiarti" class="team-avatar-img">
+                <img src="/assets/img/ceo.webp" alt="Prof. Dr. Ir. Anastasia Rita Widiarti" class="team-avatar-img">
                 <div>
                   <span class="team-role-pill">Founder &amp; CEO</span>
                   <h4 class="team-name">Prof. Dr. Ir. Anastasia Rita Widiarti</h4>
@@ -688,7 +584,7 @@
           <div class="col-lg-4 col-md-6">
             <div class="team-card">
               <div class="team-card-top">
-                <img src="./assets/img/co-counder.webp" alt="Dr. Fransisca Tjandrasih Adji, M.Hum."
+                <img src="/assets/img/co-counder.webp" alt="Dr. Fransisca Tjandrasih Adji, M.Hum."
                   class="team-avatar-img">
                 <div>
                   <span class="team-role-pill gold">Co-Founder &amp; CSO</span>
@@ -706,7 +602,7 @@
           <div class="col-lg-4 col-md-6">
             <div class="team-card">
               <div class="team-card-top">
-                <img src="./assets/img/co-counder-and-cto-1.webp" alt="Prita Haryani, S.Pd., M.Eng."
+                <img src="/assets/img/co-counder-and-cto-1.webp" alt="Prita Haryani, S.Pd., M.Eng."
                   class="team-avatar-img">
                 <div>
                   <span class="team-role-pill">Co-Founder &amp; CTO</span>
@@ -724,7 +620,7 @@
           <div class="col-lg-4 col-md-6">
             <div class="team-card">
               <div class="team-card-top">
-                <img src="./assets/img/co-counder-and-cpo-1.webp" alt="Yulius Agung Trisnanto, S.Kom."
+                <img src="/assets/img/co-counder-and-cpo-1.webp" alt="Yulius Agung Trisnanto, S.Kom."
                   class="team-avatar-img">
                 <div>
                   <span class="team-role-pill">Co-Founder &amp; CPO</span>
@@ -742,7 +638,7 @@
           <div class="col-lg-4 col-md-6">
             <div class="team-card">
               <div class="team-card-top">
-                <img src="./assets/img/co-counder-and-cpo-2.webp" alt="FX. Bima Yudha Pratama, S.Kom."
+                <img src="/assets/img/co-counder-and-cpo-2.webp" alt="FX. Bima Yudha Pratama, S.Kom."
                   class="team-avatar-img">
                 <div>
                   <span class="team-role-pill">Co-Founder &amp; CPO</span>
@@ -762,7 +658,7 @@
           <div class="col-lg-4 col-md-6">
             <div class="team-card">
               <div class="team-card-top">
-                <img src="./assets/img/co-counder-and-coo.webp" alt="Maria Dena Haruminanta" class="team-avatar-img">
+                <img src="/assets/img/co-counder-and-coo.webp" alt="Maria Dena Haruminanta" class="team-avatar-img">
                 <div>
                   <span class="team-role-pill gold">Co-Founder &amp; COO</span>
                   <h4 class="team-name">Maria Dena Haruminanta</h4>
@@ -779,7 +675,7 @@
           <div class="col-lg-4 col-md-6">
             <div class="team-card">
               <div class="team-card-top">
-                <img src="./assets/img/assistant-cpo.webp" alt="Gerardus Kristha Bayu Indraputra, S.Kom."
+                <img src="/assets/img/assistant-cpo.webp" alt="Gerardus Kristha Bayu Indraputra, S.Kom."
                   class="team-avatar-img">
                 <div>
                   <span class="team-role-pill">Assistant CPO</span>
@@ -807,7 +703,7 @@
           <div class="col-lg-3 col-md-6">
             <div class="team-card">
               <div class="team-card-top">
-                <img src="./assets/img/execution-team.webp" alt="Susilawati Endah Peni Adji, M.Hum."
+                <img src="/assets/img/execution-team.webp" alt="Susilawati Endah Peni Adji, M.Hum."
                   class="team-avatar-img">
                 <div>
                   <span class="team-role-pill gold">Execution Team</span>
@@ -826,7 +722,7 @@
           <div class="col-lg-3 col-md-6">
             <div class="team-card">
               <div class="team-card-top">
-                <img src="./assets/img/field-facilitator-1.webp" alt="Eko Hari Parmadi, S.Si., M.Kom."
+                <img src="/assets/img/field-facilitator-1.webp" alt="Eko Hari Parmadi, S.Si., M.Kom."
                   class="team-avatar-img">
                 <div>
                   <span class="team-role-pill">Field Facilitator</span>
@@ -845,7 +741,7 @@
           <div class="col-lg-3 col-md-6">
             <div class="team-card">
               <div class="team-card-top">
-                <img src="./assets/img/field-facilitator-2.webp" alt="Ir. Henricus Agung Hernawan, S.T., M.Kom."
+                <img src="/assets/img/field-facilitator-2.webp" alt="Ir. Henricus Agung Hernawan, S.T., M.Kom."
                   class="team-avatar-img">
                 <div>
                   <span class="team-role-pill">Field Facilitator</span>
@@ -864,7 +760,7 @@
           <div class="col-lg-3 col-md-6">
             <div class="team-card">
               <div class="team-card-top">
-                <img src="./assets/img/field-facilitator-3.webp" alt="Dr. Alb. Agung Hadhiatma, M.T."
+                <img src="/assets/img/field-facilitator-3.webp" alt="Dr. Alb. Agung Hadhiatma, M.T."
                   class="team-avatar-img">
                 <div>
                   <span class="team-role-pill">Field Facilitator</span>
@@ -1349,8 +1245,6 @@
 
     </section><!-- /Contact Section -->
 
-  </main>
-
   <!-- Custom Non-Native Confirmation Modal -->
   <div id="jlModalBackdrop" class="jl-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="jlModalTitle">
     <div class="jl-modal-card">
@@ -1375,48 +1269,8 @@
     </div>
   </div>
 
-  <footer id="footer" class="footer">
-    <div class="container text-center">
-      <div class="footer-links-row">
-        <a href="#beranda" data-i18n="nav.home">Beranda</a>
-        <a href="#tentang" data-i18n="nav.about">Tentang</a>
-        <a href="#fitur" data-i18n="nav.features">Fitur</a>
-        <a href="#tim" data-i18n="footer.team">Tim JawaLens</a>
-        <a href="./haki.html" data-i18n="nav.haki">Sertifikasi HAKI</a>
-        <a href="./keamanan.html" data-i18n="footer.security">Keamanan</a>
-        <a href="./tutorial.html" data-i18n="footer.tutorial">Tutorial</a>
-        <a href="https://www.instagram.com/jawalens_/" target="_blank" rel="noopener"><i
-            class="bi bi-instagram me-1"></i>@jawalens_</a>
-        <a href="https://www.instagram.com/pktc.usd/" target="_blank" rel="noopener"><i
-            class="bi bi-instagram me-1"></i>@pktc.usd</a>
-      </div>
-      <div class="copyright mt-2">
-        <p class="mb-1">© <span>Copyright</span> <strong class="px-1 sitename">JawaLens</strong> <span>All Rights
-            Reserved</span></p>
-        <div class="credits" data-i18n="footer.credits">
-          Dikembangkan bersama Universitas Sanata Dharma
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
-      class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="./assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="./assets/vendor/aos/aos.js"></script>
-  <script src="./assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="./assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="./assets/vendor/purecounter/purecounter_vanilla.js"></script>
-
-  <!-- Main JS File -->
-  <script src="./assets/js/main.js"></script>
-  <script src="./assets/js/jawalens-i18n-theme.js"></script>
-
-  <!-- Custom Contact Modal Handler -->
-  <script>
+  <Fragment slot="scripts">
+    <script is:inline>
     (function () {
       const form = document.getElementById('jawalensContactForm');
       const loadingEl = document.getElementById('contactLoading');
@@ -1475,17 +1329,5 @@
       }
     })();
   </script>
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CTD34VXVMR"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-CTD34VXVMR');
-  </script>
-
-</body>
-
-</html>
+  </Fragment>
+</BaseLayout>

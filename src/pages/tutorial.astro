@@ -1,45 +1,17 @@
-<!DOCTYPE html>
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
 
-<html lang="id">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Tutorial Instalasi &amp; Troubleshooting — JawaLens</title>
-<meta content="Panduan lengkap cara mengunduh, menginstal, menggunakan aplikasi JawaLens, serta solusi mengatasi error AR dan Google Play Services for AR." name="description"/>
-<meta content="JawaLens, tutorial instalasi JawaLens, troubleshooting ARCore, cara install JawaLens, panduan AR aksara Jawa" name="keywords"/>
-<meta content="JawaLens Team" name="author"/>
-<meta content="index, follow" name="robots"/>
-<link href="https://jawalens.github.io/tutorial.html" rel="canonical"/>
-<meta content="#7d1418" name="theme-color"/>
-<meta content="JawaLens" property="og:site_name"/>
-<meta content="Tutorial Instalasi &amp; Troubleshooting — JawaLens" property="og:title"/>
-<meta content="Panduan lengkap instalasi, penggunaan, dan solusi kendala aplikasi AR JawaLens." property="og:description"/>
-<meta content="https://jawalens.github.io/assets/img/logo.webp" property="og:image"/>
-<meta content="https://jawalens.github.io/tutorial.html" property="og:url"/>
-<meta content="website" property="og:type"/>
-<!-- Favicons -->
-<link href="assets/img/favicon.webp" rel="icon"/>
-<link href="assets/img/apple-touch-icon.webp" rel="apple-touch-icon"/>
-<!-- Fonts -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<!-- Vendor CSS Files -->
-<link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"/>
-<link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet"/>
-<link href="assets/vendor/aos/aos.css" rel="stylesheet"/>
-<link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet"/>
-<!-- Main CSS File -->
-<link href="assets/css/main.css" rel="stylesheet"/>
-<link href="assets/css/jawalens-refresh.css" rel="stylesheet"/>
-<link href="assets/css/jawalens-theme.css" rel="stylesheet"/>
-<script>
-    (function () {
-      var t = localStorage.getItem('jawalens_theme') || 'light';
-      document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
-<style>
+<BaseLayout
+  title="Tutorial Instalasi & Troubleshooting — JawaLens"
+  description="Panduan lengkap cara mengunduh, menginstal, menggunakan aplikasi JawaLens, serta solusi mengatasi error AR dan Google Play Services for AR."
+  keywords="JawaLens, tutorial instalasi JawaLens, troubleshooting ARCore, cara install JawaLens, panduan AR aksara Jawa"
+  canonical="https://jawalens.github.io/tutorial/"
+  bodyClass="tutorial-page"
+  activePage="tutorial"
+>
+  <Fragment slot="head">
+    <style is:global>
     /* ─── Tutorial Page Custom Styles ─────────────────────── */
 
     /* Hero Banner */
@@ -969,55 +941,9 @@
       }
     }
   </style>
-</head>
-<body class="service-details-page">
-<!-- ══════ HEADER ══════ -->
-<header class="header d-flex align-items-center fixed-top" id="header">
-<div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
-<a class="logo d-flex align-items-center me-auto me-xl-0" href="index.html">
-<img alt="JawaLens Logo" src="assets/img/logo.webp" style="border-radius: 50%;"/>
-<h1 class="sitename">JawaLens</h1>
-</a>
-<nav class="navmenu" id="navmenu">
-<ul>
-<li><a data-i18n="nav.home" href="./index.html#beranda">Beranda</a></li>
-<li><a data-i18n="nav.about" href="./index.html#tentang">Tentang</a></li>
-<li><a data-i18n="nav.features" href="./index.html#fitur">Fitur</a></li>
-<li><a data-i18n="nav.app" href="./index.html#aplikasi">Aplikasi</a></li>
-<li><a data-i18n="nav.team" href="./index.html#tim">Tim</a></li>
-<li><a data-i18n="nav.testimonials" href="./index.html#testimonials">Testimoni</a></li>
-<li><a data-i18n="nav.faq" href="./index.html#faq">FAQ</a></li>
-<li class="dropdown">
-<a class="active" href="#"><span data-i18n="nav.more">Lainnya</span>
-<i class="bi bi-chevron-down toggle-dropdown"></i>
-</a>
-<ul>
-<li><a data-i18n="nav.haki" href="./haki.html">Sertifikasi HAKI</a></li>
-<li><a data-i18n="nav.security" href="./keamanan.html">Keamanan Aplikasi</a></li>
-<li><a class="active" data-i18n="nav.tutorial" href="./tutorial.html">Tutorial &amp; Panduan</a></li>
-</ul>
-</li>
-<li><a data-i18n="nav.contact" href="./index.html#contact">Kontak</a></li>
-</ul>
-<i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-</nav>
-<div class="jl-header-actions">
-<div aria-label="Language Switcher" class="jl-lang-switch" role="group">
-<button class="jl-lang-btn active" data-lang="id" type="button">ID</button>
-<button class="jl-lang-btn" data-lang="en" type="button">EN</button>
-</div>
-<button aria-label="Switch to Dark Mode" class="jl-theme-btn" title="Mode Gelap / Dark Mode" type="button">
-<i class="bi bi-moon-stars-fill"></i>
-</button>
-<a class="btn-getstarted" href="https://s.id/jawalens" rel="noopener" target="_blank">
-<i class="bi bi-android2"></i>
-<span data-i18n="nav.download">Download</span>
-</a>
-</div>
-</div>
-</header>
-<main class="main">
-<!-- ══════ HERO BANNER ══════ -->
+  </Fragment>
+
+  <!-- ══════ HERO BANNER ══════ -->
 <section class="tutorial-hero tut-section" id="hero" style="padding-top: 140px;">
 <div class="container">
 <div class="row align-items-center gy-5">
@@ -1104,10 +1030,10 @@
 <a class="toc-link" href="https://drive.google.com/drive/folders/1MDt4A9cGzWgT4-pa1eWscdNIC5xlZDIW" target="_blank">
 <i class="bi bi-file-earmark-image"></i> File Marker AR
                 </a>
-<a class="toc-link" href="./keamanan.html">
+<a class="toc-link" href="/keamanan/">
 <i class="bi bi-shield-check"></i> Cek Keamanan Aplikasi
                 </a>
-<a class="toc-link" href="./haki.html">
+<a class="toc-link" href="/haki/">
 <i class="bi bi-award"></i> Sertifikasi HAKI
                 </a>
 </div>
@@ -1214,7 +1140,7 @@
                       akses tautan resmi kami di <a href="https://s.id/jawalens" style="color:var(--accent-color); font-weight:600;" target="_blank">s.id/jawalens</a>.</p>
 <span class="step-badge badge-info" data-i18n="tut.auto_15"><i class="bi bi-info-circle me-1"></i> Selalu unduh dari sumber
                       resmi untuk keamanan data Anda</span>
-<img alt="Membuka link unduhan JawaLens" class="step-img mt-3" src="assets/img/websid.webp"/>
+<img alt="Membuka link unduhan JawaLens" class="step-img mt-3" src="/assets/img/websid.webp"/>
 </div>
 </div>
 <!-- Step 2 -->
@@ -1257,8 +1183,8 @@
                       APK yang telah diunduh. Ketuk file tersebut dan pilih <strong>"Instal"</strong> ketika muncul
                       dialog konfirmasi.</p>
 <div class="screenshot-gallery">
-<a class="screenshot-thumb glightbox" data-description='Dialog konfirmasi instalasi JawaLens — Ketuk &lt;strong&gt;"Instal"&lt;/strong&gt; untuk melanjutkan.' data-gallery="step4" data-i18n="tut.auto_28" href="assets/img/install2.webp">
-<img alt="Konfirmasi instalasi JawaLens" src="assets/img/install2.webp"/>
+<a class="screenshot-thumb glightbox" data-description='Dialog konfirmasi instalasi JawaLens — Ketuk &lt;strong&gt;"Instal"&lt;/strong&gt; untuk melanjutkan.' data-gallery="step4" data-i18n="tut.auto_28" href="/assets/img/install2.webp">
+<img alt="Konfirmasi instalasi JawaLens" src="/assets/img/install2.webp"/>
 <span class="thumb-caption">Ketuk Instal</span>
 </a>
 </div>
@@ -1289,8 +1215,8 @@
                       utama atau laci aplikasi. Buka aplikasi dan mulailah menjelajahi aksara Jawa dengan teknologi AR!
                     </p>
 <div class="screenshot-gallery">
-<a class="screenshot-thumb glightbox" data-description='Instalasi JawaLens berhasil! — Ketuk &lt;strong&gt;"Buka"&lt;/strong&gt; untuk langsung menggunakan aplikasi, atau &lt;strong&gt;"Selesai"&lt;/strong&gt; untuk kembali ke layar utama.' data-gallery="step6" data-i18n="tut.auto_35" href="assets/img/install5.webp">
-<img alt="Instalasi JawaLens berhasil" src="assets/img/install5.webp"/>
+<a class="screenshot-thumb glightbox" data-description='Instalasi JawaLens berhasil! — Ketuk &lt;strong&gt;"Buka"&lt;/strong&gt; untuk langsung menggunakan aplikasi, atau &lt;strong&gt;"Selesai"&lt;/strong&gt; untuk kembali ke layar utama.' data-gallery="step6" data-i18n="tut.auto_35" href="/assets/img/install5.webp">
+<img alt="Instalasi JawaLens berhasil" src="/assets/img/install5.webp"/>
 <span class="thumb-caption">Selesai!</span>
 </a>
 </div>
@@ -1465,28 +1391,28 @@
 <p data-i18n="tut.auto_81"><strong>Penyebab:</strong> Google Play Protect mendeteksi JawaLens sebagai aplikasi dari luar Play
                     Store dan menampilkan peringatan keamanan. Ini adalah <strong>perilaku normal</strong> untuk semua
                     APK yang diinstal secara manual (sideload) dan <strong>bukan berarti aplikasi berbahaya</strong>.
-                    JawaLens telah diuji bebas dari virus — lihat <a href="./keamanan.html" style="color:var(--accent-color);">halaman Keamanan Aplikasi</a> untuk bukti lengkap.</p>
+                    JawaLens telah diuji bebas dari virus — lihat <a href="/keamanan/" style="color:var(--accent-color);">halaman Keamanan Aplikasi</a> untuk bukti lengkap.</p>
 <p data-i18n="tut.auto_82"><strong>Langkah-langkah Mengatasinya:</strong></p>
 <!-- Screenshot gallery -- klik untuk zoom/lightbox -->
 <div class="screenshot-gallery mb-3">
-<a class="screenshot-thumb glightbox" data-description='Langkah 1 — Saat file APK selesai diunduh, ketuk file tersebut. Pilih &lt;strong&gt;"Installer paket"&lt;/strong&gt; dari dialog "Buka dengan" yang muncul.' data-gallery="play-protect" data-i18n="tut.auto_83" href="assets/img/install1.webp">
-<img alt="Pilih Installer paket" src="assets/img/install1.webp"/>
+<a class="screenshot-thumb glightbox" data-description='Langkah 1 — Saat file APK selesai diunduh, ketuk file tersebut. Pilih &lt;strong&gt;"Installer paket"&lt;/strong&gt; dari dialog "Buka dengan" yang muncul.' data-gallery="play-protect" data-i18n="tut.auto_83" href="/assets/img/install1.webp">
+<img alt="Pilih Installer paket" src="/assets/img/install1.webp"/>
 <span class="thumb-caption">1. Pilih Installer</span>
 </a>
-<a class="screenshot-thumb glightbox" data-description='Langkah 2 — Dialog konfirmasi instalasi akan muncul. Ketuk tombol &lt;strong&gt;"Instal"&lt;/strong&gt; untuk melanjutkan.' data-gallery="play-protect" data-i18n="tut.auto_84" href="assets/img/install2.webp">
-<img alt="Konfirmasi instalasi" src="assets/img/install2.webp"/>
+<a class="screenshot-thumb glightbox" data-description='Langkah 2 — Dialog konfirmasi instalasi akan muncul. Ketuk tombol &lt;strong&gt;"Instal"&lt;/strong&gt; untuk melanjutkan.' data-gallery="play-protect" data-i18n="tut.auto_84" href="/assets/img/install2.webp">
+<img alt="Konfirmasi instalasi" src="/assets/img/install2.webp"/>
 <span class="thumb-caption">2. Konfirmasi</span>
 </a>
-<a class="screenshot-thumb glightbox" data-description='Langkah 3 — Google Play Protect menampilkan peringatan "Aplikasi yang tidak aman diblokir". Ketuk &lt;strong&gt;"Detail selengkapnya"&lt;/strong&gt; untuk menampilkan opsi lanjutan.' data-gallery="play-protect" data-i18n="tut.auto_85" href="assets/img/install3.webp">
-<img alt="Play Protect memblokir" src="assets/img/install3.webp"/>
+<a class="screenshot-thumb glightbox" data-description='Langkah 3 — Google Play Protect menampilkan peringatan "Aplikasi yang tidak aman diblokir". Ketuk &lt;strong&gt;"Detail selengkapnya"&lt;/strong&gt; untuk menampilkan opsi lanjutan.' data-gallery="play-protect" data-i18n="tut.auto_85" href="/assets/img/install3.webp">
+<img alt="Play Protect memblokir" src="/assets/img/install3.webp"/>
 <span class="thumb-caption">3. Klik Detail</span>
 </a>
-<a class="screenshot-thumb glightbox" data-description='Langkah 4 — Setelah detail terbuka, ketuk tombol &lt;strong&gt;"Tetap instal"&lt;/strong&gt; untuk melanjutkan instalasi meskipun ada peringatan Play Protect.' data-gallery="play-protect" data-i18n="tut.auto_86" href="assets/img/install4.webp">
-<img alt="Klik Tetap instal" src="assets/img/install4.webp"/>
+<a class="screenshot-thumb glightbox" data-description='Langkah 4 — Setelah detail terbuka, ketuk tombol &lt;strong&gt;"Tetap instal"&lt;/strong&gt; untuk melanjutkan instalasi meskipun ada peringatan Play Protect.' data-gallery="play-protect" data-i18n="tut.auto_86" href="/assets/img/install4.webp">
+<img alt="Klik Tetap instal" src="/assets/img/install4.webp"/>
 <span class="thumb-caption">4. Tetap Instal</span>
 </a>
-<a class="screenshot-thumb glightbox" data-description='Langkah 5 — Instalasi berhasil! Dialog &lt;strong&gt;"Aplikasi terinstal"&lt;/strong&gt; akan muncul. Ketuk &lt;strong&gt;"Buka"&lt;/strong&gt; untuk langsung menggunakan JawaLens, atau &lt;strong&gt;"Selesai"&lt;/strong&gt; untuk kembali.' data-gallery="play-protect" data-i18n="tut.auto_87" href="assets/img/install5.webp">
-<img alt="Instalasi berhasil" src="assets/img/install5.webp"/>
+<a class="screenshot-thumb glightbox" data-description='Langkah 5 — Instalasi berhasil! Dialog &lt;strong&gt;"Aplikasi terinstal"&lt;/strong&gt; akan muncul. Ketuk &lt;strong&gt;"Buka"&lt;/strong&gt; untuk langsung menggunakan JawaLens, atau &lt;strong&gt;"Selesai"&lt;/strong&gt; untuk kembali.' data-gallery="play-protect" data-i18n="tut.auto_87" href="/assets/img/install5.webp">
+<img alt="Instalasi berhasil" src="/assets/img/install5.webp"/>
 <span class="thumb-caption">5. Selesai!</span>
 </a>
 </div>
@@ -1708,7 +1634,7 @@
 </div>
 <div class="faq-answer" data-i18n="tut.auto_162">
                     JawaLens telah diuji menggunakan VirusTotal dan Jotti's Malware Scan dan dinyatakan bersih dari
-                    virus maupun malware. Kami juga telah mendapatkan sertifikasi HAKI. Lihat halaman <a data-i18n="nav.security" href="./keamanan.html" style="color:var(--accent-color);">Keamanan Aplikasi</a> untuk bukti
+                    virus maupun malware. Kami juga telah mendapatkan sertifikasi HAKI. Lihat halaman <a data-i18n="nav.security" href="/keamanan/" style="color:var(--accent-color);">Keamanan Aplikasi</a> untuk bukti
                     lengkap. Pastikan selalu unduh dari sumber resmi kami.
                   </div>
 </div>
@@ -1854,43 +1780,9 @@
 </div>
 </div>
 </section>
-</main>
-<!-- ══════ FOOTER ══════ -->
-<footer class="footer" id="footer">
-<div class="container text-center">
-<div class="footer-links-row">
-<a data-i18n="nav.home" href="./index.html#beranda">Beranda</a>
-<a data-i18n="nav.about" href="./index.html#tentang">Tentang</a>
-<a data-i18n="nav.features" href="./index.html#fitur">Fitur</a>
-<a data-i18n="footer.team" href="./index.html#tim">Tim JawaLens</a>
-<a data-i18n="nav.haki" href="./haki.html">Sertifikasi HAKI</a>
-<a data-i18n="footer.security" href="./keamanan.html">Keamanan</a>
-<a data-i18n="footer.tutorial" href="./tutorial.html">Tutorial</a>
-<a href="https://www.instagram.com/jawalens_/" rel="noopener" target="_blank"><i class="bi bi-instagram me-1"></i>@jawalens_</a>
-<a href="https://www.instagram.com/pktc.usd/" rel="noopener" target="_blank"><i class="bi bi-instagram me-1"></i>@pktc.usd</a>
-</div>
-<div class="copyright mt-2">
-<p class="mb-1">© <span>Copyright</span> <strong class="px-1 sitename">JawaLens</strong> <span>All Rights Reserved</span></p>
-<div class="credits" data-i18n="footer.credits">
-          Dikembangkan bersama Universitas Sanata Dharma
-        </div>
-</div>
-</div>
-</footer>
-<!-- Scroll Top -->
-<a class="scroll-top d-flex align-items-center justify-content-center" href="#" id="scroll-top">
-<i class="bi bi-arrow-up-short"></i>
-</a>
-<!-- Vendor JS Files -->
-<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="assets/vendor/aos/aos.js"></script>
-<script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-<script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-<!-- Main JS File -->
-<script src="assets/js/main.js"></script>
-<script src="assets/js/jawalens-i18n-theme.js"></script>
-<script>
-    // Accordion: Troubleshooting cards
+
+  <Fragment slot="scripts">
+    <script is:inline>// Accordion: Troubleshooting cards
     function toggleTrouble(btn) {
       const card = btn.closest('.trouble-card');
       const isOpen = card.classList.contains('open');
@@ -1933,14 +1825,5 @@
       updateActiveChip();
     })();
   </script>
-<!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-CTD34VXVMR"></script>
-<script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-CTD34VXVMR');
-  </script>
-</body>
-</html>
+  </Fragment>
+</BaseLayout>
