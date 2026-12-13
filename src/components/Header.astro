@@ -11,8 +11,8 @@ const isSub = !isHome;
   <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
     <a href="/" class="logo d-flex align-items-center me-auto me-xl-0">
-      <img src="/assets/img/logo.webp" style="border-radius: 50%;" alt="Logo JawaLens" />
-      <h1 class="sitename">JawaLens</h1>
+      <img src="/assets/img/logo.webp" width="36" height="36" style="border-radius: 50%;" alt="Logo JawaLens" decoding="async" />
+      <span class="sitename">JawaLens</span>
     </a>
 
     <nav id="navmenu" class="navmenu">
@@ -37,7 +37,7 @@ const isSub = !isHome;
         </li>
         <li><a href={isHome ? '#contact' : '/#contact'} data-i18n="nav.contact">Kontak</a></li>
       </ul>
-      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Toggle navigation menu" aria-expanded="false"></button>
     </nav>
 
     <div class="jl-header-actions">
@@ -48,7 +48,7 @@ const isSub = !isHome;
       <button type="button" class="jl-theme-btn" aria-label="Switch to Dark Mode" title="Mode Gelap / Dark Mode">
         <i class="bi bi-moon-stars-fill"></i>
       </button>
-      <a class="btn-getstarted" href="https://s.id/jawalens" target="_blank" rel="noopener">
+      <a class="btn-getstarted" href="https://s.id/jawalens" target="_blank" rel="noopener noreferrer">
         <i class="bi bi-android2"></i>
         <span data-i18n="nav.download">Download</span>
       </a>

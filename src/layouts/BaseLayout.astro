@@ -63,16 +63,30 @@ const {
   <link href="https://fonts.googleapis.com" rel="preconnect" />
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
   <link
+    rel="preload"
+    as="style"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-    rel="stylesheet"
+    onload="this.onload=null;this.rel='stylesheet'"
   />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
 
   <!-- Vendor CSS -->
   <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
-  <link href="/assets/vendor/aos/aos.css" rel="stylesheet" />
-  <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" />
-  <link href="/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" />
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="/assets/vendor/aos/aos.css" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="/assets/vendor/aos/aos.css" rel="stylesheet" />
+    <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" />
+    <link href="/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" />
+  </noscript>
 
   <!-- Main CSS -->
   <link href="/assets/css/main.css" rel="stylesheet" />
@@ -99,30 +113,36 @@ const {
   <Footer />
 
   <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Kembali ke atas">
     <i class="bi bi-arrow-up-short"></i>
   </a>
 
   <!-- Vendor JS -->
-  <script is:inline src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script is:inline src="/assets/vendor/aos/aos.js"></script>
-  <script is:inline src="/assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script is:inline src="/assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script is:inline src="/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script is:inline defer src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script is:inline defer src="/assets/vendor/aos/aos.js"></script>
+  <script is:inline defer src="/assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script is:inline defer src="/assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script is:inline defer src="/assets/vendor/purecounter/purecounter_vanilla.js"></script>
 
   <!-- Main JS -->
-  <script is:inline src="/assets/js/main.js"></script>
-  <script is:inline src="/assets/js/jawalens-i18n-theme.js"></script>
+  <script is:inline defer src="/assets/js/main.js"></script>
+  <script is:inline defer src="/assets/js/jawalens-i18n-theme.js"></script>
 
   <slot name="scripts" />
 
   <!-- Google tag (gtag.js) -->
-  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-CTD34VXVMR"></script>
   <script is:inline>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-CTD34VXVMR');
+    window.addEventListener('load', function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CTD34VXVMR';
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', 'G-CTD34VXVMR');
+    });
   </script>
 </body>
 </html>

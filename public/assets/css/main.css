@@ -201,7 +201,7 @@ h6 {
   margin-right: 8px;
 }
 
-.header .logo h1 {
+.header .logo .sitename {
   font-size: 24px;
   margin: 0;
   font-weight: 500;
@@ -954,7 +954,8 @@ section,
   flex-grow: 1;
 }
 
-.hero .stat-item .stat-content h4 {
+.hero .stat-item .stat-content h4,
+.hero .stat-item .stat-content .stat-heading {
   font-size: 1.25rem;
   margin-bottom: 0.25rem;
   font-weight: 600;
@@ -1225,7 +1226,8 @@ section,
   font-size: 48px;
 }
 
-.features .nav-link h4 {
+.features .nav-link h4,
+.features .nav-link .feat-tab-heading {
   font-size: 14px;
   font-weight: 500;
   margin: 0;
@@ -1235,7 +1237,8 @@ section,
   border-color: color-mix(in srgb, var(--default-color), transparent 80%);
 }
 
-.features .nav-link:hover h4 {
+.features .nav-link:hover h4,
+.features .nav-link:hover .feat-tab-heading {
   color: var(--accent-color);
 }
 
@@ -1244,7 +1247,8 @@ section,
   border-color: var(--accent-color);
 }
 
-.features .nav-link.active h4 {
+.features .nav-link.active h4,
+.features .nav-link.active .feat-tab-heading {
   color: var(--contrast-color);
 }
 
@@ -1313,6 +1317,7 @@ section,
   margin-bottom: 20px;
 }
 
+.features-cards .feature-box h3,
 .features-cards .feature-box h4 {
   font-size: 20px;
   font-weight: 700;
@@ -2235,6 +2240,7 @@ section,
   margin-top: 30px;
 }
 
+.service-details .service-box h2,
 .service-details .service-box h4 {
   font-size: 20px;
   font-weight: 700;
@@ -2320,6 +2326,7 @@ section,
   font-size: 48px;
 }
 
+.service-details .help-box h2,
 .service-details .help-box h4,
 .service-details .help-box a {
   color: var(--contrast-color);

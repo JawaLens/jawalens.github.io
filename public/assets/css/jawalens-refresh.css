@@ -62,7 +62,7 @@ h1, h2, h3, h4, h5, h6 {
   padding: 8px 24px;
 }
 
-.header .logo h1 {
+.header .logo .sitename {
   font-weight: 800;
   font-size: 22px;
   letter-spacing: -0.03em;

@@ -12,6 +12,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   activePage="home"
 >
   <Fragment slot="head">
+    <link rel="preload" as="image" href="/assets/img/illustration-1.webp" fetchpriority="high" />
     <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -66,13 +67,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </p>
 
               <div class="hero-buttons d-flex flex-wrap align-items-center gap-3">
-                <a href="https://s.id/jawalens" target="_blank" rel="noopener" class="btn btn-primary"
+                <a href="https://s.id/jawalens" target="_blank" rel="noopener noreferrer" class="btn btn-primary"
                   data-i18n="hero.btn_download">
                   <i class="bi bi-android2"></i>
                   Download App
                 </a>
                 <a href="https://www.usd.ac.id/berita/5002/Peneliti-JawaLens-dan-OJR-USD-Paparkan-Hasil-Riset-Inovasi-Manuskrip-Digital-di-Arsip-Nasional-RI"
-                  target="_blank" rel="noopener" class="btn btn-outline-cultural" data-i18n="hero.btn_news">
+                  target="_blank" rel="noopener noreferrer" class="btn btn-outline-cultural" data-i18n="hero.btn_news">
                   <i class="bi bi-newspaper"></i>
                   Liputan Riset USD
                 </a>
@@ -82,7 +83,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
           <div class="col-lg-6">
             <div class="hero-image" data-aos="zoom-out" data-aos-delay="300">
-              <img src="/assets/img/illustration-1.webp" alt="Ilustrasi JawaLens AR" class="img-fluid">
+              <img src="/assets/img/illustration-1.webp" alt="Ilustrasi JawaLens AR" class="img-fluid" width="796" height="612" decoding="async" fetchpriority="high">
 
               <div class="customers-badge">
                 <div class="customer-avatars d-flex align-items-center">
@@ -106,7 +107,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <i class="bi bi-emoji-heart-eyes"></i>
               </div>
               <div class="stat-content">
-                <h4 data-i18n="hero.stat1_t">Mudah Digunakan</h4>
+                <h2 class="stat-heading" data-i18n="hero.stat1_t">Mudah Digunakan</h2>
                 <p class="mb-0" data-i18n="hero.stat1_d">Intuitif dan praktis</p>
               </div>
             </div>
@@ -117,7 +118,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <i class="bi bi-badge-ar"></i>
               </div>
               <div class="stat-content">
-                <h4 data-i18n="hero.stat2_t">Teknologi Modern</h4>
+                <h2 class="stat-heading" data-i18n="hero.stat2_t">Teknologi Modern</h2>
                 <p class="mb-0" data-i18n="hero.stat2_d">Augmented Reality &amp; AI</p>
               </div>
             </div>
@@ -128,7 +129,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <i class="bi bi-book-half"></i>
               </div>
               <div class="stat-content">
-                <h4 data-i18n="hero.stat3_t">Pelestarian Budaya</h4>
+                <h2 class="stat-heading" data-i18n="hero.stat3_t">Pelestarian Budaya</h2>
                 <p class="mb-0" data-i18n="hero.stat3_d">Jaga warisan aksara Jawa</p>
               </div>
             </div>
@@ -139,7 +140,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <i class="bi bi-lightning-charge"></i>
               </div>
               <div class="stat-content">
-                <h4 data-i18n="hero.stat4_t">Respon Real-Time</h4>
+                <h2 class="stat-heading" data-i18n="hero.stat4_t">Respon Real-Time</h2>
                 <p class="mb-0" data-i18n="hero.stat4_d">Cepat dan efisien</p>
               </div>
             </div>
@@ -193,9 +194,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <div class="row gy-4">
                 <div class="col-lg-6">
                   <div class="profile d-flex align-items-center gap-3">
-                    <img src="/assets/img/ceo.webp" alt="Prof. Dr. Ir. Anastasia Rita Widiarti" class="profile-image">
+                    <img src="/assets/img/ceo.webp" alt="Prof. Dr. Ir. Anastasia Rita Widiarti" class="profile-image" width="256" height="256" decoding="async" loading="lazy">
                     <div>
-                      <h4 class="profile-name">Prof. Dr. Ir. Anastasia Rita Widiarti</h4>
+                      <h3 class="profile-name">Prof. Dr. Ir. Anastasia Rita Widiarti</h3>
                       <p class="profile-position">Founder &amp; CEO</p>
                     </div>
                   </div>
@@ -218,7 +219,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div class="col-xl-6" data-aos="fade-up" data-aos-delay="300">
             <div class="image-wrapper">
               <div class="images position-relative" data-aos="zoom-out" data-aos-delay="400">
-                <img src="/assets/img/tim.webp" alt="Team JawaLens" class="img-fluid main-image rounded-4 shadow-lg">
+                <img src="/assets/img/tim.webp" alt="Team JawaLens" class="img-fluid main-image rounded-4 shadow-lg" width="1200" height="800" decoding="async" loading="lazy">
               </div>
               <div class="experience-badge floating">
                 <h3 data-i18n="about.exp_years">2+ <span>Tahun</span></h3>
@@ -252,19 +253,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
             <li class="nav-item">
               <a class="nav-link active show" data-bs-toggle="tab" data-bs-target="#features-tab-1">
-                <h4 data-i18n="feat.tab1">Fitur</h4>
+                <h3 class="feat-tab-heading" data-i18n="feat.tab1">Fitur</h3>
               </a>
             </li>
 
             <li class="nav-item">
               <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-2">
-                <h4 data-i18n="feat.tab2">Cara Penggunaan</h4>
+                <h3 class="feat-tab-heading" data-i18n="feat.tab2">Cara Penggunaan</h3>
               </a>
             </li>
 
             <li class="nav-item">
               <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-3">
-                <h4 data-i18n="feat.tab3">Tips &amp; Trik</h4>
+                <h3 class="feat-tab-heading" data-i18n="feat.tab3">Tips &amp; Trik</h3>
               </a>
             </li>
 
@@ -307,7 +308,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </ul>
               </div>
               <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="/assets/img/features-illustration-1.webp" alt="Fitur JawaLens" class="img-fluid">
+                <img src="/assets/img/features-illustration-1.webp" alt="Fitur JawaLens" class="img-fluid" width="1216" height="832" decoding="async" loading="lazy">
               </div>
             </div>
           </div><!-- End tab content item -->
@@ -334,7 +335,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                     <span data-i18n="feat.t2_l5">
                       Akses marker resmi pada <a
                         href="https://drive.google.com/file/d/1jtLMVwIZ4vrJN5Dk7vHBJNaHceZvPtMD/view" target="_blank"
-                        rel="noopener">tautan marker berikut</a>.
+                        rel="noopener noreferrer">tautan marker berikut</a>.
                     </span>
                   </li>
                   <li><i class="bi bi-check2-all"></i><span data-i18n="feat.t2_l6">Arahkan kamera ponsel Anda ke marker
@@ -342,7 +343,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </ul>
               </div>
               <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="/assets/img/features-illustration-2.webp" alt="Cara Penggunaan JawaLens" class="img-fluid">
+                <img src="/assets/img/features-illustration-2.webp" alt="Cara Penggunaan JawaLens" class="img-fluid" width="1216" height="832" decoding="async" loading="lazy">
               </div>
             </div>
           </div><!-- End tab content item -->
@@ -364,7 +365,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <p class="ps-4 text-muted small" data-i18n="feat.t3_a1">
                   Buka Google Play Store, cari aplikasi "Layanan Google Play untuk AR" atau akses melalui
                   <a href="https://play.google.com/store/apps/details?id=com.google.ar.core" target="_blank"
-                    rel="noopener">tautan resmi ini</a>,
+                    rel="noopener noreferrer">tautan resmi ini</a>,
                   lalu periksa/perbarui atau sesuaikan instalasinya sebelum membuka kembali JawaLens.
                 </p>
                 <ul>
@@ -385,7 +386,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </div>
               </div>
               <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="/assets/img/features-illustration-3.webp" alt="Tips dan Trik JawaLens" class="img-fluid">
+                <img src="/assets/img/features-illustration-3.webp" alt="Tips dan Trik JawaLens" class="img-fluid" width="1216" height="832" decoding="async" loading="lazy">
               </div>
             </div>
           </div><!-- End tab content item -->
@@ -406,7 +407,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div class="col-xl-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
             <div class="feature-box orange">
               <i class="bi bi-award"></i>
-              <h4><a href="/haki/" data-i18n="nav.haki">Sertifikasi HAKI</a></h4>
+              <h3 class="h4"><a href="/haki/" data-i18n="nav.haki">Sertifikasi HAKI</a></h3>
               <p data-i18n="fc.c1_d">Telah memperoleh pengakuan resmi melalui sertifikasi HAKI untuk menjamin keaslian
                 dan perlindungan hak cipta.</p>
             </div>
@@ -415,7 +416,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div class="col-xl-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
             <div class="feature-box blue">
               <i class="bi bi-patch-check"></i>
-              <h4 data-i18n="fc.c2_t">Keamanan Data</h4>
+              <h3 class="h4" data-i18n="fc.c2_t">Keamanan Data</h3>
               <p data-i18n="fc.c2_d">Dirancang dengan perhatian terhadap privasi pengguna serta pemrosesan kamera yang
                 aman dan lokal.</p>
             </div>
@@ -424,7 +425,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div class="col-xl-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
             <div class="feature-box green">
               <i class="bi bi-sunrise"></i>
-              <h4 data-i18n="hero.stat3_t">Pelestarian Budaya</h4>
+              <h2 class="stat-heading" data-i18n="hero.stat3_t">Pelestarian Budaya</h2>
               <p data-i18n="fc.c3_d">Mendukung pembelajaran aksara tradisional Nusantara agar tetap relevan bagi
                 generasi digital masa kini.</p>
             </div>
@@ -433,7 +434,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div class="col-xl-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
             <div class="feature-box red">
               <i class="bi bi-shield-check"></i>
-              <h4><a href="/keamanan/" data-i18n="fc.c4_t">Aman Digunakan</a></h4>
+              <h3 class="h4"><a href="/keamanan/" data-i18n="fc.c4_t">Aman Digunakan</a></h3>
               <p data-i18n="fc.c4_d">Telah melalui pengujian pemindaian malware melalui VirusTotal dan Jotti's Malware
                 Scan.</p>
             </div>
@@ -495,7 +496,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
           <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="200">
             <div class="phone-mockup text-center">
-              <img src="/assets/img/apps.webp" alt="Tampilan Aplikasi JawaLens" class="img-fluid">
+              <img src="/assets/img/apps.webp" alt="Tampilan Aplikasi JawaLens" class="img-fluid" width="608" height="1203" decoding="async" loading="lazy">
             </div>
           </div>
 
@@ -567,7 +568,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div class="col-lg-4 col-md-6">
             <div class="team-card is-ceo">
               <div class="team-card-top">
-                <img src="/assets/img/ceo.webp" alt="Prof. Dr. Ir. Anastasia Rita Widiarti" class="team-avatar-img">
+                <img src="/assets/img/ceo.webp" alt="Prof. Dr. Ir. Anastasia Rita Widiarti" class="team-avatar-img" width="256" height="256" decoding="async" loading="lazy">
                 <div>
                   <span class="team-role-pill">Founder &amp; CEO</span>
                   <h4 class="team-name">Prof. Dr. Ir. Anastasia Rita Widiarti</h4>
@@ -575,7 +576,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
               <p class="team-title">Chief Executive Officer (CEO) JawaLens</p>
               <div class="team-bio-wrap"><a href="https://www.usd.ac.id/detail_dosen.php?id=00103" target="_blank"
-                  rel="noopener" class="team-bio-link"><i class="bi bi-mortarboard-fill"></i> <span
+                  rel="noopener noreferrer" class="team-bio-link"><i class="bi bi-mortarboard-fill"></i> <span
                     data-i18n="team.bio_usd">Profil Dosen USD</span> <i
                     class="bi bi-box-arrow-up-right ms-auto"></i></a></div>
             </div>
@@ -585,7 +586,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="team-card">
               <div class="team-card-top">
                 <img src="/assets/img/co-counder.webp" alt="Dr. Fransisca Tjandrasih Adji, M.Hum."
-                  class="team-avatar-img">
+                  class="team-avatar-img" width="256" height="256" decoding="async" loading="lazy">
                 <div>
                   <span class="team-role-pill gold">Co-Founder &amp; CSO</span>
                   <h4 class="team-name">Dr. Fransisca Tjandrasih Adji, M.Hum.</h4>
@@ -593,7 +594,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
               <p class="team-title">Chief Data / Science Officer (CSO)</p>
               <div class="team-bio-wrap"><a href="https://www.usd.ac.id/detail_dosen.php?id=00433" target="_blank"
-                  rel="noopener" class="team-bio-link"><i class="bi bi-mortarboard-fill"></i> <span
+                  rel="noopener noreferrer" class="team-bio-link"><i class="bi bi-mortarboard-fill"></i> <span
                     data-i18n="team.bio_usd">Profil Dosen USD</span> <i
                     class="bi bi-box-arrow-up-right ms-auto"></i></a></div>
             </div>
@@ -603,7 +604,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="team-card">
               <div class="team-card-top">
                 <img src="/assets/img/co-counder-and-cto-1.webp" alt="Prita Haryani, S.Pd., M.Eng."
-                  class="team-avatar-img">
+                  class="team-avatar-img" width="256" height="256" decoding="async" loading="lazy">
                 <div>
                   <span class="team-role-pill">Co-Founder &amp; CTO</span>
                   <h4 class="team-name">Prita Haryani, S.Pd., M.Eng.</h4>
@@ -611,7 +612,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
               <p class="team-title">Chief Technology Officer (CTO)</p>
               <div class="team-bio-wrap"><a href="https://www.linkedin.com/in/prita-haryani-325b41177/" target="_blank"
-                  rel="noopener" class="team-bio-link linkedin"><i class="bi bi-linkedin"></i> <span
+                  rel="noopener noreferrer" class="team-bio-link linkedin"><i class="bi bi-linkedin"></i> <span
                     data-i18n="team.bio_linkedin">Profil LinkedIn</span> <i
                     class="bi bi-box-arrow-up-right ms-auto"></i></a></div>
             </div>
@@ -621,7 +622,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="team-card">
               <div class="team-card-top">
                 <img src="/assets/img/co-counder-and-cpo-1.webp" alt="Yulius Agung Trisnanto, S.Kom."
-                  class="team-avatar-img">
+                  class="team-avatar-img" width="256" height="256" decoding="async" loading="lazy">
                 <div>
                   <span class="team-role-pill">Co-Founder &amp; CPO</span>
                   <h4 class="team-name">Yulius Agung Trisnanto, S.Kom.</h4>
@@ -629,7 +630,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
               <p class="team-title">Chief Product Officer (CPO)</p>
               <div class="team-bio-wrap"><a href="https://www.linkedin.com/in/yuliusagungt/" target="_blank"
-                  rel="noopener" class="team-bio-link linkedin"><i class="bi bi-linkedin"></i> <span
+                  rel="noopener noreferrer" class="team-bio-link linkedin"><i class="bi bi-linkedin"></i> <span
                     data-i18n="team.bio_linkedin">Profil LinkedIn</span> <i
                     class="bi bi-box-arrow-up-right ms-auto"></i></a></div>
             </div>
@@ -639,7 +640,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="team-card">
               <div class="team-card-top">
                 <img src="/assets/img/co-counder-and-cpo-2.webp" alt="FX. Bima Yudha Pratama, S.Kom."
-                  class="team-avatar-img">
+                  class="team-avatar-img" width="256" height="256" decoding="async" loading="lazy">
                 <div>
                   <span class="team-role-pill">Co-Founder &amp; CPO</span>
                   <h4 class="team-name">FX. Bima Yudha Pratama, S.Kom.</h4>
@@ -647,7 +648,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
               <p class="team-title">Chief Product Officer (CPO)</p>
               <div class="team-bio-wrap"><a href="https://www.linkedin.com/in/fx-bima-yudha-pratama/" target="_blank"
-                  rel="noopener" class="team-bio-link linkedin"><i class="bi bi-linkedin"></i> <span
+                  rel="noopener noreferrer" class="team-bio-link linkedin"><i class="bi bi-linkedin"></i> <span
                     data-i18n="team.bio_linkedin">Profil LinkedIn</span> <i
                     class="bi bi-box-arrow-up-right ms-auto"></i></a></div>
             </div>
@@ -658,7 +659,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div class="col-lg-4 col-md-6">
             <div class="team-card">
               <div class="team-card-top">
-                <img src="/assets/img/co-counder-and-coo.webp" alt="Maria Dena Haruminanta" class="team-avatar-img">
+                <img src="/assets/img/co-counder-and-coo.webp" alt="Maria Dena Haruminanta" class="team-avatar-img" width="256" height="256" decoding="async" loading="lazy">
                 <div>
                   <span class="team-role-pill gold">Co-Founder &amp; COO</span>
                   <h4 class="team-name">Maria Dena Haruminanta</h4>
@@ -666,7 +667,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
               <p class="team-title">COO / Head of Growth</p>
               <div class="team-bio-wrap"><a href="https://www.linkedin.com/in/mariaharuminanta/" target="_blank"
-                  rel="noopener" class="team-bio-link linkedin"><i class="bi bi-linkedin"></i> <span
+                  rel="noopener noreferrer" class="team-bio-link linkedin"><i class="bi bi-linkedin"></i> <span
                     data-i18n="team.bio_linkedin">Profil LinkedIn</span> <i
                     class="bi bi-box-arrow-up-right ms-auto"></i></a></div>
             </div>
@@ -676,7 +677,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="team-card">
               <div class="team-card-top">
                 <img src="/assets/img/assistant-cpo.webp" alt="Gerardus Kristha Bayu Indraputra, S.Kom."
-                  class="team-avatar-img">
+                  class="team-avatar-img" width="200" height="200" decoding="async" loading="lazy">
                 <div>
                   <span class="team-role-pill">Assistant CPO</span>
                   <h4 class="team-name">Gerardus Kristha Bayu Indraputra, S.Kom.</h4>
@@ -685,7 +686,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <p class="team-title">Assistant Chief Product Officer (CPO)</p>
               <div class="team-bio-wrap"><a
                   href="https://www.linkedin.com/in/gerardus-kristha-bayu-indraputra-346479348/" target="_blank"
-                  rel="noopener" class="team-bio-link linkedin"><i class="bi bi-linkedin"></i> <span
+                  rel="noopener noreferrer" class="team-bio-link linkedin"><i class="bi bi-linkedin"></i> <span
                     data-i18n="team.bio_linkedin">Profil LinkedIn</span> <i
                     class="bi bi-box-arrow-up-right ms-auto"></i></a></div>
             </div>
@@ -704,7 +705,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="team-card">
               <div class="team-card-top">
                 <img src="/assets/img/execution-team.webp" alt="Susilawati Endah Peni Adji, M.Hum."
-                  class="team-avatar-img">
+                  class="team-avatar-img" width="256" height="256" decoding="async" loading="lazy">
                 <div>
                   <span class="team-role-pill gold">Execution Team</span>
                   <h4 class="team-name">Susilawati Endah Peni Adji, M.Hum.</h4>
@@ -712,7 +713,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
               <p class="team-title">Dedicated Execution Team</p>
               <div class="team-bio-wrap">
-                <a href="https://www.usd.ac.id/detail_dosen.php?id=01219" target="_blank" rel="noopener"
+                <a href="https://www.usd.ac.id/detail_dosen.php?id=01219" target="_blank" rel="noopener noreferrer"
                   class="team-bio-link"><i class="bi bi-mortarboard-fill"></i> <span data-i18n="team.bio_usd">Profil
                     Dosen USD</span> <i class="bi bi-box-arrow-up-right ms-auto"></i></a>
               </div>
@@ -723,7 +724,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="team-card">
               <div class="team-card-top">
                 <img src="/assets/img/field-facilitator-1.webp" alt="Eko Hari Parmadi, S.Si., M.Kom."
-                  class="team-avatar-img">
+                  class="team-avatar-img" width="256" height="256" decoding="async" loading="lazy">
                 <div>
                   <span class="team-role-pill">Field Facilitator</span>
                   <h4 class="team-name">Eko Hari Parmadi, S.Si., M.Kom.</h4>
@@ -731,7 +732,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
               <p class="team-title">Community &amp; Field Facilitator</p>
               <div class="team-bio-wrap">
-                <a href="https://www.usd.ac.id/detail_dosen.php?id=00346" target="_blank" rel="noopener"
+                <a href="https://www.usd.ac.id/detail_dosen.php?id=00346" target="_blank" rel="noopener noreferrer"
                   class="team-bio-link"><i class="bi bi-mortarboard-fill"></i> <span data-i18n="team.bio_usd">Profil
                     Dosen USD</span> <i class="bi bi-box-arrow-up-right ms-auto"></i></a>
               </div>
@@ -742,7 +743,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="team-card">
               <div class="team-card-top">
                 <img src="/assets/img/field-facilitator-2.webp" alt="Ir. Henricus Agung Hernawan, S.T., M.Kom."
-                  class="team-avatar-img">
+                  class="team-avatar-img" width="256" height="256" decoding="async" loading="lazy">
                 <div>
                   <span class="team-role-pill">Field Facilitator</span>
                   <h4 class="team-name">Ir. Henricus Agung Hernawan, S.T., M.Kom.</h4>
@@ -750,7 +751,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
               <p class="team-title">Community &amp; Field Facilitator</p>
               <div class="team-bio-wrap">
-                <a href="https://www.usd.ac.id/detail_dosen.php?id=00511" target="_blank" rel="noopener"
+                <a href="https://www.usd.ac.id/detail_dosen.php?id=00511" target="_blank" rel="noopener noreferrer"
                   class="team-bio-link"><i class="bi bi-mortarboard-fill"></i> <span data-i18n="team.bio_usd">Profil
                     Dosen USD</span> <i class="bi bi-box-arrow-up-right ms-auto"></i></a>
               </div>
@@ -761,7 +762,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <div class="team-card">
               <div class="team-card-top">
                 <img src="/assets/img/field-facilitator-3.webp" alt="Dr. Alb. Agung Hadhiatma, M.T."
-                  class="team-avatar-img">
+                  class="team-avatar-img" width="256" height="256" decoding="async" loading="lazy">
                 <div>
                   <span class="team-role-pill">Field Facilitator</span>
                   <h4 class="team-name">Dr. Alb. Agung Hadhiatma, M.T.</h4>
@@ -769,7 +770,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </div>
               <p class="team-title">Community &amp; Field Facilitator</p>
               <div class="team-bio-wrap">
-                <a href="https://www.usd.ac.id/detail_dosen.php?id=00082" target="_blank" rel="noopener"
+                <a href="https://www.usd.ac.id/detail_dosen.php?id=00082" target="_blank" rel="noopener noreferrer"
                   class="team-bio-link"><i class="bi bi-mortarboard-fill"></i> <span data-i18n="team.bio_usd">Profil
                     Dosen USD</span> <i class="bi bi-box-arrow-up-right ms-auto"></i></a>
               </div>
@@ -880,7 +881,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <h2 class="display-4 mb-4" data-i18n="cta1.title">JawaLens: Jembatan Budaya dan Teknologi</h2>
             <p class="mb-4" data-i18n="cta1.desc">Mulai eksplorasi Aksara Jawa dengan pengalaman Augmented Reality
               secara langsung di perangkat Android Anda.</p>
-            <a href="https://s.id/jawalens" target="_blank" rel="noopener" class="btn btn-cta" data-i18n="cta1.btn">
+            <a href="https://s.id/jawalens" target="_blank" rel="noopener noreferrer" class="btn btn-cta" data-i18n="cta1.btn">
               <i class="bi bi-android2 me-2"></i>Download JawaLens
             </a>
           </div>
@@ -1056,7 +1057,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <div class="faq-content" data-i18n="faq.a1">
                   <ol>
                     <li>Akses portal resmi kami di <a href="https://s.id/jawalens" target="_blank"
-                        rel="noopener">s.id/jawalens</a>.</li>
+                        rel="noopener noreferrer">s.id/jawalens</a>.</li>
                     <li>Gulir ke bawah menuju bagian "Log Version JawaLens Application".</li>
                     <li>Klik tautan aplikasi yang memiliki tanda "Current Update".</li>
                     <li>Tunggu proses pengunduhan hingga selesai.</li>
@@ -1098,7 +1099,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   <ol>
                     <li>Buka Google Play Store atau akses tautan "<a
                         href="https://play.google.com/store/apps/details?id=com.google.ar.core" target="_blank"
-                        rel="noopener">Layanan Google Play untuk AR</a>".</li>
+                        rel="noopener noreferrer">Layanan Google Play untuk AR</a>".</li>
                     <li>Periksa atau lakukan uninstall/reinstall layanan AR tersebut sesuai kompatibilitas perangkat.
                     </li>
                     <li>Buka kembali aplikasi JawaLens.</li>
