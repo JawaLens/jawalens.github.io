@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>JawaLens</title>
+  <title>JawaLens — Aplikasi AR Transliterasi Aksara Jawa</title>
   <meta name="description"
     content="JawaLens adalah aplikasi berbasis Augmented Reality yang dapat mentransliterasikan aksara Jawa ke dalam aksara Latin secara real-time.">
   <meta name="keywords"
@@ -12,11 +12,11 @@
   <meta name="author" content="JawaLens Team">
   <meta name="robots" content="index, follow">
 
-  <!-- Open Graph Meta Tags (untuk Facebook, LinkedIn, dll.) -->
+  <!-- Open Graph Meta Tags -->
   <meta property="og:title" content="JawaLens - Aplikasi AR untuk Transliterasi Aksara Jawa">
   <meta property="og:description"
     content="JawaLens adalah aplikasi berbasis Augmented Reality yang dapat mentransliterasikan aksara Jawa ke dalam aksara Latin secara real-time.">
-  <meta property="og:image" content="URL_TO_IMAGE_THUMBNAIL.jpg">
+  <meta property="og:image" content="./assets/img/logo.webp">
   <meta property="og:url" content="https://jawalens.github.io/">
   <meta property="og:type" content="website">
 
@@ -25,18 +25,18 @@
   <meta name="twitter:title" content="JawaLens - Aplikasi AR untuk Transliterasi Aksara Jawa">
   <meta name="twitter:description"
     content="JawaLens adalah aplikasi berbasis Augmented Reality yang dapat mentransliterasikan aksara Jawa ke dalam aksara Latin secara real-time.">
-  <meta name="twitter:image" content="./assets/img/favicon.png">
+  <meta name="twitter:image" content="./assets/img/favicon.webp">
   <meta name="twitter:url" content="https://jawalens.github.io/">
 
   <!-- Favicons -->
-  <link href="./assets/img/favicon.png" rel="icon">
-  <link href="./assets/img/apple-touch-icon.png" style="border-radius: 25%;" rel="apple-touch-icon">
+  <link href="./assets/img/favicon.webp" rel="icon">
+  <link href="./assets/img/apple-touch-icon.webp" rel="apple-touch-icon">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet">
 
   <!-- Vendor CSS Files -->
@@ -46,8 +46,16 @@
   <link href="./assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
   <link href="./assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
-  <!-- Main CSS File -->
+  <!-- Main CSS Files -->
   <link href="./assets/css/main.css" rel="stylesheet">
+  <link href="./assets/css/jawalens-refresh.css" rel="stylesheet">
+  <link href="./assets/css/jawalens-theme.css" rel="stylesheet">
+  <script>
+    (function () {
+      var t = localStorage.getItem('jawalens_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 
 <body class="index-page">
@@ -57,38 +65,46 @@
       class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
       <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <img src="./assets/img/logo.png" style="border-radius: 50%;" alt="">
+        <img src="./assets/img/logo.webp" style="border-radius: 50%;" alt="Logo JawaLens">
         <h1 class="sitename">JawaLens</h1>
       </a>
 
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="#beranda" class="active">Beranda</a></li>
-          <li><a href="#tentang">Tentang</a></li>
-          <li><a href="#fitur">Fitur</a></li>
-          <li><a href="#aplikasi">Aplikasi</a></li>
-          <li><a href="#testimonials">Testimoni</a></li>
-          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#beranda" class="active" data-i18n="nav.home">Beranda</a></li>
+          <li><a href="#tentang" data-i18n="nav.about">Tentang</a></li>
+          <li><a href="#fitur" data-i18n="nav.features">Fitur</a></li>
+          <li><a href="#aplikasi" data-i18n="nav.app">Aplikasi</a></li>
+          <li><a href="#tim" data-i18n="nav.team">Tim</a></li>
+          <li><a href="#testimonials" data-i18n="nav.testimonials">Testimoni</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
           <li class="dropdown">
-            <a href="#"><span>More</span>
+            <a href="#"><span data-i18n="nav.more">Lainnya</span>
               <i class="bi bi-chevron-down toggle-dropdown"></i>
             </a>
             <ul>
-              <li><a href="./haki.html">Sertifikasi HAKI</a></li>
-              <li><a href="./keamanan.html">Keamanan Aplikasi</a></li>
-              <li><a href="./tutorial.html">Tutorial &amp; Panduan</a></li>
+              <li><a href="./haki.html" data-i18n="nav.haki">Sertifikasi HAKI</a></li>
+              <li><a href="./keamanan.html" data-i18n="nav.security">Keamanan Aplikasi</a></li>
+              <li><a href="./tutorial.html" data-i18n="nav.tutorial">Tutorial &amp; Panduan</a></li>
             </ul>
           </li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Kontak</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
-
-      <a class="btn-getstarted" href="index.html#beranda">
-        <i class="bi bi-android2 mr-2"></i>
-        Download
-      </a>
+      <div class="jl-header-actions">
+        <div class="jl-lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="jl-lang-btn active" data-lang="id">ID</button>
+          <button type="button" class="jl-lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="jl-theme-btn" aria-label="Switch to Dark Mode" title="Mode Gelap / Dark Mode">
+          <i class="bi bi-moon-stars-fill"></i>
+        </button>
+        <a class="btn-getstarted" href="https://s.id/jawalens" target="_blank" rel="noopener">
+          <i class="bi bi-android2"></i>
+          <span data-i18n="nav.download">Download</span>
+        </a>
+      </div>
 
     </div>
   </header>
@@ -100,38 +116,36 @@
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div class="row align-items-center">
+        <div class="row align-items-center gy-5">
           <div class="col-lg-6">
             <div class="hero-content" data-aos="fade-up" data-aos-delay="200">
-              <div class="company-badge mb-4">
-                <i class="bi bi-lightbulb me-2"></i>
-                <!-- <i class="bi bi-gear-fill me-2"></i> -->
-                Inovasi Dalam Aksara
+              <div class="company-badge mb-4" data-i18n="hero.badge">
+                <i class="bi bi-stars"></i>
+                Inovasi Pelestarian Aksara Nusantara
               </div>
 
-              <h1 class="mb-4">
+              <h1 class="mb-4" data-i18n="hero.title">
                 Solusi Pintar Untuk<br>
-                Mengenal Aksara Jawa <br>
+                Mengenal Aksara Jawa<br>
                 <span class="accent-text">Bersama JawaLens</span>
               </h1>
 
-              <p class="mb-4 mb-md-5">
-                "Kenali dan lestarikan warisan budaya Nusantara dengan mudah melalui JawaLens, aplikasi berbasis
+              <p class="hero-lead mb-4 mb-md-5" data-i18n="hero.desc">
+                Kenali dan lestarikan warisan budaya Nusantara dengan mudah melalui JawaLens, aplikasi berbasis
                 teknologi Augmented Reality yang mampu melakukan transliterasi aksara Jawa ke Latin secara real-time.
-                Dengan JawaLens, belajar aksara Jawa menjadi lebih interaktif, praktis, dan menyenangkan—mari bersama
-                menjaga kekayaan budaya kita tetap hidup di era modern!"
+                Belajar aksara Jawa menjadi lebih interaktif, praktis, dan menyenangkan di era modern.
               </p>
 
-              <div class="hero-buttons">
-                <a href="https://s.id/jawalens" class="btn btn-primary me-0 me-sm-2 mx-1">
-                  <i class="bi bi-android2 mr-2"></i>
+              <div class="hero-buttons d-flex flex-wrap align-items-center gap-3">
+                <a href="https://s.id/jawalens" target="_blank" rel="noopener" class="btn btn-primary"
+                  data-i18n="hero.btn_download">
+                  <i class="bi bi-android2"></i>
                   Download App
                 </a>
                 <a href="https://www.usd.ac.id/berita/5002/Peneliti-JawaLens-dan-OJR-USD-Paparkan-Hasil-Riset-Inovasi-Manuskrip-Digital-di-Arsip-Nasional-RI"
-                  class="btn btn-link mt-2 mt-sm-0 glightbox">
-                  <!-- <i class="bi bi-play-circle me-1"></i> -->
-                  <i class="bi bi-newspaper me-1"></i>
-                  Letter
+                  target="_blank" rel="noopener" class="btn btn-outline-cultural" data-i18n="hero.btn_news">
+                  <i class="bi bi-newspaper"></i>
+                  Liputan Riset USD
                 </a>
               </div>
             </div>
@@ -139,32 +153,32 @@
 
           <div class="col-lg-6">
             <div class="hero-image" data-aos="zoom-out" data-aos-delay="300">
-              <img src="./assets/img/illustration-1.webp" alt="Hero Image" class="img-fluid">
+              <img src="./assets/img/illustration-1.webp" alt="Ilustrasi JawaLens AR" class="img-fluid">
 
               <div class="customers-badge">
-                <div class="customer-avatars">
-                  <img src="./assets/img/avatar-1.webp" alt="Customer 1" class="avatar">
-                  <img src="./assets/img/avatar-2.webp" alt="Customer 2" class="avatar">
-                  <img src="./assets/img/avatar-3.webp" alt="Customer 3" class="avatar">
-                  <img src="./assets/img/avatar-4.webp" alt="Customer 4" class="avatar">
-                  <img src="./assets/img/avatar-5.webp" alt="Customer 5" class="avatar">
-                  <span class="avatar more">12+</span>
+                <div class="customer-avatars d-flex align-items-center">
+                  <span class="avatar-pill c1">AR</span>
+                  <span class="avatar-pill c2">FT</span>
+                  <span class="avatar-pill c3">PH</span>
+                  <span class="avatar-pill c4">BY</span>
+                  <span class="avatar-pill c5">MD</span>
+                  <span class="avatar-pill more">1K+</span>
                 </div>
-                <p class="mb-0 mt-2">1000 orang sudah mencoba aplikasi kami</p>
+                <p class="mb-0 mt-2" data-i18n="hero.users_badge">1.000+ pengguna sudah mencoba aplikasi JawaLens</p>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="row stats-row gy-4 mt-5" data-aos="fade-up" data-aos-delay="500">
+        <div class="row stats-row gy-4 mt-5" data-aos="fade-up" data-aos-delay="400">
           <div class="col-lg-3 col-md-6">
             <div class="stat-item">
               <div class="stat-icon">
                 <i class="bi bi-emoji-heart-eyes"></i>
               </div>
               <div class="stat-content">
-                <h4>Mudah Digunakan</h4>
-                <p class="mb-0">Intuitif dan praktis</p>
+                <h4 data-i18n="hero.stat1_t">Mudah Digunakan</h4>
+                <p class="mb-0" data-i18n="hero.stat1_d">Intuitif dan praktis</p>
               </div>
             </div>
           </div>
@@ -174,30 +188,30 @@
                 <i class="bi bi-badge-ar"></i>
               </div>
               <div class="stat-content">
-                <h4>Teknologi Modern</h4>
-                <p class="mb-0">AR dan AI</p>
+                <h4 data-i18n="hero.stat2_t">Teknologi Modern</h4>
+                <p class="mb-0" data-i18n="hero.stat2_d">Augmented Reality &amp; AI</p>
               </div>
             </div>
           </div>
           <div class="col-lg-3 col-md-6">
             <div class="stat-item">
               <div class="stat-icon">
-                <i class="bi bi-cpu"></i>
+                <i class="bi bi-book-half"></i>
               </div>
               <div class="stat-content">
-                <h4>Pelestarian Budaya</h4>
-                <p class="mb-0">Jaga aksara Jawa</p>
+                <h4 data-i18n="hero.stat3_t">Pelestarian Budaya</h4>
+                <p class="mb-0" data-i18n="hero.stat3_d">Jaga warisan aksara Jawa</p>
               </div>
             </div>
           </div>
           <div class="col-lg-3 col-md-6">
             <div class="stat-item">
               <div class="stat-icon">
-                <i class="bi bi-graph-up"></i>
+                <i class="bi bi-lightning-charge"></i>
               </div>
               <div class="stat-content">
-                <h4>Produktivitas Tinggi</h4>
-                <p class="mb-0">Cepat dan efisien</p>
+                <h4 data-i18n="hero.stat4_t">Respon Real-Time</h4>
+                <p class="mb-0" data-i18n="hero.stat4_d">Cepat dan efisien</p>
               </div>
             </div>
           </div>
@@ -215,29 +229,33 @@
         <div class="row gy-4 align-items-center justify-content-between">
 
           <div class="col-xl-5" data-aos="fade-up" data-aos-delay="200">
-            <span class="about-meta">LEBIH LANJUT TENTANG KAMI</span>
-            <h2 class="about-title">Mengenal JawaLens Lebih Dekat</h2>
-            <p class="about-description">JawaLens adalah aplikasi Augmented Reality yang dirancang untuk mempermudah
-              transliterasi aksara Jawa ke Latin. Hadir sebagai solusi inovatif, aplikasi ini menggunakan teknologi
-              terkini seperti Augmented Reality dan pembelajaran mesin untuk memberikan kemudahan bagi pengguna
-              sekaligus berperan penting dalam melestarikan warisan budaya Indonesia yang kaya.</p>
+            <span class="section-badge" data-i18n="about.badge">Tentang Kami</span>
+            <h2 class="about-title" data-i18n="about.title">Mengenal JawaLens Lebih Dekat</h2>
+            <p class="about-description" data-i18n="about.desc">JawaLens adalah aplikasi Augmented Reality yang
+              dirancang untuk mempermudah
+              transliterasi aksara Jawa ke Latin. Hadir sebagai solusi inovatif, aplikasi ini memadukan teknologi
+              Augmented Reality dan pembelajaran mesin untuk membantu masyarakat belajar serta melestarikan warisan
+              budaya Indonesia.</p>
 
             <div class="row feature-list-wrapper">
               <div class="col-md-6">
                 <ul class="feature-list">
-                  <li><i class="bi bi-check-circle-fill"></i> Menyatukan AR dan AI dalam satu aplikasi.</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Mendukung generasi muda mengenal aksara Jawa.</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Desain intuitif dan praktis.</li>
+                  <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="about.f1">Menyatukan AR dan AI dalam satu
+                      aplikasi.</span></li>
+                  <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="about.f2">Mendukung generasi muda
+                      mengenal aksara Jawa.</span></li>
+                  <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="about.f3">Desain intuitif dan
+                      praktis.</span></li>
                 </ul>
               </div>
               <div class="col-md-6">
                 <ul class="feature-list">
-                  <li>
-                    <i class="bi bi-check-circle-fill"></i>
-                    Cocok untuk pendidikan.
-                  </li>
-                  <li><i class="bi bi-check-circle-fill"></i> Dapat diakses kapan dan di mana.</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Pembaruan rutin untuk performa optimal.</li>
+                  <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="about.f4">Cocok untuk pendidikan &amp;
+                      riset.</span></li>
+                  <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="about.f5">Dapat diakses kapan dan di mana
+                      saja.</span></li>
+                  <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="about.f6">Pembaruan rutin untuk performa
+                      optimal.</span></li>
                 </ul>
               </div>
             </div>
@@ -246,10 +264,10 @@
               <div class="row gy-4">
                 <div class="col-lg-6">
                   <div class="profile d-flex align-items-center gap-3">
-                    <img src="./assets/img/ceo.png" alt="CEO Profile" class="profile-image">
+                    <img src="./assets/img/ceo.webp" alt="Prof. Dr. Ir. Anastasia Rita Widiarti" class="profile-image">
                     <div>
-                      <h4 class="profile-name">Dr. Ir. Anastasia Rita Widiarti</h4>
-                      <p class="profile-position">CEO &amp; Founder</p>
+                      <h4 class="profile-name">Prof. Dr. Ir. Anastasia Rita Widiarti</h4>
+                      <p class="profile-position">Founder &amp; CEO</p>
                     </div>
                   </div>
                 </div>
@@ -257,9 +275,9 @@
                   <div class="contact-info d-flex align-items-center gap-2">
                     <i class="bi bi-envelope-at-fill"></i>
                     <div>
-                      <p class="contact-label">Contact us anytime</p>
+                      <p class="contact-label" data-i18n="about.contact_label">Hubungi kami</p>
                       <p class="contact-number">
-                        <a href="mailto:rita_widiarti@dosen.usd.ac.id">rita_widiarti@usd</a>
+                        <a href="mailto:rita_widiarti@dosen.usd.ac.id">rita_widiarti@dosen.usd.ac.id</a>
                       </p>
                     </div>
                   </div>
@@ -271,12 +289,11 @@
           <div class="col-xl-6" data-aos="fade-up" data-aos-delay="300">
             <div class="image-wrapper">
               <div class="images position-relative" data-aos="zoom-out" data-aos-delay="400">
-                <img src="./assets/img/tim.png" alt="Team JawaLens" class="img-fluid main-image rounded-4">
-                <!-- <img src="./assets/img/about-2.webp" alt="Team Discussion" class="img-fluid small-image rounded-4"> -->
+                <img src="./assets/img/tim.webp" alt="Team JawaLens" class="img-fluid main-image rounded-4 shadow-lg">
               </div>
               <div class="experience-badge floating">
-                <h3>2+ <span>Years</span></h3>
-                <p>Of innovation in cultural preservation</p>
+                <h3 data-i18n="about.exp_years">2+ <span>Tahun</span></h3>
+                <p data-i18n="about.exp_desc">Inovasi riset &amp; pelestarian budaya digital</p>
               </div>
             </div>
           </div>
@@ -287,15 +304,14 @@
     </section><!-- /About Section -->
 
     <!-- Features Section -->
-    <section id="fitur" class="features section">
+    <section id="fitur" class="features section light-background">
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Fitur & Cara Penggunaan</h2>
-        <p>
-          JawaLens menyediakan fitur transliterasi aksara Jawa ke Latin secara real-time, mendukung pelestarian budaya
-          dan pendidikan. Pengguna dapat mengikuti petunjuk mudah untuk mengunduh dan menggunakan aplikasi, serta
-          mendapatkan solusi cepat jika mengalami masalah teknis.
+        <h2 data-i18n="feat.title">Fitur &amp; Cara Penggunaan</h2>
+        <p data-i18n="feat.subtitle">
+          JawaLens menyediakan fitur transliterasi aksara Jawa ke Latin secara real-time untuk mendukung pelestarian
+          budaya dan pendidikan, lengkap dengan panduan instalasi dan troubleshooting cepat.
         </p>
       </div><!-- End Section Title -->
 
@@ -307,21 +323,21 @@
 
             <li class="nav-item">
               <a class="nav-link active show" data-bs-toggle="tab" data-bs-target="#features-tab-1">
-                <h4>Fitur</h4>
+                <h4 data-i18n="feat.tab1">Fitur</h4>
               </a>
-            </li><!-- End tab nav item -->
+            </li>
 
             <li class="nav-item">
               <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-2">
-                <h4>Cara Penggunaan</h4>
-              </a><!-- End tab nav item -->
-
+                <h4 data-i18n="feat.tab2">Cara Penggunaan</h4>
+              </a>
             </li>
+
             <li class="nav-item">
               <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tab-3">
-                <h4>Tips & Trik</h4>
+                <h4 data-i18n="feat.tab3">Tips &amp; Trik</h4>
               </a>
-            </li><!-- End tab nav item -->
+            </li>
 
           </ul>
 
@@ -330,141 +346,117 @@
         <div class="tab-content" data-aos="fade-up" data-aos-delay="200">
 
           <div class="tab-pane fade active show" id="features-tab-1">
-            <div class="row">
+            <div class="row align-items-center">
               <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
-                <h3>Fitur Yang Ditawarkan</h3>
-                <p class="fst-italic">
+                <h3 data-i18n="feat.t1_title">Fitur Yang Ditawarkan</h3>
+                <p class="fst-italic" data-i18n="feat.t1_italic">
                   Eksplorasi teknologi dengan berbagai fitur unggulan yang dirancang untuk memudahkan transliterasi
                   aksara Jawa ke Latin secara real-time, mendukung pendidikan, riset, hingga pelestarian budaya.
                 </p>
                 <ul>
                   <li>
                     <i class="bi bi-check2-all"></i>
-                    <span>
+                    <span data-i18n="feat.t1_l1">
                       Transliterasi Real-Time untuk mengubah aksara Jawa ke aksara Latin secara langsung dengan akurasi
                       tinggi.
                     </span>
                   </li>
                   <li>
                     <i class="bi bi-check2-all"></i>
-                    <span>
-                      Integrasi Augmented Reality (AR) untuk memanfaatkan teknologi AR dalam meningkatkan pengalaman
-                      interaktif saat membaca teks Jawa.
+                    <span data-i18n="feat.t1_l2">
+                      Integrasi Augmented Reality (AR) untuk meningkatkan pengalaman interaktif saat membaca teks
+                      aksara Jawa.
                     </span>
                   </li>
                   <li>
-                    <i class="bi bi-check2-all"> </i>
-                    <span>
-                      Antarmuka Pengguna Ramah dengan desain yang mudah digunakan dan intuitif, memungkinkan siapa saja
-                      untuk mengoperasikan aplikasi dengan mudah.
+                    <i class="bi bi-check2-all"></i>
+                    <span data-i18n="feat.t1_l3">
+                      Antarmuka ramah pengguna dengan desain yang sederhana dan intuitif sehingga mudah dioperasikan
+                      siapa saja.
                     </span>
                   </li>
                 </ul>
               </div>
               <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="./assets/img/features-illustration-1.webp" alt="" class="img-fluid">
+                <img src="./assets/img/features-illustration-1.webp" alt="Fitur JawaLens" class="img-fluid">
               </div>
             </div>
           </div><!-- End tab content item -->
 
           <div class="tab-pane fade" id="features-tab-2">
-            <div class="row">
+            <div class="row align-items-center">
               <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
-                <h3>Cara Penggunaan</h3>
-                <p class="fst-italic">
-                  Ikuti langkah-langkah mudah untuk menggunakan aplikasi JawaLens. Mulai dari pengunduhan, instalasi,
-                  hingga cara memanfaatkan fitur utama seperti transliterasi otomatis.
+                <h3 data-i18n="feat.t2_title">Cara Penggunaan</h3>
+                <p class="fst-italic" data-i18n="feat.t2_italic">
+                  Ikuti langkah-langkah mudah untuk mulai menggunakan aplikasi JawaLens dari pengunduhan hingga
+                  pemindaian marker.
                 </p>
                 <ul>
+                  <li><i class="bi bi-check2-all"></i><span data-i18n="feat.t2_l1">Klik tombol "Download App" di halaman
+                      utama.</span></li>
+                  <li><i class="bi bi-check2-all"></i><span data-i18n="feat.t2_l2">Tunggu proses pengunduhan berkas APK
+                      selesai.</span></li>
+                  <li><i class="bi bi-check2-all"></i><span data-i18n="feat.t2_l3">Install aplikasi JawaLens pada
+                      perangkat Android Anda.</span></li>
+                  <li><i class="bi bi-check2-all"></i><span data-i18n="feat.t2_l4">Buka aplikasi "JawaLens" lalu pilih
+                      menu "Play".</span></li>
                   <li>
                     <i class="bi bi-check2-all"></i>
-                    <span>
-                      Klik tombol "Download App"
+                    <span data-i18n="feat.t2_l5">
+                      Akses marker resmi pada <a
+                        href="https://drive.google.com/file/d/1jtLMVwIZ4vrJN5Dk7vHBJNaHceZvPtMD/view" target="_blank"
+                        rel="noopener">tautan marker berikut</a>.
                     </span>
                   </li>
-                  <li>
-                    <i class="bi bi-check2-all"></i>
-                    <span>
-                      Tunggu proses download selesai
-                    </span>
-                  </li>
-                  <li>
-                    <i class="bi bi-check2-all"></i>
-                    <span>
-                      Install Aplikasi JawaLens
-                    </span>
-                  </li>
-                  <li>
-                    <i class="bi bi-check2-all"></i>
-                    <span>
-                      Buka aplikasi "JawaLens"
-                    </span>
-                  </li>
-                  <li>
-                    <i class="bi bi-check2-all"></i>
-                    <span>
-                      Klik menu "Play"
-                    </span>
-                  </li>
-                  <li>
-                    <i class="bi bi-check2-all"></i>
-                    <span>
-                      Akses marker pada <a
-                        href="https://drive.google.com/file/d/1jtLMVwIZ4vrJN5Dk7vHBJNaHceZvPtMD/view">link marker</a>
-                    </span>
-                  </li>
-                  <li>
-                    <i class="bi bi-check2-all"></i>
-                    <span>
-                      Arahkan kamera Handphone anda ke pada marker yang tersedia
-                    </span>
-                  </li>
+                  <li><i class="bi bi-check2-all"></i><span data-i18n="feat.t2_l6">Arahkan kamera ponsel Anda ke marker
+                      untuk melihat hasil transliterasi.</span></li>
                 </ul>
               </div>
               <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="./assets/img/features-illustration-2.webp" alt="" class="img-fluid">
+                <img src="./assets/img/features-illustration-2.webp" alt="Cara Penggunaan JawaLens" class="img-fluid">
               </div>
             </div>
           </div><!-- End tab content item -->
 
           <div class="tab-pane fade" id="features-tab-3">
-            <div class="row">
+            <div class="row align-items-center">
               <div class="col-lg-6 order-2 order-lg-1 mt-3 mt-lg-0 d-flex flex-column justify-content-center">
-                <h3>Tips & Trik Jika Ada Error</h3>
-                <p class="fst-italic">
-                  Solusi cepat untuk mengatasi kendala yang mungkin terjadi, disertai panduan troubleshooting untuk
-                  memastikan pengalaman penggunaan tetap optimal.
+                <h3 data-i18n="feat.t3_title">Tips &amp; Trik Jika Ada Kendala</h3>
+                <p class="fst-italic" data-i18n="feat.t3_italic">
+                  Solusi cepat untuk mengatasi kendala teknis yang mungkin terjadi agar pengalaman penggunaan tetap
+                  optimal.
                 </p>
                 <ul>
                   <li>
                     <i class="bi bi-check2-all"></i>
-                    <span>
-                      Cara mengatasi kamera Handphone gelap atau berwarna hitam
-                    </span>
+                    <span data-i18n="feat.t3_q1"><strong>Kamera ponsel gelap atau berwarna hitam:</strong></span>
                   </li>
-                  <p class="fst-italic">
-                    1. Buka Playstore kemudian cari aplikasi "Layanan Google Play For AR" atau bisa mengakses pada link
-                    <a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Aplikasi Layanan Google
-                      Play For AR</a>
-                  </p>
-
+                </ul>
+                <p class="ps-4 text-muted small" data-i18n="feat.t3_a1">
+                  Buka Google Play Store, cari aplikasi "Layanan Google Play untuk AR" atau akses melalui
+                  <a href="https://play.google.com/store/apps/details?id=com.google.ar.core" target="_blank"
+                    rel="noopener">tautan resmi ini</a>,
+                  lalu periksa/perbarui atau sesuaikan instalasinya sebelum membuka kembali JawaLens.
+                </p>
+                <ul>
                   <li>
                     <i class="bi bi-check2-all"></i>
-                    <span>
-                      Cara mengatasi hasil tersangkut padahal sudah melakukan scan pada marker lainnya
-                    </span>
+                    <span data-i18n="feat.t3_q2"><strong>Hasil scan tersangkut pada marker sebelumnya:</strong></span>
                   </li>
-                  <p class="fst-italic">
-                    1. Silahkan tutup sebentar kamera Handphone anda sehingga menjadi gelap, kemudian buka kembali dan
-                    cobalah scan kembali marker yang anda inginkan <br><br>
-                    2. Atau anda bisa menekan tombol kembali yang ada pada bagian bawah kiri layar Handphone anda untuk
-                    kembali ke menu utama aplikasi kemudian klik kembali tombol play untuk melakukan scan baru pada
-                    marker yang anda inginkan
-                  </p>
                 </ul>
+                <p class="ps-4 text-muted small" data-i18n="feat.t3_a2">
+                  1. Tutup sebentar lensa kamera ponsel Anda hingga gelap, lalu arahkan kembali ke marker baru.<br>
+                  2. Atau tekan tombol kembali di kiri bawah layar untuk kembali ke menu utama, lalu klik "Play" lagi.
+                </p>
+                <div class="mt-2">
+                  <a href="./tutorial.html" class="btn btn-sm btn-outline-cultural rounded-pill px-3"
+                    data-i18n="feat.t3_btn">
+                    <i class="bi bi-journal-text me-1"></i> Baca Panduan Lengkap
+                  </a>
+                </div>
               </div>
               <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="./assets/img/features-illustration-3.webp" alt="" class="img-fluid">
+                <img src="./assets/img/features-illustration-3.webp" alt="Tips dan Trik JawaLens" class="img-fluid">
               </div>
             </div>
           </div><!-- End tab content item -->
@@ -485,39 +477,38 @@
           <div class="col-xl-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
             <div class="feature-box orange">
               <i class="bi bi-award"></i>
-              <h4><a href="./haki.html">Sertifikasi
-                  HAKI</a></h4>
-              <p>Kami telah memperoleh pengakuan resmi melalui sertifikasi HAKI untuk memastikan keaslian dan
-                perlindungan hak cipta.</p>
+              <h4><a href="./haki.html" data-i18n="nav.haki">Sertifikasi HAKI</a></h4>
+              <p data-i18n="fc.c1_d">Telah memperoleh pengakuan resmi melalui sertifikasi HAKI untuk menjamin keaslian
+                dan perlindungan hak cipta.</p>
             </div>
-          </div><!-- End Feature Borx-->
+          </div>
 
           <div class="col-xl-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
             <div class="feature-box blue">
               <i class="bi bi-patch-check"></i>
-              <h4>Keamanan Data</h4>
-              <p>Sistem kami dirancang untuk melindungi privasi dan keamanan data Anda dengan teknologi enkripsi
-                terbaru.</p>
+              <h4 data-i18n="fc.c2_t">Keamanan Data</h4>
+              <p data-i18n="fc.c2_d">Dirancang dengan perhatian terhadap privasi pengguna serta pemrosesan kamera yang
+                aman dan lokal.</p>
             </div>
-          </div><!-- End Feature Borx-->
+          </div>
 
           <div class="col-xl-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
             <div class="feature-box green">
               <i class="bi bi-sunrise"></i>
-              <h4>Ramah Lingkungan</h4>
-              <p>Produk kami dikembangkan dengan prinsip keberlanjutan, ramah lingkungan, dan mendukung pelestarian
-                alam.</p>
+              <h4 data-i18n="hero.stat3_t">Pelestarian Budaya</h4>
+              <p data-i18n="fc.c3_d">Mendukung pembelajaran aksara tradisional Nusantara agar tetap relevan bagi
+                generasi digital masa kini.</p>
             </div>
-          </div><!-- End Feature Borx-->
+          </div>
 
           <div class="col-xl-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
             <div class="feature-box red">
               <i class="bi bi-shield-check"></i>
-              <h4><a href="./keamanan.html">Aman Digunakan</a></h4>
-              <p>Produk ini telah melalui uji kualitas menyeluruh untuk memastikan keamanan dan kenyamanan dalam
-                penggunaan sehari-hari.</p>
+              <h4><a href="./keamanan.html" data-i18n="fc.c4_t">Aman Digunakan</a></h4>
+              <p data-i18n="fc.c4_d">Telah melalui pengujian pemindaian malware melalui VirusTotal dan Jotti's Malware
+                Scan.</p>
             </div>
-          </div><!-- End Feature Borx-->
+          </div>
 
         </div>
 
@@ -537,52 +528,47 @@
             <div class="feature-item text-end mb-5" data-aos="fade-right" data-aos-delay="200">
               <div class="d-flex align-items-center justify-content-end gap-4">
                 <div class="feature-content">
-                  <h3>Mudah Digunakan</h3>
-                  <p>
-                    Highlight kompatibilitas aplikasi untuk berbagai perangkat, baik Android
-                  </p>
+                  <h3 data-i18n="app.f1_t">Kompatibel Android</h3>
+                  <p data-i18n="app.f1_d">Mendukung berbagai perangkat Android dengan kamera yang terintegrasi AR.</p>
                 </div>
                 <div class="feature-icon flex-shrink-0">
                   <i class="bi bi-android2"></i>
                 </div>
               </div>
-            </div><!-- End .feature-item -->
+            </div>
 
             <div class="feature-item text-end mb-5" data-aos="fade-right" data-aos-delay="300">
               <div class="d-flex align-items-center justify-content-end gap-4">
                 <div class="feature-content">
-                  <h3>Augmented Reality untuk Aksara Jawa</h3>
-                  <p>
-                    Teknologi Augmented Reality untuk mengenali dan menerjemahkan Aksara Jawa ke Latin.
-                  </p>
+                  <h3 data-i18n="app.f2_t">Augmented Reality Aksara</h3>
+                  <p data-i18n="app.f2_d">Teknologi AR untuk mengenali dan mentransliterasikan Aksara Jawa ke Latin
+                    secara langsung.</p>
                 </div>
                 <div class="feature-icon flex-shrink-0">
                   <i class="bi bi-aspect-ratio"></i>
                 </div>
               </div>
-            </div><!-- End .feature-item -->
+            </div>
 
             <div class="feature-item text-end" data-aos="fade-right" data-aos-delay="400">
               <div class="d-flex align-items-center justify-content-end gap-4">
                 <div class="feature-content">
-                  <h3>Pengenalan Budaya Jawa</h3>
-                  <p>
-                    Membantu pengguna mengenal dan memahami budaya aksara Jawa.
-                  </p>
+                  <h3 data-i18n="app.f3_t">Pengenalan Budaya Jawa</h3>
+                  <p data-i18n="app.f3_d">Membantu pengguna mengenal dan memahami kekayaan budaya aksara Jawa.</p>
                 </div>
                 <div class="feature-icon flex-shrink-0">
                   <i class="bi bi-book"></i>
                 </div>
               </div>
-            </div><!-- End .feature-item -->
+            </div>
 
           </div>
 
           <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="200">
             <div class="phone-mockup text-center">
-              <img src="./assets/img/apps.png" alt="Phone Mockup" class="img-fluid">
+              <img src="./assets/img/apps.webp" alt="Tampilan Aplikasi JawaLens" class="img-fluid">
             </div>
-          </div><!-- End Phone Mockup -->
+          </div>
 
           <div class="col-lg-4">
 
@@ -592,13 +578,11 @@
                   <i class="bi bi-check-circle"></i>
                 </div>
                 <div class="feature-content">
-                  <h3>Transliterasi Akurat</h3>
-                  <p>
-                    Menyediakan hasil transliterasi aksara dengan tingkat akurasi tinggi.
-                  </p>
+                  <h3 data-i18n="app.f4_t">Transliterasi Akurat</h3>
+                  <p data-i18n="app.f4_d">Menyajikan hasil transliterasi aksara dengan tingkat akurasi tinggi.</p>
                 </div>
               </div>
-            </div><!-- End .feature-item -->
+            </div>
 
             <div class="feature-item mb-5" data-aos="fade-left" data-aos-delay="300">
               <div class="d-flex align-items-center gap-4">
@@ -606,13 +590,11 @@
                   <i class="bi bi-ui-radios-grid"></i>
                 </div>
                 <div class="feature-content">
-                  <h3>Desain Responsif dan Modern</h3>
-                  <p>
-                    Antarmuka aplikasi yang responsif, menarik, dan mudah digunakan.
-                  </p>
+                  <h3 data-i18n="app.f5_t">Desain Responsif &amp; Modern</h3>
+                  <p data-i18n="app.f5_d">Antarmuka aplikasi yang bersih, menarik, dan nyaman digunakan.</p>
                 </div>
               </div>
-            </div><!-- End .feature-item -->
+            </div>
 
             <div class="feature-item" data-aos="fade-left" data-aos-delay="400">
               <div class="d-flex align-items-center gap-4">
@@ -620,13 +602,12 @@
                   <i class="bi bi-cpu"></i>
                 </div>
                 <div class="feature-content">
-                  <h3>Teknologi Terkini</h3>
-                  <p>
-                    Dibangun dengan teknologi modern untuk performa maksimal.
-                  </p>
+                  <h3 data-i18n="app.f6_t">Teknologi Terkini</h3>
+                  <p data-i18n="app.f6_d">Dibangun dengan riset dan teknologi computer vision modern untuk performa
+                    maksimal.</p>
                 </div>
               </div>
-            </div><!-- End .feature-item -->
+            </div>
 
           </div>
         </div>
@@ -635,6 +616,330 @@
 
     </section><!-- /Features 2 Section -->
 
+    <!-- Team Section -->
+    <section id="tim" class="team-section section">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-title text-center mb-5">
+          <span class="section-badge" data-i18n="team.badge"><i class="bi bi-people-fill"></i> Tim Pengembang</span>
+          <h2 data-i18n="team.title">Tim JawaLens</h2>
+          <p data-i18n="team.subtitle">Kolaborasi lintas disiplin antara peneliti, pengembang teknologi, perancang
+            produk, dan fasilitator komunitas untuk menghadirkan inovasi pelestarian aksara Jawa.</p>
+        </div>
+
+        <!-- Tier 1: Founders & Executive Leadership -->
+        <div class="team-tier-header" data-aos="fade-up" data-aos-delay="100">
+          <h3 class="team-tier-title" data-i18n="team.tier1"><i class="bi bi-award-fill"></i> Pimpinan &amp; Pendiri
+            (Founders &amp; C-Level)</h3>
+          <span class="team-tier-count" data-i18n="team.tier1_count">7 Anggota Inti</span>
+        </div>
+
+        <div class="row g-4 justify-content-center mb-5" data-aos="fade-up" data-aos-delay="150">
+          <div class="col-lg-4 col-md-6">
+            <div class="team-card is-ceo">
+              <div class="team-card-top">
+                <img src="./assets/img/ceo.webp" alt="Prof. Dr. Ir. Anastasia Rita Widiarti" class="team-avatar-img">
+                <div>
+                  <span class="team-role-pill">Founder &amp; CEO</span>
+                  <h4 class="team-name">Prof. Dr. Ir. Anastasia Rita Widiarti</h4>
+                </div>
+              </div>
+              <p class="team-title">Chief Executive Officer (CEO) JawaLens</p>
+              <div class="team-bio-wrap"><a href="https://www.usd.ac.id/detail_dosen.php?id=00103" target="_blank"
+                  rel="noopener" class="team-bio-link"><i class="bi bi-mortarboard-fill"></i> <span
+                    data-i18n="team.bio_usd">Profil Dosen USD</span> <i
+                    class="bi bi-box-arrow-up-right ms-auto"></i></a></div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="team-card">
+              <div class="team-card-top">
+                <img src="./assets/img/co-counder.webp" alt="Dr. Fransisca Tjandrasih Adji, M.Hum."
+                  class="team-avatar-img">
+                <div>
+                  <span class="team-role-pill gold">Co-Founder &amp; CSO</span>
+                  <h4 class="team-name">Dr. Fransisca Tjandrasih Adji, M.Hum.</h4>
+                </div>
+              </div>
+              <p class="team-title">Chief Data / Science Officer (CSO)</p>
+              <div class="team-bio-wrap"><a href="https://www.usd.ac.id/detail_dosen.php?id=00433" target="_blank"
+                  rel="noopener" class="team-bio-link"><i class="bi bi-mortarboard-fill"></i> <span
+                    data-i18n="team.bio_usd">Profil Dosen USD</span> <i
+                    class="bi bi-box-arrow-up-right ms-auto"></i></a></div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="team-card">
+              <div class="team-card-top">
+                <img src="./assets/img/co-counder-and-cto-1.webp" alt="Prita Haryani, S.Pd., M.Eng."
+                  class="team-avatar-img">
+                <div>
+                  <span class="team-role-pill">Co-Founder &amp; CTO</span>
+                  <h4 class="team-name">Prita Haryani, S.Pd., M.Eng.</h4>
+                </div>
+              </div>
+              <p class="team-title">Chief Technology Officer (CTO)</p>
+              <div class="team-bio-wrap"><a href="https://www.linkedin.com/in/prita-haryani-325b41177/" target="_blank"
+                  rel="noopener" class="team-bio-link linkedin"><i class="bi bi-linkedin"></i> <span
+                    data-i18n="team.bio_linkedin">Profil LinkedIn</span> <i
+                    class="bi bi-box-arrow-up-right ms-auto"></i></a></div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="team-card">
+              <div class="team-card-top">
+                <div class="team-avatar">YA</div>
+                <div>
+                  <span class="team-role-pill">Co-Founder &amp; CPO</span>
+                  <h4 class="team-name">Yulius Agung Trisnanto, S.Kom.</h4>
+                </div>
+              </div>
+              <p class="team-title">Chief Product Officer (CPO)</p>
+              <div class="team-bio-wrap"><a href="https://www.linkedin.com/in/yuliusagungt/" target="_blank"
+                  rel="noopener" class="team-bio-link linkedin"><i class="bi bi-linkedin"></i> <span
+                    data-i18n="team.bio_linkedin">Profil LinkedIn</span> <i
+                    class="bi bi-box-arrow-up-right ms-auto"></i></a></div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="team-card">
+              <div class="team-card-top">
+                <img src="./assets/img/co-counder-and-cto-2.webp" alt="FX. Bima Yudha Pratama, S.Kom."
+                  class="team-avatar-img">
+                <div>
+                  <span class="team-role-pill">Co-Founder &amp; CPO</span>
+                  <h4 class="team-name">FX. Bima Yudha Pratama, S.Kom.</h4>
+                </div>
+              </div>
+              <p class="team-title">Chief Product Officer (CPO)</p>
+              <div class="team-bio-wrap"><a href="https://www.linkedin.com/in/fx-bima-yudha-pratama/" target="_blank"
+                  rel="noopener" class="team-bio-link linkedin"><i class="bi bi-linkedin"></i> <span
+                    data-i18n="team.bio_linkedin">Profil LinkedIn</span> <i
+                    class="bi bi-box-arrow-up-right ms-auto"></i></a></div>
+            </div>
+          </div>
+
+
+
+          <div class="col-lg-4 col-md-6">
+            <div class="team-card">
+              <div class="team-card-top">
+                <img src="./assets/img/co-counder-and-coo.webp" alt="Maria Dena Haruminanta" class="team-avatar-img">
+                <div>
+                  <span class="team-role-pill gold">Co-Founder &amp; COO</span>
+                  <h4 class="team-name">Maria Dena Haruminanta</h4>
+                </div>
+              </div>
+              <p class="team-title">COO / Head of Growth</p>
+              <div class="team-bio-wrap"><a href="https://www.linkedin.com/in/mariaharuminanta/" target="_blank"
+                  rel="noopener" class="team-bio-link linkedin"><i class="bi bi-linkedin"></i> <span
+                    data-i18n="team.bio_linkedin">Profil LinkedIn</span> <i
+                    class="bi bi-box-arrow-up-right ms-auto"></i></a></div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="team-card">
+              <div class="team-card-top">
+                <img src="./assets/img/assistant-cpo.webp" alt="Gerardus Kristha Bayu Indraputra, S.Kom."
+                  class="team-avatar-img">
+                <div>
+                  <span class="team-role-pill">Assistant CPO</span>
+                  <h4 class="team-name">Gerardus Kristha Bayu Indraputra, S.Kom.</h4>
+                </div>
+              </div>
+              <p class="team-title">Assistant Chief Product Officer (CPO)</p>
+              <div class="team-bio-wrap"><a
+                  href="https://www.linkedin.com/in/gerardus-kristha-bayu-indraputra-346479348/" target="_blank"
+                  rel="noopener" class="team-bio-link linkedin"><i class="bi bi-linkedin"></i> <span
+                    data-i18n="team.bio_linkedin">Profil LinkedIn</span> <i
+                    class="bi bi-box-arrow-up-right ms-auto"></i></a></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tier 2: Execution Team & Community/Field Facilitators -->
+        <div class="team-tier-header" data-aos="fade-up" data-aos-delay="150">
+          <h3 class="team-tier-title" data-i18n="team.tier2"><i class="bi bi-diagram-3-fill"></i> Tim Eksekusi &amp;
+            Fasilitator Lapangan</h3>
+          <span class="team-tier-count" data-i18n="team.tier2_count">4 Anggota</span>
+        </div>
+
+        <div class="row g-4 justify-content-center mb-5" data-aos="fade-up" data-aos-delay="200">
+          <div class="col-lg-3 col-md-6">
+            <div class="team-card">
+              <div class="team-card-top">
+                <img src="./assets/img/execution-team.webp" alt="Susilawati Endah Peni Adji, M.Hum."
+                  class="team-avatar-img">
+                <div>
+                  <span class="team-role-pill gold">Execution Team</span>
+                  <h4 class="team-name">Susilawati Endah Peni Adji, M.Hum.</h4>
+                </div>
+              </div>
+              <p class="team-title">Dedicated Execution Team</p>
+              <div class="team-bio-wrap">
+                <a href="https://www.usd.ac.id/detail_dosen.php?id=01219" target="_blank" rel="noopener"
+                  class="team-bio-link"><i class="bi bi-mortarboard-fill"></i> <span data-i18n="team.bio_usd">Profil
+                    Dosen USD</span> <i class="bi bi-box-arrow-up-right ms-auto"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="team-card">
+              <div class="team-card-top">
+                <img src="./assets/img/field-facilitator-1.webp" alt="Eko Hari Parmadi, S.Si., M.Kom."
+                  class="team-avatar-img">
+                <div>
+                  <span class="team-role-pill">Field Facilitator</span>
+                  <h4 class="team-name">Eko Hari Parmadi, S.Si., M.Kom.</h4>
+                </div>
+              </div>
+              <p class="team-title">Community &amp; Field Facilitator</p>
+              <div class="team-bio-wrap">
+                <a href="https://www.usd.ac.id/detail_dosen.php?id=00346" target="_blank" rel="noopener"
+                  class="team-bio-link"><i class="bi bi-mortarboard-fill"></i> <span data-i18n="team.bio_usd">Profil
+                    Dosen USD</span> <i class="bi bi-box-arrow-up-right ms-auto"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="team-card">
+              <div class="team-card-top">
+                <img src="./assets/img/field-facilitator-2.webp" alt="Ir. Henricus Agung Hernawan, S.T., M.Kom."
+                  class="team-avatar-img">
+                <div>
+                  <span class="team-role-pill">Field Facilitator</span>
+                  <h4 class="team-name">Ir. Henricus Agung Hernawan, S.T., M.Kom.</h4>
+                </div>
+              </div>
+              <p class="team-title">Community &amp; Field Facilitator</p>
+              <div class="team-bio-wrap">
+                <a href="https://www.usd.ac.id/detail_dosen.php?id=00511" target="_blank" rel="noopener"
+                  class="team-bio-link"><i class="bi bi-mortarboard-fill"></i> <span data-i18n="team.bio_usd">Profil
+                    Dosen USD</span> <i class="bi bi-box-arrow-up-right ms-auto"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="team-card">
+              <div class="team-card-top">
+                <img src="./assets/img/field-facilitator-3.webp" alt="Dr. Alb. Agung Hadhiatma, M.T."
+                  class="team-avatar-img">
+                <div>
+                  <span class="team-role-pill">Field Facilitator</span>
+                  <h4 class="team-name">Dr. Alb. Agung Hadhiatma, M.T.</h4>
+                </div>
+              </div>
+              <p class="team-title">Community &amp; Field Facilitator</p>
+              <div class="team-bio-wrap">
+                <a href="https://www.usd.ac.id/detail_dosen.php?id=00082" target="_blank" rel="noopener"
+                  class="team-bio-link"><i class="bi bi-mortarboard-fill"></i> <span data-i18n="team.bio_usd">Profil
+                    Dosen USD</span> <i class="bi bi-box-arrow-up-right ms-auto"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tier 3: Assistant Community & Field Facilitators -->
+        <div class="team-tier-header" data-aos="fade-up" data-aos-delay="200">
+          <h3 class="team-tier-title" data-i18n="team.tier3"><i class="bi bi-person-badge-fill"></i> Assistant Community
+            &amp; Field Facilitators</h3>
+          <span class="team-tier-count" data-i18n="team.tier3_count">13 Anggota</span>
+        </div>
+
+        <div class="team-group-box" data-aos="fade-up" data-aos-delay="250">
+          <div class="row g-3">
+            <div class="col-lg-4 col-md-6">
+              <div class="team-member-chip">
+                <div class="chip-initials">BA</div>
+                <div class="chip-name">Bernadeta Avrilya Hayung Driyandita</div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="team-member-chip">
+                <div class="chip-initials">YD</div>
+                <div class="chip-name">Yosephine Dea Naisela Manubelu</div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="team-member-chip">
+                <div class="chip-initials">CA</div>
+                <div class="chip-name">Caroline Anastasya</div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="team-member-chip">
+                <div class="chip-initials">PF</div>
+                <div class="chip-name">Pani Fidelia G</div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="team-member-chip">
+                <div class="chip-initials">CS</div>
+                <div class="chip-name">Cicilia Sawo Toyo Nggumbe</div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="team-member-chip">
+                <div class="chip-initials">AN</div>
+                <div class="chip-name">Angela Natasya Hariyono</div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="team-member-chip">
+                <div class="chip-initials">FN</div>
+                <div class="chip-name">Florentina Natalia Anggraeni</div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="team-member-chip">
+                <div class="chip-initials">FH</div>
+                <div class="chip-name">Fatma Hermione</div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="team-member-chip">
+                <div class="chip-initials">EE</div>
+                <div class="chip-name">Erive Ester Janne Moka</div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="team-member-chip">
+                <div class="chip-initials">AA</div>
+                <div class="chip-name">Antonia Anastasia Ndang</div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="team-member-chip">
+                <div class="chip-initials">MR</div>
+                <div class="chip-name">Maria Revani Keo Ceme</div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="team-member-chip">
+                <div class="chip-initials">VU</div>
+                <div class="chip-name">Virginia Uge</div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="team-member-chip">
+                <div class="chip-initials">MD</div>
+                <div class="chip-name">Maria Delviana Lipat Suban</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section><!-- /Team Section -->
+
     <!-- Call To Action Section -->
     <section id="call-to-action" class="call-to-action section">
 
@@ -642,13 +947,14 @@
 
         <div class="row content justify-content-center align-items-center position-relative">
           <div class="col-lg-8 mx-auto text-center">
-            <h2 class="display-4 mb-4">JawaLens: Jembatan Budaya dan Teknologi</h2>
-            <!-- <p class="mb-4">Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae;
-              Donec velit neque, auctor sit amet aliquam vel</p>
-            <a href="#" class="btn btn-cta">Call To Action</a> -->
+            <h2 class="display-4 mb-4" data-i18n="cta1.title">JawaLens: Jembatan Budaya dan Teknologi</h2>
+            <p class="mb-4" data-i18n="cta1.desc">Mulai eksplorasi Aksara Jawa dengan pengalaman Augmented Reality
+              secara langsung di perangkat Android Anda.</p>
+            <a href="https://s.id/jawalens" target="_blank" rel="noopener" class="btn btn-cta" data-i18n="cta1.btn">
+              <i class="bi bi-android2 me-2"></i>Download JawaLens
+            </a>
           </div>
 
-          <!-- Abstract Background Elements -->
           <div class="shape shape-1">
             <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
               <path
@@ -665,7 +971,6 @@
             </svg>
           </div>
 
-          <!-- Dot Pattern Groups -->
           <div class="dots dots-1">
             <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
               <pattern id="dot-pattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -700,177 +1005,98 @@
     <!-- Testimonials Section -->
     <section id="testimonials" class="testimonials section light-background">
 
-      <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Testimonials</h2>
-        <p>Berikut ulasan sobat JawaLens yang menggunakan aplikasi JawaLens</p>
-      </div><!-- End Section Title -->
+        <h2 data-i18n="testi.title">Testimoni Pengguna</h2>
+        <p data-i18n="testi.subtitle">Berikut ulasan sobat JawaLens yang telah mencoba dan mengevaluasi aplikasi
+          JawaLens</p>
+      </div>
 
       <div class="container">
 
-        <div class="row g-5">
+        <div class="row g-4">
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
             <div class="testimonial-item">
-              <!-- <img src="./assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt=""> -->
               <h3>Even Dimas Eka Prasetya</h3>
-              <h4>Mahasiswa</h4>
+              <h4 data-i18n="testi.r1">Mahasiswa</h4>
               <div class="stars">
                 <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
                   class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
               </div>
               <p>
                 <i class="bi bi-quote quote-icon-left"></i>
-                <span>
-                  Even memberikan penilaian "sedang" untuk kemudahan penggunaan aplikasi JavaLens. Beberapa fitur
+                <span data-i18n="testi.q1">
+                  Even memberikan penilaian "sedang" untuk kemudahan penggunaan aplikasi JawaLens. Beberapa fitur
                   seperti pengoperasian dan pengenalan marker masih memerlukan perbaikan. Dia mengapresiasi fitur
-                  capture foto tetapi mencatat adanya bug. Dia menyarankan agar aplikasi dikembangkan untuk mendukung
-                  penulisan manual sehingga dapat dipindai.
+                  capture foto dan menyarankan dukungan pemindaian tulisan manual.
                 </span>
                 <i class="bi bi-quote quote-icon-right"></i>
               </p>
             </div>
-          </div><!-- End testimonial item -->
+          </div>
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
             <div class="testimonial-item">
-              <!-- <img src="./assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt=""> -->
               <h3>Euis Shariasih</h3>
-              <h4>Dosen</h4>
+              <h4 data-i18n="testi.r2">Dosen</h4>
               <div class="stars">
                 <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
                   class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
               </div>
               <p>
                 <i class="bi bi-quote quote-icon-left"></i>
-                <span>
-                  Euis merasa aplikasi JavaLens cukup mudah digunakan. Penilaian tinggi diberikan untuk kemudahan unduh,
-                  instalasi, dan penggunaan fitur capture foto. Namun, dia memberikan masukan agar aplikasi terus
-                  dikembangkan untuk meningkatkan pengalaman pengguna.
+                <span data-i18n="testi.q2">
+                  Euis merasa aplikasi JawaLens cukup mudah digunakan. Penilaian tinggi diberikan untuk kemudahan unduh,
+                  instalasi, dan penggunaan fitur capture foto, serta memberi masukan agar aplikasi terus dikembangkan.
                 </span>
                 <i class="bi bi-quote quote-icon-right"></i>
               </p>
             </div>
-          </div><!-- End testimonial item -->
+          </div>
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
             <div class="testimonial-item">
-              <!-- <img src="./assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt=""> -->
               <h3>Bertha Jayanti Nurtiana</h3>
-              <h4>Masyarakat Umum</h4>
+              <h4 data-i18n="testi.r3">Masyarakat Umum</h4>
               <div class="stars">
                 <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
                   class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
               </div>
               <p>
                 <i class="bi bi-quote quote-icon-left"></i>
-                <span>
-                  Bertha menilai aplikasi ini "baik" dengan semua fitur mendapat penilaian rata-rata. Dia menyarankan
-                  agar fitur-fitur dalam aplikasi lebih sering diperbarui untuk menjaga relevansi dan meningkatkan
-                  kualitas aplikasi.
+                <span data-i18n="testi.q3">
+                  Bertha menilai aplikasi ini "baik" dengan seluruh fitur berjalan seimbang. Dia menyarankan agar
+                  fitur-fitur dalam aplikasi lebih sering diperbarui untuk menjaga relevansi dan meningkatkan kualitas.
                 </span>
                 <i class="bi bi-quote quote-icon-right"></i>
               </p>
             </div>
-          </div><!-- End testimonial item -->
+          </div>
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
             <div class="testimonial-item">
-              <!-- <img src="./assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt=""> -->
               <h3>Habib Marzuqi</h3>
-              <h4>Dosen</h4>
+              <h4 data-i18n="testi.r4">Dosen</h4>
               <div class="stars">
                 <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
                   class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
               </div>
               <p>
                 <i class="bi bi-quote quote-icon-left"></i>
-                <span>
-                  Habib memberikan ulasan positif dengan penilaian "baik". Dia menyebut bahwa aplikasi ini mantap dan
-                  perlu terus dikembangkan. Saran unik yang dia berikan adalah agar asset atau marker dapat diunduh
-                  setelah instalasi untuk mengurangi ukuran awal aplikasi. Dengan begitu, aplikasi tidak terkesan besar
-                  saat diunduh.
+                <span data-i18n="testi.q4">
+                  Habib memberikan ulasan positif dengan penilaian "baik". Dia menyarankan agar aset atau marker dapat
+                  diunduh setelah instalasi untuk mengurangi ukuran awal aplikasi saat diunduh.
                 </span>
                 <i class="bi bi-quote quote-icon-right"></i>
               </p>
             </div>
-          </div><!-- End testimonial item -->
+          </div>
 
         </div>
 
       </div>
 
     </section><!-- /Testimonials Section -->
-
-
-    <!-- Services Section -->
-    <!-- <section id="services" class="services section light-background">
-
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Aplikasi Lainnya</h2>
-        <p>JawaLens selain membuat aplikasi Augmented Reality</p>
-      </div>
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="row g-4">
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="service-card d-flex">
-              <div class="icon flex-shrink-0">
-                <i class="bi bi-activity"></i>
-              </div>
-              <div>
-                <h3>Nesciunt Mete</h3>
-                <p>Provident nihil minus qui consequatur non omnis maiores. Eos accusantium minus dolores iure
-                  perferendis tempore et consequatur.</p>
-                <a href="service-details.html" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-            <div class="service-card d-flex">
-              <div class="icon flex-shrink-0">
-                <i class="bi bi-diagram-3"></i>
-              </div>
-              <div>
-                <h3>Eosle Commodi</h3>
-                <p>Ut autem aut autem non a. Sint sint sit facilis nam iusto sint. Libero corrupti neque eum hic non ut
-                  nesciunt dolorem.</p>
-                <a href="service-details.html" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="service-card d-flex">
-              <div class="icon flex-shrink-0">
-                <i class="bi bi-easel"></i>
-              </div>
-              <div>
-                <h3>Ledo Markt</h3>
-                <p>Ut excepturi voluptatem nisi sed. Quidem fuga consequatur. Minus ea aut. Vel qui id voluptas adipisci
-                  eos earum corrupti.</p>
-                <a href="service-details.html" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
-            <div class="service-card d-flex">
-              <div class="icon flex-shrink-0">
-                <i class="bi bi-clipboard-data"></i>
-              </div>
-              <div>
-                <h3>Asperiores Commodit</h3>
-                <p>Non et temporibus minus omnis sed dolor esse consequatur. Cupiditate sed error ea fuga sit provident
-                  adipisci neque.</p>
-                <a href="service-details.html" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section> -->
 
     <!-- Faq Section -->
     <section class="faq-9 faq section light-background" id="faq">
@@ -879,8 +1105,9 @@
         <div class="row">
 
           <div class="col-lg-5" data-aos="fade-up">
-            <h2 class="faq-title">Anda memiliki pertanyaan?</h2>
-            <p class="faq-description">Semoga FAQ berikut dapat menjawab pertanyaan anda</p>
+            <h2 class="faq-title" data-i18n="faq.title">Pertanyaan yang Sering Diajukan</h2>
+            <p class="faq-description" data-i18n="faq.subtitle">Temukan jawaban cepat seputar pengunduhan, instalasi,
+              hingga pemecahan masalah aplikasi JawaLens.</p>
             <div class="faq-arrow d-none d-lg-block" data-aos="fade-up" data-aos-delay="200">
               <svg class="faq-arrow" width="200" height="211" viewBox="0 0 200 211" fill="none"
                 xmlns="http://www.w3.org/2000/svg">
@@ -895,75 +1122,76 @@
             <div class="faq-container">
 
               <div class="faq-item">
-                <h3>Bagaimana cara mengunduh aplikasi JawaLens?</h3>
-                <div class="faq-content">
+                <h3 data-i18n="faq.q1">Bagaimana cara mengunduh aplikasi JawaLens?</h3>
+                <div class="faq-content" data-i18n="faq.a1">
                   <ol>
-                    <li>Akses Website S.id Resmi Kami di s.id/jawalens</li>
-                    <li>Sroll ke bawah menuju bagian "Log Version JawaLens Application"</li>
-                    <li>Klik link Aplikasi yang ada tanda "Current Update"</li>
-                    <li>Tunggu proses unduh anda hingga selesai</li>
+                    <li>Akses portal resmi kami di <a href="https://s.id/jawalens" target="_blank"
+                        rel="noopener">s.id/jawalens</a>.</li>
+                    <li>Gulir ke bawah menuju bagian "Log Version JawaLens Application".</li>
+                    <li>Klik tautan aplikasi yang memiliki tanda "Current Update".</li>
+                    <li>Tunggu proses pengunduhan hingga selesai.</li>
                   </ol>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
-              </div><!-- End Faq item-->
+              </div>
 
               <div class="faq-item">
-                <h3>Bagaimana cara menginstall aplikasi JawaLens?</h3>
-                <div class="faq-content">
+                <h3 data-i18n="faq.q2">Bagaimana cara menginstall aplikasi JawaLens?</h3>
+                <div class="faq-content" data-i18n="faq.a2">
                   <ol>
-                    <li>Buka aplikasi exploler di Handphone anda</li>
-                    <li>Klik file unduhan file aplikasi JawaLens</li>
-                    <li>Klik install</li>
-                    <li>Tunggu proses penginstalan anda hingga selesai</li>
+                    <li>Buka aplikasi File Manager / Explorer di ponsel Android Anda.</li>
+                    <li>Ketuk berkas APK JawaLens yang telah selesai diunduh.</li>
+                    <li>Izinkan instalasi jika diminta, lalu ketuk "Install".</li>
+                    <li>Tunggu proses instalasi hingga selesai.</li>
                   </ol>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
-              </div><!-- End Faq item-->
+              </div>
 
               <div class="faq-item">
-                <h3>Bagaimana cara menggunakannya?</h3>
-                <div class="faq-content">
+                <h3 data-i18n="faq.q3">Bagaimana cara menggunakannya?</h3>
+                <div class="faq-content" data-i18n="faq.a3">
                   <ol>
-                    <li>Buka aplikasi JawaLens di Handphone anda</li>
-                    <li>Tekan tombil "Play"</li>
-                    <li>Tunggu proses hingga aplikasi membuka kamera Handphone anda</li>
-                    <li>Arahkan kamera Handphone anda ke pada marker yang disediakan</li>
-                    <li>Tunggu hingga proses deteksi dan transliterasi marker selesai dan muncul di layar Handphone anda
+                    <li>Buka aplikasi JawaLens di ponsel Anda.</li>
+                    <li>Tekan tombol "Play".</li>
+                    <li>Tunggu hingga aplikasi membuka kamera ponsel Anda.</li>
+                    <li>Arahkan kamera ke marker yang disediakan.</li>
+                    <li>Tunggu beberapa saat hingga hasil deteksi dan transliterasi muncul di layar.</li>
+                  </ol>
+                </div>
+                <i class="faq-toggle bi bi-chevron-right"></i>
+              </div>
+
+              <div class="faq-item">
+                <h3 data-i18n="faq.q4">Bagaimana cara mengatasi layar hitam saat klik tombol "Play"?</h3>
+                <div class="faq-content" data-i18n="faq.a4">
+                  <ol>
+                    <li>Buka Google Play Store atau akses tautan "<a
+                        href="https://play.google.com/store/apps/details?id=com.google.ar.core" target="_blank"
+                        rel="noopener">Layanan Google Play untuk AR</a>".</li>
+                    <li>Periksa atau lakukan uninstall/reinstall layanan AR tersebut sesuai kompatibilitas perangkat.
                     </li>
+                    <li>Buka kembali aplikasi JawaLens.</li>
                   </ol>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
-              </div><!-- End Faq item-->
+              </div>
 
               <div class="faq-item">
-                <h3>Bagaimana cara mengatasi layar hitam saat klik tombol "Play"?</h3>
+                <h3 data-i18n="faq.q5">Bagaimana cara bergabung dengan kami untuk pengembangan selanjutnya?</h3>
                 <div class="faq-content">
-                  <ol>
-                    <li>Buka aplikasi "Playstore" atau bisa akses link "<a
-                        href="https://play.google.com/store/apps/details?id=com.google.ar.core">Layanan Google Play
-                        untuk AR</a>"</li>
-                    <li>Uninstall aplikasi tersebut</li>
-                    <li>Buka kembali aplikasi JawaLens</li>
-                  </ol>
+                  <p data-i18n="faq.a5">Anda dapat menghubungi email yang tertera di bagian kontak atau mengirim pesan
+                    melalui formulir di bawah ini.</p>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
-              </div><!-- End Faq item-->
-
-              <div class="faq-item">
-                <h3>Bagaimana cara bergabung dengan kami untuk pengembangan selanjutnya?</h3>
-                <div class="faq-content">
-                  <p>Anda bisa hubungi email yang tertera di atas atau bisa langsung mengisi form contact di bawah</p>
-                </div>
-                <i class="faq-toggle bi bi-chevron-right"></i>
-              </div><!-- End Faq item-->
+              </div>
 
             </div>
           </div>
 
         </div>
       </div>
-    </section>
-    <!-- /Faq Section -->
+    </section><!-- /Faq Section -->
 
     <!-- Call To Action 2 Section -->
     <section id="call-to-action-2" class="call-to-action-2 section dark-background">
@@ -972,16 +1200,13 @@
         <div class="row justify-content-center" data-aos="zoom-in" data-aos-delay="100">
           <div class="col-xl-10">
             <div class="text-center">
-              <h3>Terus Berkembang dan Berkarya</h3>
-              <p style="padding-top: 10px;">
+              <h3 data-i18n="cta2.title">Terus Berkembang dan Berkarya</h3>
+              <p style="padding-top: 10px;" data-i18n="cta2.desc">
                 JawaLens adalah aplikasi berbasis Augmented Reality yang menghadirkan kemudahan dalam mengenal dan
-                melestarikan Aksara Jawa melalui teknologi transliterasi real-time. Selain itu, JawaLens juga terus
-                mengembangkan aplikasi inovatif lainnya untuk mendukung pelestarian budaya dan aksara nusantara, seperti
-                pengenalan Aksara Bali, Bugis, dan aksara tradisional lainnya. Dengan memadukan teknologi modern dan
-                kekayaan budaya, JawaLens berkomitmen menjadi jembatan antara warisan leluhur dan generasi digital masa
-                kini.
+                melestarikan Aksara Jawa melalui teknologi transliterasi real-time. Selain itu, JawaLens terus
+                mengembangkan inovasi untuk mendukung pelestarian aksara Nusantara lainnya seperti Aksara Bali, Bugis,
+                dan aksara tradisional Indonesia agar warisan leluhur tetap hidup di generasi digital.
               </p>
-              <!-- <a class="cta-btn" href="#">Call To Action</a> -->
             </div>
           </div>
         </div>
@@ -992,27 +1217,27 @@
     <!-- Contact Section -->
     <section id="contact" class="contact section light-background">
 
-      <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Contact</h2>
-        <p>Jika anda ada pertanyaan lebih atau ingin bergabung silahkan hubungi kami dengan mengisi form dibawah</p>
-      </div><!-- End Section Title -->
+        <h2 data-i18n="contact.title">Kontak</h2>
+        <p data-i18n="contact.subtitle">Jika Anda memiliki pertanyaan, masukan riset, atau ingin berkolaborasi, silakan
+          hubungi kami melalui informasi atau formulir berikut.</p>
+      </div>
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="row g-4 g-lg-5">
           <div class="col-lg-5">
             <div class="info-box" data-aos="fade-up" data-aos-delay="200">
-              <h3>Contact Info</h3>
-              <p>Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Vestibulum ante ipsum primis.
-              </p>
+              <h3 data-i18n="contact.info_title">Informasi Kontak</h3>
+              <p data-i18n="contact.info_desc">Tim pengembang JawaLens terbuka untuk diskusi akademik, kolaborasi
+                pelestarian budaya, serta masukan pengembangan aplikasi.</p>
 
               <div class="info-item" data-aos="fade-up" data-aos-delay="300">
                 <div class="icon-box">
                   <i class="bi bi-geo-alt"></i>
                 </div>
                 <div class="content">
-                  <h4>Our Location</h4>
+                  <h4 data-i18n="contact.loc_t">Lokasi</h4>
                   <p>Jl. Paingan, Krodan, Maguwoharjo, Kec. Depok, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55281
                   </p>
                 </div>
@@ -1023,8 +1248,8 @@
                   <i class="bi bi-telephone"></i>
                 </div>
                 <div class="content">
-                  <h4>Phone Number</h4>
-                  <p>WA: 0812 2667 4334</p>
+                  <h4 data-i18n="contact.phone_t">WhatsApp</h4>
+                  <p>0812 2667 4334</p>
                 </div>
               </div>
 
@@ -1033,7 +1258,7 @@
                   <i class="bi bi-envelope"></i>
                 </div>
                 <div class="content">
-                  <h4>Email Address</h4>
+                  <h4 data-i18n="contact.email_t">Email</h4>
                   <p>rita_widiarti@dosen.usd.ac.id</p>
                   <p>humas@usd.ac.id</p>
                 </div>
@@ -1043,37 +1268,39 @@
 
           <div class="col-lg-7">
             <div class="contact-form" data-aos="fade-up" data-aos-delay="300">
-              <h3>Get In Touch</h3>
-              <p>
-                Silahkan lengkapi form di bawah jika ingin menghubungi kami
-              </p>
+              <h3 data-i18n="contact.form_title">Kirim Pesan</h3>
+              <p data-i18n="contact.form_desc">Lengkapi formulir di bawah ini untuk menyiapkan pesan Anda kepada tim
+                JawaLens.</p>
 
-              <form action="./forms/contact.php" method="POST" class="php-email-form" data-aos="fade-up"
-                data-aos-delay="200">
+              <form id="jawalensContactForm" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
                 <div class="row gy-4">
 
                   <div class="col-md-6">
-                    <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+                    <input type="text" id="contactName" name="name" class="form-control" placeholder="Nama Anda"
+                      data-i18n-placeholder="contact.ph_name" required>
                   </div>
 
-                  <div class="col-md-6 ">
-                    <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                  <div class="col-md-6">
+                    <input type="email" id="contactEmail" class="form-control" name="email" placeholder="Email Anda"
+                      data-i18n-placeholder="contact.ph_email" required>
                   </div>
 
                   <div class="col-12">
-                    <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                    <input type="text" id="contactSubject" class="form-control" name="subject"
+                      placeholder="Subjek Pesan" data-i18n-placeholder="contact.ph_subject" required>
                   </div>
 
                   <div class="col-12">
-                    <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                    <textarea id="contactMessage" class="form-control" name="message" rows="6"
+                      placeholder="Tulis pesan Anda di sini..." data-i18n-placeholder="contact.ph_message"
+                      required></textarea>
                   </div>
 
                   <div class="col-12 text-center">
-                    <div class="loading">Loading</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">Pesan anda sudah dikirim. Terima kasih!</div>
-
-                    <button type="submit" class="btn">Send Message</button>
+                    <div id="contactLoading" class="loading" data-i18n="contact.loading">Memproses pesan...</div>
+                    <button type="submit" class="btn" data-i18n="contact.btn_send">
+                      <i class="bi bi-send me-2"></i>Kirim Pesan
+                    </button>
                   </div>
 
                 </div>
@@ -1090,16 +1317,51 @@
 
   </main>
 
-  <footer id="footer" class="footer">
-    <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span>
-        <strong class="px-1 sitename">
-          JawaLens
-        </strong>
-        <span>All Rights Reserved</span>
+  <!-- Custom Non-Native Confirmation Modal -->
+  <div id="jlModalBackdrop" class="jl-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="jlModalTitle">
+    <div class="jl-modal-card">
+      <div class="jl-modal-icon">
+        <i class="bi bi-envelope-check-fill"></i>
+      </div>
+      <h4 id="jlModalTitle" class="fw-bold mb-2" data-i18n="modal.title">Pesan Siap Dikirim</h4>
+      <p id="jlModalDesc" class="text-muted mb-4" style="font-size: 14.5px;">
+        Formulir telah disiapkan. Anda dapat langsung mengirim pesan ini melalui aplikasi email ke tim JawaLens atau
+        menyalinnya.
       </p>
-      <div class="credits">
-        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      <div class="d-flex flex-wrap gap-2 justify-content-end">
+        <button type="button" id="jlModalClose" class="btn btn-light rounded-pill px-4"
+          data-i18n="modal.close">Tutup</button>
+        <button type="button" id="jlModalCopy" class="btn btn-outline-secondary rounded-pill px-4"
+          data-i18n="modal.copy">Salin Pesan</button>
+        <a id="jlModalMailto" href="#" class="btn btn-danger rounded-pill px-4"
+          style="background: var(--accent-color); border-color: var(--accent-color);" data-i18n="modal.open_email">
+          Buka Email
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer id="footer" class="footer">
+    <div class="container text-center">
+      <div class="footer-links-row">
+        <a href="#beranda" data-i18n="nav.home">Beranda</a>
+        <a href="#tentang" data-i18n="nav.about">Tentang</a>
+        <a href="#fitur" data-i18n="nav.features">Fitur</a>
+        <a href="#tim" data-i18n="footer.team">Tim JawaLens</a>
+        <a href="./haki.html" data-i18n="nav.haki">Sertifikasi HAKI</a>
+        <a href="./keamanan.html" data-i18n="footer.security">Keamanan</a>
+        <a href="./tutorial.html" data-i18n="footer.tutorial">Tutorial</a>
+        <a href="https://www.instagram.com/jawalens_/" target="_blank" rel="noopener"><i
+            class="bi bi-instagram me-1"></i>@jawalens_</a>
+        <a href="https://www.instagram.com/pktc.usd/" target="_blank" rel="noopener"><i
+            class="bi bi-instagram me-1"></i>@pktc.usd</a>
+      </div>
+      <div class="copyright mt-2">
+        <p class="mb-1">© <span>Copyright</span> <strong class="px-1 sitename">JawaLens</strong> <span>All Rights
+            Reserved</span></p>
+        <div class="credits" data-i18n="footer.credits">
+          Dikembangkan bersama Universitas Sanata Dharma
+        </div>
       </div>
     </div>
   </footer>
@@ -1110,15 +1372,75 @@
 
   <!-- Vendor JS Files -->
   <script src="./assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="./assets/vendor/php-email-form/validate.js"></script>
   <script src="./assets/vendor/aos/aos.js"></script>
   <script src="./assets/vendor/glightbox/js/glightbox.min.js"></script>
   <script src="./assets/vendor/swiper/swiper-bundle.min.js"></script>
   <script src="./assets/vendor/purecounter/purecounter_vanilla.js"></script>
 
-
   <!-- Main JS File -->
   <script src="./assets/js/main.js"></script>
+  <script src="./assets/js/jawalens-i18n-theme.js"></script>
+
+  <!-- Custom Contact Modal Handler -->
+  <script>
+    (function () {
+      const form = document.getElementById('jawalensContactForm');
+      const loadingEl = document.getElementById('contactLoading');
+      const modalBackdrop = document.getElementById('jlModalBackdrop');
+      const modalClose = document.getElementById('jlModalClose');
+      const modalCopy = document.getElementById('jlModalCopy');
+      const modalMailto = document.getElementById('jlModalMailto');
+      const modalDesc = document.getElementById('jlModalDesc');
+      let preparedText = '';
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('contactName').value.trim();
+          const email = document.getElementById('contactEmail').value.trim();
+          const subject = document.getElementById('contactSubject').value.trim();
+          const message = document.getElementById('contactMessage').value.trim();
+
+          loadingEl.style.display = 'block';
+          setTimeout(function () {
+            loadingEl.style.display = 'none';
+            preparedText = 'Nama: ' + name + '\nEmail: ' + email + '\n\n' + message;
+            const mailtoUrl = 'mailto:rita_widiarti@dosen.usd.ac.id?subject=' +
+              encodeURIComponent('[JawaLens] ' + subject) +
+              '&body=' + encodeURIComponent(preparedText);
+            modalMailto.setAttribute('href', mailtoUrl);
+            modalDesc.textContent = 'Halo ' + name + ', pesan Anda telah disiapkan. Klik "Buka Email" untuk mengirimkannya ke tim JawaLens.';
+            modalCopy.textContent = 'Salin Pesan';
+            modalBackdrop.classList.add('show');
+          }, 350);
+        });
+      }
+
+      if (modalClose) {
+        modalClose.addEventListener('click', function () {
+          modalBackdrop.classList.remove('show');
+        });
+      }
+
+      if (modalBackdrop) {
+        modalBackdrop.addEventListener('click', function (e) {
+          if (e.target === modalBackdrop) {
+            modalBackdrop.classList.remove('show');
+          }
+        });
+      }
+
+      if (modalCopy) {
+        modalCopy.addEventListener('click', function () {
+          if (navigator.clipboard && preparedText) {
+            navigator.clipboard.writeText(preparedText).then(function () {
+              modalCopy.textContent = 'Tersalin!';
+            });
+          }
+        });
+      }
+    })();
+  </script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CTD34VXVMR"></script>
