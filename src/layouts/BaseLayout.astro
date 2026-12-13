@@ -157,19 +157,20 @@ const {
         Pindai QR Saweria di bawah ini atau buka tautan langsung untuk mendukung riset dan pelestarian Aksara Jawa.
       </p>
       <div class="jl-donate-frame-wrap">
-        <div id="jlDonateSpinner" class="jl-donate-spinner">
-          <div class="spinner-border spinner-border-sm text-danger me-2" role="status"></div>
-          <span data-i18n="donate.loading">Memuat QR Saweria...</span>
-        </div>
-        <iframe
-          id="jlDonateFrame"
-          data-src="https://saweria.co/widgets/qr?streamKey=ce1bd6f91f629625bcd4d2ff8b74f51c"
-          title="QR Donasi Saweria JawaLens"
+        <img
+          id="jlDonateQrImg"
+          data-src="/assets/img/saweria-qr.webp"
+          src="/assets/img/saweria-qr.webp"
+          width="316"
+          height="365"
+          alt="QR Donasi Saweria JawaLens"
           loading="lazy"
-        ></iframe>
+          decoding="async"
+          class="jl-donate-qr-img"
+        />
       </div>
       <div class="jl-donate-actions">
-        <a href="https://saweria.co/widgets/qr?streamKey=ce1bd6f91f629625bcd4d2ff8b74f51c" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm px-3 py-2 rounded-pill" data-i18n="donate.open_link">
+        <a href="https://saweria.co/jawalens" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm px-3 py-2 rounded-pill" data-i18n="donate.open_link">
           <i class="bi bi-box-arrow-up-right me-1"></i> Buka Saweria
         </a>
         <button type="button" id="jlDonateCancel" class="btn btn-outline-secondary btn-sm px-3 py-2 rounded-pill" data-i18n="donate.close">
