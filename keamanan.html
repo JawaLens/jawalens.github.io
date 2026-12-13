@@ -4,19 +4,19 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Sertifikasi HAKI - JawaLens</title>
+  <title>Pengecekan Keamanan - JawaLens</title>
   <meta name="description" content="">
   <meta name="keywords" content="">
 
   <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="assets/img/favicon.webp" rel="icon">
+  <link href="assets/img/apple-touch-icon.webp" rel="apple-touch-icon">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet">
 
   <!-- Vendor CSS Files -->
@@ -28,6 +28,14 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/jawalens-refresh.css" rel="stylesheet">
+  <link href="assets/css/jawalens-theme.css" rel="stylesheet">
+  <script>
+    (function () {
+      var t = localStorage.getItem('jawalens_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 
 <body class="service-details-page">
@@ -38,37 +46,46 @@
 
       <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
         <!-- Uncomment the line below if you also wish to use an image logo -->
-        <img src="assets/img/logo.png" style="border-radius: 50%;" alt="">
+        <img src="assets/img/logo.webp" style="border-radius: 50%;" alt="">
         <h1 class="sitename">JawaLens</h1>
       </a>
 
-      <nav id="navmenu" class="navmenu">
+            <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="./index.html#beranda" class="active">Beranda</a></li>
-          <li><a href="./index.html#tentang">Tentang</a></li>
-          <li><a href="./index.html#fitur">Fitur</a></li>
-          <li><a href="./index.html#aplikasi">Aplikasi</a></li>
-          <li><a href="./index.html#testimonials">Testimoni</a></li>
-          <li><a href="./index.html#faq">FAQ</a></li>
+          <li><a href="./index.html#beranda" data-i18n="nav.home">Beranda</a></li>
+          <li><a href="./index.html#tentang" data-i18n="nav.about">Tentang</a></li>
+          <li><a href="./index.html#fitur" data-i18n="nav.features">Fitur</a></li>
+          <li><a href="./index.html#aplikasi" data-i18n="nav.app">Aplikasi</a></li>
+          <li><a href="./index.html#tim" data-i18n="nav.team">Tim</a></li>
+          <li><a href="./index.html#testimonials" data-i18n="nav.testimonials">Testimoni</a></li>
+          <li><a href="./index.html#faq" data-i18n="nav.faq">FAQ</a></li>
           <li class="dropdown">
-            <a href="#"><span>More</span>
+            <a href="#" class="active"><span data-i18n="nav.more">Lainnya</span>
               <i class="bi bi-chevron-down toggle-dropdown"></i>
             </a>
             <ul>
-              <li><a href="./haki.html">Sertifikasi HAKI</a></li>
-              <li><a href="./keamanan.html" class="active">Keamanan Aplikasi</a></li>
-              <li><a href="./tutorial.html">Tutorial &amp; Panduan</a></li>
+              <li><a href="./haki.html" data-i18n="nav.haki">Sertifikasi HAKI</a></li>
+              <li><a href="./keamanan.html" class="active" data-i18n="nav.security">Keamanan Aplikasi</a></li>
+              <li><a href="./tutorial.html" data-i18n="nav.tutorial">Tutorial &amp; Panduan</a></li>
             </ul>
           </li>
-          <li><a href="./index.html#contact">Contact</a></li>
+          <li><a href="./index.html#contact" data-i18n="nav.contact">Kontak</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
-
-      <a class="btn-getstarted" href="index.html#beranda">
-        <i class="bi bi-android2 mr-2"></i>
-        Download
-      </a>
+      <div class="jl-header-actions">
+        <div class="jl-lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="jl-lang-btn active" data-lang="id">ID</button>
+          <button type="button" class="jl-lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="jl-theme-btn" aria-label="Switch to Dark Mode" title="Mode Gelap / Dark Mode">
+          <i class="bi bi-moon-stars-fill"></i>
+        </button>
+        <a class="btn-getstarted" href="https://s.id/jawalens" target="_blank" rel="noopener">
+          <i class="bi bi-android2"></i>
+          <span data-i18n="nav.download">Download</span>
+        </a>
+      </div>
 
     </div>
   </header>
@@ -78,11 +95,11 @@
     <!-- Page Title -->
     <div class="page-title light-background">
       <div class="container">
-        <h1>Pengecekan Keamanan</h1>
+        <h1 data-i18n="sec.page_title">Pengecekan Keamanan</h1>
         <nav class="breadcrumbs">
           <ol>
             <li><a href="index.html">Home</a></li>
-            <li class="current">Pengecekan Keamanan</li>
+            <li class="current" data-i18n="sec.page_title">Pengecekan Keamanan</li>
           </ol>
         </nav>
       </div>
@@ -98,25 +115,21 @@
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
 
             <div class="service-box">
-              <h4>Support Document</h4>
+              <h4 data-i18n="sub.support_doc">Support Document</h4>
               <div class="services-list">
                 <a href="./haki.html" class="">
                   <i class="bi bi-arrow-right-circle"></i>
-                  <span>
-                    Sertifikasi HAKI
-                  </span>
+                  <span data-i18n="nav.haki">Sertifikasi HAKI</span>
                 </a>
                 <a href="./keamanan.html" class="active">
                   <i class="bi bi-arrow-right-circle"></i>
-                  <span>
-                    Aman Digunakan
-                  </span>
+                  <span data-i18n="fc.c4_t">Aman Digunakan</span>
                 </a>
               </div>
             </div><!-- End Services List -->
 
             <div class="service-box">
-              <h4>Download Catalog</h4>
+              <h4 data-i18n="sub.download_cat">Download Catalog</h4>
               <div class="download-catalog">
                 <a href="https://drive.google.com/drive/folders/1MDt4A9cGzWgT4-pa1eWscdNIC5xlZDIW?usp=drive_link"
                   target="_blank"><i class="bi bi-filetype-pdf"></i><span>Marker File</span></a>
@@ -124,17 +137,15 @@
             </div><!-- End Services List -->
 
             <div class="service-box">
-              <h4>Penilaian Anda</h4>
+              <h4 data-i18n="sub.rating">Penilaian Anda</h4>
               <div class="download-catalog">
-                <a href="https://s.id/PenilaianJawaLens" target="_blank"><i class="bi bi-link"></i><span>Berikan
-                    Penilaian
-                    Anda</span></a>
+                <a href="https://s.id/PenilaianJawaLens" target="_blank"><i class="bi bi-link"></i><span data-i18n="sub.give_rating">Berikan Penilaian Anda</span></a>
               </div>
             </div><!-- End Services List -->
 
             <div class="help-box d-flex flex-column justify-content-center align-items-center">
               <i class="bi bi-headset help-icon"></i>
-              <h4>Ada yang ingin ditanyakan?</h4>
+              <h4 data-i18n="sub.ask_title">Ada yang ingin ditanyakan?</h4>
               <p class="d-flex align-items-center mt-1 mb-0">
                 <i class="bi bi-instagram me-2"></i>
                 <a href="https://www.instagram.com/jawalens_/">
@@ -152,10 +163,10 @@
           </div>
 
           <div class="col-lg-8 ps-lg-5" data-aos="fade-up" data-aos-delay="200">
-            <h3 class="text-center">
+            <h3 class="text-center" data-i18n="sec.heading">
               Berikut Bukti Pengecekan Keamanan Menggunakan Beberapa Aplikasi Pengecekan Keamanan
             </h3>
-            <p>
+            <p data-i18n="sec.desc">
               Ini adalah bukti bahwa aplikasi yang kami bangun aman untuk diinstal dan digunakan pada ponsel Anda.
               Catatan: Kami tidak bertanggung jawab atas kehilangan data jika Anda mengunduh dan menginstal aplikasi
               JawaLens dari sumber selain tautan resmi yang kami sediakan.
@@ -163,12 +174,12 @@
             <h5 class="pt-4 mb-3">
               <b>1. Virus Total | virustotal.com</b>
             </h5>
-            <img src="assets/img/virus_total1.PNG" alt="" class="img-fluid services-img">
-            <img src="assets/img/virus_total2.PNG" alt="" class="img-fluid services-img">
+            <img src="assets/img/virus_total1.webp" alt="" class="img-fluid services-img">
+            <img src="assets/img/virus_total2.webp" alt="" class="img-fluid services-img">
             <h5 class="pt-4 mb-3">
               <b>2. Jotti's Malware Scan | https://virusscan.jotti.org/</b>
             </h5>
-            <img src="assets/img/JottiMalwareScan.PNG" alt="" class="img-fluid services-img">
+            <img src="assets/img/JottiMalwareScan.webp" alt="" class="img-fluid services-img">
 
           </div>
 
@@ -180,16 +191,24 @@
 
   </main>
 
-  <footer id="footer" class="footer">
-    <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span>
-        <strong class="px-1 sitename">
-          JawaLens
-        </strong>
-        <span>All Rights Reserved</span>
-      </p>
-      <div class="credits">
-        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+    <footer id="footer" class="footer">
+    <div class="container text-center">
+      <div class="footer-links-row">
+        <a href="./index.html#beranda" data-i18n="nav.home">Beranda</a>
+        <a href="./index.html#tentang" data-i18n="nav.about">Tentang</a>
+        <a href="./index.html#fitur" data-i18n="nav.features">Fitur</a>
+        <a href="./index.html#tim" data-i18n="footer.team">Tim JawaLens</a>
+        <a href="./haki.html" data-i18n="nav.haki">Sertifikasi HAKI</a>
+        <a href="./keamanan.html" data-i18n="footer.security">Keamanan</a>
+        <a href="./tutorial.html" data-i18n="footer.tutorial">Tutorial</a>
+        <a href="https://www.instagram.com/jawalens_/" target="_blank" rel="noopener"><i class="bi bi-instagram me-1"></i>@jawalens_</a>
+        <a href="https://www.instagram.com/pktc.usd/" target="_blank" rel="noopener"><i class="bi bi-instagram me-1"></i>@pktc.usd</a>
+      </div>
+      <div class="copyright mt-2">
+        <p class="mb-1">© <span>Copyright</span> <strong class="px-1 sitename">JawaLens</strong> <span>All Rights Reserved</span></p>
+        <div class="credits" data-i18n="footer.credits">
+          Dikembangkan bersama Universitas Sanata Dharma
+        </div>
       </div>
     </div>
   </footer>
@@ -208,6 +227,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/jawalens-i18n-theme.js"></script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CTD34VXVMR"></script>
