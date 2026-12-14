@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
@@ -12,1818 +12,2931 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 >
   <Fragment slot="head">
     <style is:global>
-    /* ─── Tutorial Page Custom Styles ─────────────────────── */
+      /* ─── Tutorial Page Custom Styles ─────────────────────── */
 
-    /* Hero Banner */
-    .tutorial-hero {
-      background: linear-gradient(135deg,
+      /* Hero Banner */
+      .tutorial-hero {
+        background: linear-gradient(
+          135deg,
           color-mix(in srgb, var(--accent-color), transparent 90%) 0%,
-          color-mix(in srgb, var(--heading-color), transparent 85%) 100%);
-      position: relative;
-      overflow: hidden;
-    }
+          color-mix(in srgb, var(--heading-color), transparent 85%) 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
 
-    .tutorial-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 80% 20%,
+      .tutorial-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at 80% 20%,
           color-mix(in srgb, var(--accent-color), transparent 80%) 0%,
-          transparent 55%);
-      pointer-events: none;
-    }
+          transparent 55%
+        );
+        pointer-events: none;
+      }
 
-    .tutorial-hero .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: color-mix(in srgb, var(--accent-color), transparent 85%);
-      color: var(--accent-color);
-      border: 1px solid color-mix(in srgb, var(--accent-color), transparent 70%);
-      padding: 6px 16px;
-      border-radius: 50px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
+      .tutorial-hero .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: color-mix(in srgb, var(--accent-color), transparent 85%);
+        color: var(--accent-color);
+        border: 1px solid
+          color-mix(in srgb, var(--accent-color), transparent 70%);
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
 
-    .tutorial-hero h1 {
-      font-size: 3rem;
-      font-weight: 800;
-      line-height: 1.2;
-      color: var(--heading-color);
-    }
-
-    .tutorial-hero h1 span {
-      color: var(--accent-color);
-    }
-
-    .tutorial-hero .hero-img-wrapper {
-      position: relative;
-    }
-
-    .tutorial-hero .hero-img-wrapper img {
-      border-radius: 20px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
-    }
-
-    .tutorial-hero .floating-card {
-      position: absolute;
-      background: #fff;
-      border-radius: 14px;
-      padding: 12px 18px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--heading-color);
-      white-space: nowrap;
-    }
-
-    .tutorial-hero .floating-card i {
-      font-size: 20px;
-      color: var(--accent-color);
-    }
-
-    .tutorial-hero .floating-card.card-1 {
-      bottom: 30px;
-      left: -20px;
-    }
-
-    .tutorial-hero .floating-card.card-2 {
-      top: 20px;
-      right: -20px;
-    }
-
-    @media (max-width: 992px) {
       .tutorial-hero h1 {
-        font-size: 2.2rem;
+        font-size: 3rem;
+        font-weight: 800;
+        line-height: 1.2;
+        color: var(--heading-color);
+      }
+
+      .tutorial-hero h1 span {
+        color: var(--accent-color);
+      }
+
+      .tutorial-hero .hero-img-wrapper {
+        position: relative;
+      }
+
+      .tutorial-hero .hero-img-wrapper img {
+        border-radius: 20px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+      }
+
+      .tutorial-hero .floating-card {
+        position: absolute;
+        background: #fff;
+        border-radius: 14px;
+        padding: 12px 18px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--heading-color);
+        white-space: nowrap;
+      }
+
+      .tutorial-hero .floating-card i {
+        font-size: 20px;
+        color: var(--accent-color);
       }
 
       .tutorial-hero .floating-card.card-1 {
-        left: 10px;
+        bottom: 30px;
+        left: -20px;
       }
 
       .tutorial-hero .floating-card.card-2 {
-        right: 10px;
+        top: 20px;
+        right: -20px;
       }
-    }
 
-    @media (max-width: 576px) {
-      .tutorial-hero h1 {
-        font-size: 1.8rem;
+      @media (max-width: 992px) {
+        .tutorial-hero h1 {
+          font-size: 2.2rem;
+        }
+
+        .tutorial-hero .floating-card.card-1 {
+          left: 10px;
+        }
+
+        .tutorial-hero .floating-card.card-2 {
+          right: 10px;
+        }
       }
-    }
 
-    /* ─── Quick Nav Chips ─── */
-    .quick-nav {
-      background: var(--surface-color);
-      border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-      position: sticky;
-      top: 86px;
-      /* matches actual fixed header height (20px padding × 2 + 46px container) */
-      z-index: 100;
-      padding: 14px 0;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    }
+      @media (max-width: 576px) {
+        .tutorial-hero h1 {
+          font-size: 1.8rem;
+        }
+      }
 
-    .quick-nav .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 16px;
-      border-radius: 50px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--default-color);
-      background: color-mix(in srgb, var(--default-color), transparent 93%);
-      text-decoration: none;
-      transition: 0.25s;
-      white-space: nowrap;
-    }
+      /* ─── Quick Nav Chips ─── */
+      .quick-nav {
+        background: var(--surface-color);
+        border-bottom: 1px solid
+          color-mix(in srgb, var(--default-color), transparent 90%);
+        position: sticky;
+        top: 86px;
+        /* matches actual fixed header height (20px padding × 2 + 46px container) */
+        z-index: 100;
+        padding: 14px 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
 
-    .quick-nav .chip:hover,
-    .quick-nav .chip.active {
-      background: var(--accent-color);
-      color: #fff;
-    }
+      .quick-nav .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--default-color);
+        background: color-mix(in srgb, var(--default-color), transparent 93%);
+        text-decoration: none;
+        transition: 0.25s;
+        white-space: nowrap;
+      }
 
-    .quick-nav .chips-wrapper {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
+      .quick-nav .chip:hover,
+      .quick-nav .chip.active {
+        background: var(--accent-color);
+        color: #fff;
+      }
 
-    .quick-nav .chips-wrapper::-webkit-scrollbar {
-      display: none;
-    }
+      .quick-nav .chips-wrapper {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
 
-    /* ─── Section Common ─── */
-    .tut-section {
-      padding: 80px 0;
-    }
+      .quick-nav .chips-wrapper::-webkit-scrollbar {
+        display: none;
+      }
 
-    .tut-section.bg-light-alt {
-      background: #f8fafd;
-    }
+      /* ─── Section Common ─── */
+      .tut-section {
+        padding: 80px 0;
+      }
 
-    .tut-section-title {
-      margin-bottom: 50px;
-    }
+      .tut-section.bg-light-alt {
+        background: #f8fafd;
+      }
 
-    .tut-section-title .label {
-      display: inline-block;
-      background: color-mix(in srgb, var(--accent-color), transparent 88%);
-      color: var(--accent-color);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 4px 14px;
-      border-radius: 50px;
-      margin-bottom: 12px;
-    }
+      .tut-section-title {
+        margin-bottom: 50px;
+      }
 
-    .tut-section-title h2 {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--heading-color);
-      margin-bottom: 12px;
-    }
+      .tut-section-title .label {
+        display: inline-block;
+        background: color-mix(in srgb, var(--accent-color), transparent 88%);
+        color: var(--accent-color);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 4px 14px;
+        border-radius: 50px;
+        margin-bottom: 12px;
+      }
 
-    .tut-section-title p {
-      color: color-mix(in srgb, var(--default-color), transparent 30%);
-      font-size: 16px;
-      max-width: 600px;
-    }
+      .tut-section-title h2 {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--heading-color);
+        margin-bottom: 12px;
+      }
 
-    /* ─── Requirements Cards ─── */
-    .req-card {
-      background: var(--surface-color);
-      border-radius: 16px;
-      padding: 28px 24px;
-      border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-      height: 100%;
-      transition: 0.3s;
-    }
+      .tut-section-title p {
+        color: color-mix(in srgb, var(--default-color), transparent 30%);
+        font-size: 16px;
+        max-width: 600px;
+      }
 
-    .req-card:hover {
-      border-color: var(--accent-color);
-      box-shadow: 0 8px 30px color-mix(in srgb, var(--accent-color), transparent 85%);
-      transform: translateY(-4px);
-    }
+      /* ─── Requirements Cards ─── */
+      .req-card {
+        background: var(--surface-color);
+        border-radius: 16px;
+        padding: 28px 24px;
+        border: 1px solid
+          color-mix(in srgb, var(--default-color), transparent 90%);
+        height: 100%;
+        transition: 0.3s;
+      }
 
-    .req-card .req-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      margin-bottom: 16px;
-    }
+      .req-card:hover {
+        border-color: var(--accent-color);
+        box-shadow: 0 8px 30px
+          color-mix(in srgb, var(--accent-color), transparent 85%);
+        transform: translateY(-4px);
+      }
 
-    .req-card .req-icon.maroon {
-      background: color-mix(in srgb, var(--accent-color), transparent 88%);
-      color: var(--accent-color);
-    }
+      .req-card .req-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        margin-bottom: 16px;
+      }
 
-    .req-card .req-icon.blue {
-      background: #e8f0fe;
-      color: #1a73e8;
-    }
+      .req-card .req-icon.maroon {
+        background: color-mix(in srgb, var(--accent-color), transparent 88%);
+        color: var(--accent-color);
+      }
 
-    .req-card .req-icon.green {
-      background: #e6f4ea;
-      color: #1e8e3e;
-    }
+      .req-card .req-icon.blue {
+        background: #e8f0fe;
+        color: #1a73e8;
+      }
 
-    .req-card .req-icon.orange {
-      background: #fef3e2;
-      color: #e37400;
-    }
+      .req-card .req-icon.green {
+        background: #e6f4ea;
+        color: #1e8e3e;
+      }
 
-    .req-card h3 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--heading-color);
-      margin-bottom: 8px;
-    }
+      .req-card .req-icon.orange {
+        background: #fef3e2;
+        color: #e37400;
+      }
 
-    .req-card .req-value {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--accent-color);
-      margin-bottom: 4px;
-    }
+      .req-card h3 {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--heading-color);
+        margin-bottom: 8px;
+      }
 
-    .req-card p {
-      font-size: 13px;
-      color: color-mix(in srgb, var(--default-color), transparent 40%);
-      margin: 0;
-    }
+      .req-card .req-value {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--accent-color);
+        margin-bottom: 4px;
+      }
 
-    /* ─── Installation Steps ─── */
-    .step-timeline {
-      position: relative;
-    }
+      .req-card p {
+        font-size: 13px;
+        color: color-mix(in srgb, var(--default-color), transparent 40%);
+        margin: 0;
+      }
 
-    .step-timeline::before {
-      content: "";
-      position: absolute;
-      left: 27px;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: linear-gradient(to bottom,
-          var(--accent-color),
-          color-mix(in srgb, var(--accent-color), transparent 60%));
-    }
+      /* ─── Installation Steps ─── */
+      .step-timeline {
+        position: relative;
+      }
 
-    @media (max-width: 767px) {
       .step-timeline::before {
-        left: 23px;
+        content: "";
+        position: absolute;
+        left: 27px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(
+          to bottom,
+          var(--accent-color),
+          color-mix(in srgb, var(--accent-color), transparent 60%)
+        );
       }
-    }
 
-    .step-item {
-      display: flex;
-      gap: 24px;
-      margin-bottom: 48px;
-      position: relative;
-    }
+      @media (max-width: 767px) {
+        .step-timeline::before {
+          left: 23px;
+        }
+      }
 
-    .step-item:last-child {
-      margin-bottom: 0;
-    }
+      .step-item {
+        display: flex;
+        gap: 24px;
+        margin-bottom: 48px;
+        position: relative;
+      }
 
-    .step-number {
-      flex-shrink: 0;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--accent-color);
-      color: #fff;
-      font-size: 20px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 16px color-mix(in srgb, var(--accent-color), transparent 55%);
-      position: relative;
-      z-index: 2;
-    }
+      .step-item:last-child {
+        margin-bottom: 0;
+      }
 
-    .step-body {
-      flex: 1;
-      padding-top: 8px;
-    }
+      .step-number {
+        flex-shrink: 0;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--accent-color);
+        color: #fff;
+        font-size: 20px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 16px
+          color-mix(in srgb, var(--accent-color), transparent 55%);
+        position: relative;
+        z-index: 2;
+      }
 
-    .step-body h3 {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--heading-color);
-      margin-bottom: 8px;
-    }
+      .step-body {
+        flex: 1;
+        padding-top: 8px;
+      }
 
-    .step-body p {
-      color: color-mix(in srgb, var(--default-color), transparent 25%);
-      font-size: 14.5px;
-      margin-bottom: 12px;
-    }
+      .step-body h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--heading-color);
+        margin-bottom: 8px;
+      }
 
-    .step-body .step-img {
-      border-radius: 12px;
-      overflow: hidden;
-      max-height: 220px;
-      width: 100%;
-      object-fit: cover;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    }
+      .step-body p {
+        color: color-mix(in srgb, var(--default-color), transparent 25%);
+        font-size: 14.5px;
+        margin-bottom: 12px;
+      }
 
-    .step-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 3px 12px;
-      border-radius: 50px;
-    }
+      .step-body .step-img {
+        border-radius: 12px;
+        overflow: hidden;
+        max-height: 220px;
+        width: 100%;
+        object-fit: cover;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
 
-    .step-badge.badge-warning {
-      background: #fff3cd;
-      color: #856404;
-    }
+      .step-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 3px 12px;
+        border-radius: 50px;
+      }
 
-    .step-badge.badge-info {
-      background: #cff4fc;
-      color: #055160;
-    }
+      .step-badge.badge-warning {
+        background: #fff3cd;
+        color: #856404;
+      }
 
-    /* ─── Usage Guide ─── */
-    .usage-card {
-      background: var(--surface-color);
-      border-radius: 16px;
-      padding: 32px 28px;
-      border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-      height: 100%;
-      transition: 0.3s;
-      text-align: center;
-    }
+      .step-badge.badge-info {
+        background: #cff4fc;
+        color: #055160;
+      }
 
-    .usage-card:hover {
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-      transform: translateY(-5px);
-    }
+      /* ─── Usage Guide ─── */
+      .usage-card {
+        background: var(--surface-color);
+        border-radius: 16px;
+        padding: 32px 28px;
+        border: 1px solid
+          color-mix(in srgb, var(--default-color), transparent 90%);
+        height: 100%;
+        transition: 0.3s;
+        text-align: center;
+      }
 
-    .usage-card .usage-num {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--accent-color);
-      color: #fff;
-      font-weight: 800;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 16px;
-    }
+      .usage-card:hover {
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        transform: translateY(-5px);
+      }
 
-    .usage-card .usage-icon {
-      font-size: 38px;
-      color: var(--accent-color);
-      margin-bottom: 14px;
-      display: block;
-    }
+      .usage-card .usage-num {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--accent-color);
+        color: #fff;
+        font-weight: 800;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+      }
 
-    .usage-card h3 {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--heading-color);
-      margin-bottom: 8px;
-    }
+      .usage-card .usage-icon {
+        font-size: 38px;
+        color: var(--accent-color);
+        margin-bottom: 14px;
+        display: block;
+      }
 
-    .usage-card p {
-      font-size: 13.5px;
-      color: color-mix(in srgb, var(--default-color), transparent 35%);
-      margin: 0;
-    }
+      .usage-card h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--heading-color);
+        margin-bottom: 8px;
+      }
 
-    /* ─── Troubleshooting ─── */
-    .trouble-card {
-      background: var(--surface-color);
-      border-radius: 16px;
-      border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
-      overflow: hidden;
-      margin-bottom: 18px;
-      transition: box-shadow 0.3s;
-    }
+      .usage-card p {
+        font-size: 13.5px;
+        color: color-mix(in srgb, var(--default-color), transparent 35%);
+        margin: 0;
+      }
 
-    .trouble-card:hover {
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
-    }
+      /* ─── Troubleshooting ─── */
+      .trouble-card {
+        background: var(--surface-color);
+        border-radius: 16px;
+        border: 1px solid
+          color-mix(in srgb, var(--default-color), transparent 88%);
+        overflow: hidden;
+        margin-bottom: 18px;
+        transition: box-shadow 0.3s;
+      }
 
-    .trouble-card .trouble-header {
-      padding: 20px 24px;
-      cursor: pointer;
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      background: none;
-      border: none;
-      width: 100%;
-      text-align: left;
-      transition: background 0.2s;
-    }
+      .trouble-card:hover {
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+      }
 
-    .trouble-card .trouble-header:hover {
-      background: color-mix(in srgb, var(--default-color), transparent 96%);
-    }
+      .trouble-card .trouble-header {
+        padding: 20px 24px;
+        cursor: pointer;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        background: none;
+        border: none;
+        width: 100%;
+        text-align: left;
+        transition: background 0.2s;
+      }
 
-    .trouble-card .trouble-icon-wrap {
-      flex-shrink: 0;
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-    }
+      .trouble-card .trouble-header:hover {
+        background: color-mix(in srgb, var(--default-color), transparent 96%);
+      }
 
-    .trouble-card .trouble-icon-wrap.red {
-      background: #fde8e8;
-      color: #c0392b;
-    }
+      .trouble-card .trouble-icon-wrap {
+        flex-shrink: 0;
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
 
-    .trouble-card .trouble-icon-wrap.orange {
-      background: #fef3e2;
-      color: #e37400;
-    }
+      .trouble-card .trouble-icon-wrap.red {
+        background: #fde8e8;
+        color: #c0392b;
+      }
 
-    .trouble-card .trouble-icon-wrap.blue {
-      background: #e8f0fe;
-      color: #1a73e8;
-    }
+      .trouble-card .trouble-icon-wrap.orange {
+        background: #fef3e2;
+        color: #e37400;
+      }
 
-    .trouble-card .trouble-icon-wrap.green {
-      background: #e6f4ea;
-      color: #1e8e3e;
-    }
+      .trouble-card .trouble-icon-wrap.blue {
+        background: #e8f0fe;
+        color: #1a73e8;
+      }
 
-    .trouble-card .trouble-icon-wrap.purple {
-      background: #f0ebfe;
-      color: #6c3fc5;
-    }
+      .trouble-card .trouble-icon-wrap.green {
+        background: #e6f4ea;
+        color: #1e8e3e;
+      }
 
-    .trouble-card .trouble-title {
-      flex: 1;
-    }
+      .trouble-card .trouble-icon-wrap.purple {
+        background: #f0ebfe;
+        color: #6c3fc5;
+      }
 
-    .trouble-card .trouble-title h3 {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--heading-color);
-      margin-bottom: 4px;
-    }
+      .trouble-card .trouble-title {
+        flex: 1;
+      }
 
-    .trouble-card .trouble-title .error-tag {
-      font-size: 11.5px;
-      color: color-mix(in srgb, var(--default-color), transparent 45%);
-      font-family: var(--nav-font);
-    }
+      .trouble-card .trouble-title h3 {
+        font-size: 15.5px;
+        font-weight: 700;
+        color: var(--heading-color);
+        margin-bottom: 4px;
+      }
 
-    .trouble-card .trouble-toggle {
-      flex-shrink: 0;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: color-mix(in srgb, var(--default-color), transparent 92%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      color: var(--default-color);
-      transition: 0.3s;
-      margin-top: 4px;
-    }
+      .trouble-card .trouble-title .error-tag {
+        font-size: 11.5px;
+        color: color-mix(in srgb, var(--default-color), transparent 45%);
+        font-family: var(--nav-font);
+      }
 
-    .trouble-card.open .trouble-toggle {
-      transform: rotate(180deg);
-      background: var(--accent-color);
-      color: #fff;
-    }
+      .trouble-card .trouble-toggle {
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--default-color), transparent 92%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        color: var(--default-color);
+        transition: 0.3s;
+        margin-top: 4px;
+      }
 
-    .trouble-card .trouble-body {
-      display: none;
-      padding: 0 24px 24px 82px;
-    }
+      .trouble-card.open .trouble-toggle {
+        transform: rotate(180deg);
+        background: var(--accent-color);
+        color: #fff;
+      }
 
-    .trouble-card.open .trouble-body {
-      display: block;
-    }
-
-    .trouble-card .trouble-body p {
-      font-size: 14.5px;
-      color: color-mix(in srgb, var(--default-color), transparent 20%);
-      margin-bottom: 12px;
-    }
-
-    .trouble-card .trouble-body ol,
-    .trouble-card .trouble-body ul {
-      padding-left: 20px;
-      font-size: 14px;
-      color: color-mix(in srgb, var(--default-color), transparent 20%);
-    }
-
-    .trouble-card .trouble-body li {
-      padding: 4px 0;
-    }
-
-    .trouble-card .trouble-body .solution-img {
-      border-radius: 10px;
-      max-height: 180px;
-      width: 100%;
-      object-fit: cover;
-      margin-top: 14px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-    }
-
-    .trouble-card .trouble-body .tip-box {
-      background: color-mix(in srgb, var(--accent-color), transparent 92%);
-      border-left: 3px solid var(--accent-color);
-      border-radius: 0 8px 8px 0;
-      padding: 12px 16px;
-      font-size: 13.5px;
-      color: var(--default-color);
-      margin-top: 12px;
-    }
-
-    .trouble-card .trouble-body .tip-box i {
-      color: var(--accent-color);
-    }
-
-    @media (max-width: 576px) {
       .trouble-card .trouble-body {
-        padding-left: 24px;
+        display: none;
+        padding: 0 24px 24px 82px;
       }
-    }
 
-    /* ─── FAQ Section ─── */
-    .faq-item {
-      background: var(--surface-color);
-      border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
-      border-radius: 12px;
-      margin-bottom: 12px;
-      overflow: hidden;
-    }
+      .trouble-card.open .trouble-body {
+        display: block;
+      }
 
-    .faq-item .faq-question {
-      padding: 18px 22px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      transition: background 0.2s;
-    }
+      .trouble-card .trouble-body p {
+        font-size: 14.5px;
+        color: color-mix(in srgb, var(--default-color), transparent 20%);
+        margin-bottom: 12px;
+      }
 
-    .faq-item .faq-question:hover {
-      background: color-mix(in srgb, var(--default-color), transparent 96%);
-    }
+      .trouble-card .trouble-body ol,
+      .trouble-card .trouble-body ul {
+        padding-left: 20px;
+        font-size: 14px;
+        color: color-mix(in srgb, var(--default-color), transparent 20%);
+      }
 
-    .faq-item .faq-question h3 {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--heading-color);
-      margin: 0;
-    }
+      .trouble-card .trouble-body li {
+        padding: 4px 0;
+      }
 
-    .faq-item .faq-question .faq-toggle {
-      flex-shrink: 0;
-      font-size: 18px;
-      color: var(--accent-color);
-      transition: transform 0.3s;
-    }
+      .trouble-card .trouble-body .solution-img {
+        border-radius: 10px;
+        max-height: 180px;
+        width: 100%;
+        object-fit: cover;
+        margin-top: 14px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      }
 
-    .faq-item.open .faq-question .faq-toggle {
-      transform: rotate(45deg);
-    }
+      .trouble-card .trouble-body .tip-box {
+        background: color-mix(in srgb, var(--accent-color), transparent 92%);
+        border-left: 3px solid var(--accent-color);
+        border-radius: 0 8px 8px 0;
+        padding: 12px 16px;
+        font-size: 13.5px;
+        color: var(--default-color);
+        margin-top: 12px;
+      }
 
-    .faq-item .faq-answer {
-      display: none;
-      padding: 0 22px 20px;
-      font-size: 14.5px;
-      color: color-mix(in srgb, var(--default-color), transparent 25%);
-    }
+      .trouble-card .trouble-body .tip-box i {
+        color: var(--accent-color);
+      }
 
-    .faq-item.open .faq-answer {
-      display: block;
-    }
+      @media (max-width: 576px) {
+        .trouble-card .trouble-body {
+          padding-left: 24px;
+        }
+      }
 
-    /* ─── Support Sidebar ─── */
-    .support-sidebar {
-      position: sticky;
-      top: 162px;
-      /* 86px header + 64px quick-nav bar + 12px gap */
-    }
+      /* ─── FAQ Section ─── */
+      .faq-item {
+        background: var(--surface-color);
+        border: 1px solid
+          color-mix(in srgb, var(--default-color), transparent 88%);
+        border-radius: 12px;
+        margin-bottom: 12px;
+        overflow: hidden;
+      }
 
-    .sidebar-card {
-      background: var(--surface-color);
-      border-radius: 16px;
-      padding: 24px;
-      border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
-      margin-bottom: 20px;
-    }
+      .faq-item .faq-question {
+        padding: 18px 22px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        transition: background 0.2s;
+      }
 
-    .sidebar-card h2 {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--heading-color);
-      padding-bottom: 14px;
-      border-bottom: 2px solid color-mix(in srgb, var(--default-color), transparent 90%);
-      margin-bottom: 14px;
-    }
+      .faq-item .faq-question:hover {
+        background: color-mix(in srgb, var(--default-color), transparent 96%);
+      }
 
-    .sidebar-card .toc-link {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 0;
-      font-size: 13.5px;
-      color: color-mix(in srgb, var(--default-color), transparent 20%);
-      text-decoration: none;
-      border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 93%);
-      transition: 0.2s;
-    }
+      .faq-item .faq-question h3 {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--heading-color);
+        margin: 0;
+      }
 
-    .sidebar-card .toc-link:last-child {
-      border-bottom: none;
-    }
+      .faq-item .faq-question .faq-toggle {
+        flex-shrink: 0;
+        font-size: 18px;
+        color: var(--accent-color);
+        transition: transform 0.3s;
+      }
 
-    .sidebar-card .toc-link:hover {
-      color: var(--accent-color);
-      padding-left: 4px;
-    }
+      .faq-item.open .faq-question .faq-toggle {
+        transform: rotate(45deg);
+      }
 
-    .sidebar-card .toc-link i {
-      font-size: 14px;
-      color: var(--accent-color);
-    }
+      .faq-item .faq-answer {
+        display: none;
+        padding: 0 22px 20px;
+        font-size: 14.5px;
+        color: color-mix(in srgb, var(--default-color), transparent 25%);
+      }
 
-    .sidebar-card .dl-btn {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 16px;
-      background: var(--accent-color);
-      color: #fff;
-      border-radius: 10px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      transition: 0.3s;
-    }
+      .faq-item.open .faq-answer {
+        display: block;
+      }
 
-    .sidebar-card .dl-btn:hover {
-      background: color-mix(in srgb, var(--accent-color), #000 15%);
-      color: #fff;
-    }
+      /* ─── Support Sidebar ─── */
+      .support-sidebar {
+        position: sticky;
+        top: 162px;
+        /* 86px header + 64px quick-nav bar + 12px gap */
+      }
 
-    .sidebar-card .contact-link {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 0;
-      font-size: 13.5px;
-      color: color-mix(in srgb, var(--default-color), transparent 20%);
-      text-decoration: none;
-      transition: 0.2s;
-    }
+      .sidebar-card {
+        background: var(--surface-color);
+        border-radius: 16px;
+        padding: 24px;
+        border: 1px solid
+          color-mix(in srgb, var(--default-color), transparent 88%);
+        margin-bottom: 20px;
+      }
 
-    .sidebar-card .contact-link:hover {
-      color: var(--accent-color);
-    }
+      .sidebar-card h2 {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--heading-color);
+        padding-bottom: 14px;
+        border-bottom: 2px solid
+          color-mix(in srgb, var(--default-color), transparent 90%);
+        margin-bottom: 14px;
+      }
 
-    .sidebar-card.dark-card {
-      background: var(--accent-color);
-      border: none;
-    }
+      .sidebar-card .toc-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 0;
+        font-size: 13.5px;
+        color: color-mix(in srgb, var(--default-color), transparent 20%);
+        text-decoration: none;
+        border-bottom: 1px solid
+          color-mix(in srgb, var(--default-color), transparent 93%);
+        transition: 0.2s;
+      }
 
-    .sidebar-card.dark-card h2,
-    .sidebar-card.dark-card p,
-    .sidebar-card.dark-card a {
-      color: #fff;
-    }
+      .sidebar-card .toc-link:last-child {
+        border-bottom: none;
+      }
 
-    .sidebar-card.dark-card i {
-      color: rgba(255, 255, 255, 0.7);
-    }
+      .sidebar-card .toc-link:hover {
+        color: var(--accent-color);
+        padding-left: 4px;
+      }
 
-    /* ─── CTA Banner ─── */
-    .cta-banner {
-      background: linear-gradient(135deg, var(--accent-color) 0%, color-mix(in srgb, var(--accent-color), #000 20%) 100%);
-      border-radius: 24px;
-      padding: 60px 40px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
+      .sidebar-card .toc-link i {
+        font-size: 14px;
+        color: var(--accent-color);
+      }
 
-    .cta-banner::before {
-      content: "";
-      position: absolute;
-      top: -50%;
-      right: -10%;
-      width: 350px;
-      height: 350px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.05);
-    }
+      .sidebar-card .dl-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        background: var(--accent-color);
+        color: #fff;
+        border-radius: 10px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.3s;
+      }
 
-    .cta-banner::after {
-      content: "";
-      position: absolute;
-      bottom: -30%;
-      left: -5%;
-      width: 250px;
-      height: 250px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.04);
-    }
+      .sidebar-card .dl-btn:hover {
+        background: color-mix(in srgb, var(--accent-color), #000 15%);
+        color: #fff;
+      }
 
-    .cta-banner h2 {
-      color: #fff;
-      font-size: 2rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
+      .sidebar-card .contact-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 0;
+        font-size: 13.5px;
+        color: color-mix(in srgb, var(--default-color), transparent 20%);
+        text-decoration: none;
+        transition: 0.2s;
+      }
 
-    .cta-banner p {
-      color: rgba(255, 255, 255, 0.82);
-      font-size: 16px;
-      max-width: 500px;
-      margin: 0 auto 28px;
-    }
+      .sidebar-card .contact-link:hover {
+        color: var(--accent-color);
+      }
 
-    .cta-banner .btn-white {
-      background: #fff;
-      color: var(--accent-color);
-      border-radius: 50px;
-      padding: 12px 32px;
-      font-weight: 700;
-      font-size: 15px;
-      transition: 0.3s;
-      text-decoration: none;
-    }
+      .sidebar-card.dark-card {
+        background: var(--accent-color);
+        border: none;
+      }
 
-    .cta-banner .btn-white:hover {
-      background: rgba(255, 255, 255, 0.9);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-    }
+      .sidebar-card.dark-card h2,
+      .sidebar-card.dark-card p,
+      .sidebar-card.dark-card a {
+        color: #fff;
+      }
 
-    @media (max-width: 576px) {
+      .sidebar-card.dark-card i {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      /* ─── CTA Banner ─── */
       .cta-banner {
-        padding: 40px 24px;
+        background: linear-gradient(
+          135deg,
+          var(--accent-color) 0%,
+          color-mix(in srgb, var(--accent-color), #000 20%) 100%
+        );
+        border-radius: 24px;
+        padding: 60px 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-banner::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 350px;
+        height: 350px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .cta-banner::after {
+        content: "";
+        position: absolute;
+        bottom: -30%;
+        left: -5%;
+        width: 250px;
+        height: 250px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.04);
       }
 
       .cta-banner h2 {
-        font-size: 1.6rem;
-      }
-    }
-
-    /* ─── Nav: reduce padding at xl (1200-1399px) so 8 items don't overflow ─── */
-    @media (min-width: 1200px) and (max-width: 1399px) {
-
-      .navmenu a,
-      .navmenu a:focus {
-        padding: 18px 9px !important;
-        font-size: 14.5px !important;
+        color: #fff;
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 12px;
       }
 
-      .header .btn-getstarted {
-        margin-left: 16px !important;
-        padding: 8px 14px !important;
-        font-size: 13px !important;
-      }
-    }
-
-    /* ─── At xxl (≥1400px) restore comfortable spacing ─── */
-    @media (min-width: 1400px) {
-
-      .navmenu a,
-      .navmenu a:focus {
-        padding: 18px 13px !important;
-      }
-    }
-
-    /* ─── Section scroll-margin accounts for header + quick-nav ─── */
-    @media (min-width: 1200px) {
-
-      #persyaratan,
-      #instalasi,
-      #penggunaan,
-      #troubleshooting,
-      #faq-tut {
-        scroll-margin-top: 162px !important;
+      .cta-banner p {
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 16px;
+        max-width: 500px;
+        margin: 0 auto 28px;
       }
 
-      #dukungan {
-        scroll-margin-top: 100px !important;
-      }
-    }
-
-    @media (max-width: 1199px) {
-      .quick-nav {
-        top: 66px;
-        /* mobile header is shorter */
-      }
-
-      .support-sidebar {
-        position: static;
+      .cta-banner .btn-white {
+        background: #fff;
+        color: var(--accent-color);
+        border-radius: 50px;
+        padding: 12px 32px;
+        font-weight: 700;
+        font-size: 15px;
+        transition: 0.3s;
+        text-decoration: none;
       }
 
-      #persyaratan,
-      #instalasi,
-      #penggunaan,
-      #troubleshooting,
-      #faq-tut {
-        scroll-margin-top: 140px !important;
+      .cta-banner .btn-white:hover {
+        background: rgba(255, 255, 255, 0.9);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
       }
-    }
 
-    /* ─── Screenshot Thumbnail Gallery (GLightbox) ─── */
-    .screenshot-gallery {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
+      @media (max-width: 576px) {
+        .cta-banner {
+          padding: 40px 24px;
+        }
 
-    .screenshot-thumb {
-      display: block;
-      position: relative;
-      border-radius: 10px;
-      overflow: hidden;
-      flex-shrink: 0;
-      width: 80px;
-      cursor: zoom-in;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
-      transition: transform 0.25s, box-shadow 0.25s;
-      text-decoration: none;
-    }
+        .cta-banner h2 {
+          font-size: 1.6rem;
+        }
+      }
 
-    .screenshot-thumb img {
-      display: block;
-      width: 100%;
-      height: 142px;
-      /* portrait ratio ~9:16 */
-      object-fit: cover;
-      object-position: top;
-    }
+      /* ─── Nav: reduce padding at xl (1200-1399px) so 8 items don't overflow ─── */
+      @media (min-width: 1200px) and (max-width: 1399px) {
+        .navmenu a,
+        .navmenu a:focus {
+          padding: 18px 9px !important;
+          font-size: 14.5px !important;
+        }
 
-    .screenshot-thumb:hover {
-      transform: translateY(-3px) scale(1.04);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-    }
+        .header .btn-getstarted {
+          margin-left: 16px !important;
+          padding: 8px 14px !important;
+          font-size: 13px !important;
+        }
+      }
 
-    /* Zoom icon overlay on hover */
-    .screenshot-thumb::after {
-      content: "\F52A";
-      /* bi-zoom-in */
-      font-family: "bootstrap-icons";
-      font-size: 18px;
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(128, 0, 0, 0.55);
-      color: #fff;
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
+      /* ─── At xxl (≥1400px) restore comfortable spacing ─── */
+      @media (min-width: 1400px) {
+        .navmenu a,
+        .navmenu a:focus {
+          padding: 18px 13px !important;
+        }
+      }
 
-    .screenshot-thumb:hover::after {
-      opacity: 1;
-    }
+      /* ─── Section scroll-margin accounts for header + quick-nav ─── */
+      @media (min-width: 1200px) {
+        #persyaratan,
+        #instalasi,
+        #penggunaan,
+        #troubleshooting,
+        #faq-tut {
+          scroll-margin-top: 162px !important;
+        }
 
-    /* Step label below each thumb */
-    .screenshot-thumb .thumb-caption {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
-      color: #fff;
-      font-size: 9.5px;
-      font-weight: 600;
-      text-align: center;
-      padding: 12px 4px 5px;
-      line-height: 1.2;
-    }
+        #dukungan {
+          scroll-margin-top: 100px !important;
+        }
+      }
 
-    @media (max-width: 480px) {
+      @media (max-width: 1199px) {
+        .quick-nav {
+          top: 66px;
+          /* mobile header is shorter */
+        }
+
+        .support-sidebar {
+          position: static;
+        }
+
+        #persyaratan,
+        #instalasi,
+        #penggunaan,
+        #troubleshooting,
+        #faq-tut {
+          scroll-margin-top: 140px !important;
+        }
+      }
+
+      /* ─── Screenshot Thumbnail Gallery (GLightbox) ─── */
+      .screenshot-gallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
       .screenshot-thumb {
-        width: 68px;
+        display: block;
+        position: relative;
+        border-radius: 10px;
+        overflow: hidden;
+        flex-shrink: 0;
+        width: 80px;
+        cursor: zoom-in;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+        text-decoration: none;
       }
 
       .screenshot-thumb img {
-        height: 122px;
+        display: block;
+        width: 100%;
+        height: 142px;
+        /* portrait ratio ~9:16 */
+        object-fit: cover;
+        object-position: top;
       }
-    }
-  </style>
+
+      .screenshot-thumb:hover {
+        transform: translateY(-3px) scale(1.04);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      }
+
+      /* Zoom icon overlay on hover */
+      .screenshot-thumb::after {
+        content: "\F52A";
+        /* bi-zoom-in */
+        font-family: "bootstrap-icons";
+        font-size: 18px;
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(128, 0, 0, 0.55);
+        color: #fff;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+
+      .screenshot-thumb:hover::after {
+        opacity: 1;
+      }
+
+      /* Step label below each thumb */
+      .screenshot-thumb .thumb-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+        color: #fff;
+        font-size: 9.5px;
+        font-weight: 600;
+        text-align: center;
+        padding: 12px 4px 5px;
+        line-height: 1.2;
+      }
+
+      @media (max-width: 480px) {
+        .screenshot-thumb {
+          width: 68px;
+        }
+
+        .screenshot-thumb img {
+          height: 122px;
+        }
+      }
+    </style>
   </Fragment>
 
   <!-- ══════ HERO BANNER ══════ -->
-<section class="tutorial-hero tut-section" id="hero" style="padding-top: 140px;">
-<div class="container">
-<div class="row align-items-center gy-5">
-<div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
-<div class="hero-badge">
-<i class="bi bi-journal-bookmark-fill"></i>
-              Panduan Lengkap JawaLens
+  <section
+    class="tutorial-hero tut-section"
+    id="hero"
+    style="padding-top: 140px;"
+  >
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+          <div class="hero-badge">
+            <i class="bi bi-journal-bookmark-fill"></i>
+            Panduan Lengkap JawaLens
+          </div>
+          <h1>
+            Tutorial Instalasi &amp;
+            <br />
+            <span>Troubleshooting</span>
+            <br />
+            JawaLens
+          </h1>
+          <p
+            class="mt-3 mb-4"
+            style="font-size:16px; color: color-mix(in srgb, var(--default-color), transparent 30%);"
+          >
+            Panduan lengkap mulai dari cara mengunduh, menginstal, menggunakan
+            aplikasi JawaLens, hingga solusi mengatasi error dan masalah yang
+            mungkin Anda temui.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a
+              class="btn btn-primary"
+              href="#instalasi"
+              style="border-radius:50px; padding: 10px 26px;"
+            >
+              <i class="bi bi-download me-2"></i>Panduan Instalasi
+            </a>
+            <a
+              class="btn btn-outline-secondary"
+              href="#troubleshooting"
+              style="border-radius:50px; padding: 10px 26px;"
+            >
+              <i class="bi bi-tools me-2"></i>Troubleshooting
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+          <div class="hero-img-wrapper">
+            <img
+              alt="Tutorial JawaLens - Aplikasi AR Aksara Jawa"
+              class="img-fluid w-100"
+              src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+              style="border-radius:20px; max-height: 420px; object-fit: cover;"
+              width="900"
+              height="420"
+              decoding="async"
+              fetchpriority="high"
+            />
+            <div
+              class="floating-card card-1"
+              data-aos="fade-up"
+              data-aos-delay="400"
+            >
+              <i class="bi bi-shield-check"></i>
+              <span data-i18n="tut.auto_1">100% Aman Digunakan</span>
             </div>
-<h1>Tutorial Instalasi &amp;<br/><span>Troubleshooting</span><br/>JawaLens</h1>
-<p class="mt-3 mb-4" style="font-size:16px; color: color-mix(in srgb, var(--default-color), transparent 30%);">
-              Panduan lengkap mulai dari cara mengunduh, menginstal, menggunakan aplikasi JawaLens,
-              hingga solusi mengatasi error dan masalah yang mungkin Anda temui.
-            </p>
-<div class="d-flex flex-wrap gap-2">
-<a class="btn btn-primary" href="#instalasi" style="border-radius:50px; padding: 10px 26px;">
-<i class="bi bi-download me-2"></i>Panduan Instalasi
+            <div
+              class="floating-card card-2"
+              data-aos="fade-down"
+              data-aos-delay="500"
+            >
+              <i class="bi bi-star-fill" style="color: #f5a623;"></i>
+              <span data-i18n="tut.auto_2">Mudah Dipahami</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ══════ QUICK NAV ══════ -->
+  <div class="quick-nav" data-aos="fade-up">
+    <div class="container">
+      <div class="chips-wrapper">
+        <a class="chip" href="#persyaratan">
+          <i class="bi bi-phone"></i> Persyaratan
+        </a>
+        <a class="chip" data-i18n="tut.chip_inst" href="#instalasi">
+          <i class="bi bi-download"></i> Instalasi
+        </a>
+        <a class="chip" data-i18n="tut.chip_use" href="#penggunaan">
+          <i class="bi bi-play-circle"></i> Penggunaan
+        </a>
+        <a class="chip" data-i18n="tut.chip_trb" href="#troubleshooting">
+          <i class="bi bi-tools"></i> Troubleshooting
+        </a>
+        <a class="chip" href="#faq-tut">
+          <i class="bi bi-question-circle"></i> FAQ
+        </a>
+        <a class="chip" href="#tautan-resmi">
+          <i class="bi bi-link-45deg"></i>{" "}
+          <span data-i18n="tut.official_badge">Tautan Resmi</span>
+        </a>
+        <a class="chip" data-i18n="tut.chip_sup" href="#dukungan">
+          <i class="bi bi-headset"></i> Dukungan
+        </a>
+      </div>
+    </div>
+  </div>
+  <!-- ══════ MAIN CONTENT + SIDEBAR ══════ -->
+  <section class="tut-section" style="padding-top: 60px;">
+    <div class="container">
+      <div class="row gy-5">
+        <!-- ── SIDEBAR ── -->
+        <div class="col-lg-3 order-lg-last">
+          <div class="support-sidebar">
+            <!-- Table of Contents -->
+            <div class="sidebar-card" data-aos="fade-left" data-aos-delay="100">
+              <h2>
+                <i
+                  class="bi bi-list-nested me-2"
+                  style="color:var(--accent-color);"
+                ></i>
+                Daftar Isi
+              </h2>
+              <a class="toc-link" href="#persyaratan">
+                <i class="bi bi-chevron-right"></i> Persyaratan Sistem
               </a>
-<a class="btn btn-outline-secondary" href="#troubleshooting" style="border-radius:50px; padding: 10px 26px;">
-<i class="bi bi-tools me-2"></i>Troubleshooting
+              <a class="toc-link" href="#instalasi">
+                <i class="bi bi-chevron-right"></i> Cara Instalasi
               </a>
-</div>
-</div>
-<div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
-<div class="hero-img-wrapper">
-<img alt="Tutorial JawaLens - Aplikasi AR Aksara Jawa" class="img-fluid w-100" src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&amp;fit=crop&amp;w=900&amp;q=80" style="border-radius:20px; max-height: 420px; object-fit: cover;" width="900" height="420" decoding="async" fetchpriority="high" />
-<div class="floating-card card-1" data-aos="fade-up" data-aos-delay="400">
-<i class="bi bi-shield-check"></i>
-<span data-i18n="tut.auto_1">100% Aman Digunakan</span>
-</div>
-<div class="floating-card card-2" data-aos="fade-down" data-aos-delay="500">
-<i class="bi bi-star-fill" style="color: #f5a623;"></i>
-<span data-i18n="tut.auto_2">Mudah Dipahami</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- ══════ QUICK NAV ══════ -->
-<div class="quick-nav" data-aos="fade-up">
-<div class="container">
-<div class="chips-wrapper">
-<a class="chip" href="#persyaratan"><i class="bi bi-phone"></i> Persyaratan</a>
-<a class="chip" data-i18n="tut.chip_inst" href="#instalasi"><i class="bi bi-download"></i> Instalasi</a>
-<a class="chip" data-i18n="tut.chip_use" href="#penggunaan"><i class="bi bi-play-circle"></i> Penggunaan</a>
-<a class="chip" data-i18n="tut.chip_trb" href="#troubleshooting"><i class="bi bi-tools"></i> Troubleshooting</a>
-<a class="chip" href="#faq-tut"><i class="bi bi-question-circle"></i> FAQ</a>
-<a class="chip" href="#tautan-resmi"><i class="bi bi-link-45deg"></i> <span data-i18n="tut.official_badge">Tautan Resmi</span></a>
-<a class="chip" data-i18n="tut.chip_sup" href="#dukungan"><i class="bi bi-headset"></i> Dukungan</a>
-</div>
-</div>
-</div>
-<!-- ══════ MAIN CONTENT + SIDEBAR ══════ -->
-<section class="tut-section" style="padding-top: 60px;">
-<div class="container">
-<div class="row gy-5">
-<!-- ── SIDEBAR ── -->
-<div class="col-lg-3 order-lg-last">
-<div class="support-sidebar">
-<!-- Table of Contents -->
-<div class="sidebar-card" data-aos="fade-left" data-aos-delay="100">
-<h2><i class="bi bi-list-nested me-2" style="color:var(--accent-color);"></i>Daftar Isi</h2>
-<a class="toc-link" href="#persyaratan"><i class="bi bi-chevron-right"></i> Persyaratan Sistem</a>
-<a class="toc-link" href="#instalasi"><i class="bi bi-chevron-right"></i> Cara Instalasi</a>
-<a class="toc-link" href="#penggunaan"><i class="bi bi-chevron-right"></i> Cara Penggunaan</a>
-<a class="toc-link" href="#troubleshooting"><i class="bi bi-chevron-right"></i> Troubleshooting</a>
-<a class="toc-link" href="#faq-tut"><i class="bi bi-chevron-right"></i> FAQ</a>
-<a class="toc-link" href="#dukungan"><i class="bi bi-chevron-right"></i> Dukungan</a>
-</div>
-<!-- Download -->
-<div class="sidebar-card" data-aos="fade-left" data-aos-delay="150">
-<h2><i class="bi bi-download me-2" style="color:var(--accent-color);"></i>Unduh Aplikasi</h2>
-<p style="font-size:13px; color:color-mix(in srgb, var(--default-color), transparent 40%); margin-bottom:14px;">
-                  Unduh JawaLens dari tautan resmi kami untuk keamanan yang terjamin.
-                </p>
-<a class="dl-btn" href="/download/">
-<i class="bi bi-android2" style="font-size:18px;"></i>
-                  Download APK Resmi
-                </a>
-</div>
-<!-- Resources -->
-<div class="sidebar-card" data-aos="fade-left" data-aos-delay="200">
-<h2><i class="bi bi-folder2-open me-2" style="color:var(--accent-color);"></i>Sumber Daya</h2>
-<a class="toc-link" href="https://drive.google.com/drive/folders/1MDt4A9cGzWgT4-pa1eWscdNIC5xlZDIW" target="_blank" rel="noopener noreferrer">
-<i class="bi bi-file-earmark-image"></i> File Marker AR
-                </a>
-<a class="toc-link" href="/keamanan/">
-<i class="bi bi-shield-check"></i> Cek Keamanan Aplikasi
-                </a>
-<a class="toc-link" href="/haki/">
-<i class="bi bi-award"></i> Sertifikasi HAKI
-                </a>
-</div>
-<!-- Help Box -->
-<div class="sidebar-card dark-card" data-aos="fade-left" data-aos-delay="250">
-<h2 style="border-bottom-color: rgba(255,255,255,0.2);">
-<i class="bi bi-headset me-2"></i>Butuh Bantuan?
-                </h2>
-<p style="font-size:13px; margin-bottom:14px;">
-                  Tim kami siap membantu Anda. Hubungi melalui Instagram:
-                </p>
-<a class="contact-link" href="https://www.instagram.com/jawalens_/" target="_blank" rel="noopener noreferrer">
-<i class="bi bi-instagram"></i> @jawalens_
-                </a>
-<a class="contact-link" href="https://www.instagram.com/pktc.usd/" target="_blank" rel="noopener noreferrer">
-<i class="bi bi-instagram"></i> @pktc.usd
-                </a>
-</div>
-</div>
-</div>
-<!-- ── MAIN CONTENT ── -->
-<div class="col-lg-9 order-lg-first">
-<!-- ════ PERSYARATAN SISTEM ════ -->
-<div id="persyaratan">
-<div class="tut-section-title">
-<span class="label" data-i18n="tut.req_label">Langkah Pertama</span>
-<h2 data-i18n="tut.req_title">Persyaratan Sistem</h2>
-<p data-i18n="tut.req_sub">Pastikan perangkat Anda memenuhi spesifikasi minimum berikut sebelum menginstal JawaLens.</p>
-</div>
-<div class="row gy-4 mb-5" data-aos="fade-up">
-<div class="col-sm-6 col-xl-3">
-<div class="req-card">
-<div class="req-icon maroon"><i class="bi bi-android2"></i></div>
-<h3 data-i18n="tut.auto_3">Versi Android</h3>
-<div class="req-value">7.0+</div>
-<p data-i18n="tut.auto_4">Android Nougat atau yang lebih baru</p>
-</div>
-</div>
-<div class="col-sm-6 col-xl-3">
-<div class="req-card">
-<div class="req-icon blue"><i class="bi bi-memory"></i></div>
-<h3 data-i18n="tut.auto_5">RAM Minimum</h3>
-<div class="req-value">2 GB</div>
-<p data-i18n="tut.auto_6">Disarankan 3 GB atau lebih untuk performa optimal</p>
-</div>
-</div>
-<div class="col-sm-6 col-xl-3">
-<div class="req-card">
-<div class="req-icon green"><i class="bi bi-hdd"></i></div>
-<h3 data-i18n="tut.auto_7">Ruang Penyimpanan</h3>
-<div class="req-value">100 MB</div>
-<p data-i18n="tut.auto_8">Ruang kosong yang dibutuhkan untuk instalasi</p>
-</div>
-</div>
-<div class="col-sm-6 col-xl-3">
-<div class="req-card">
-<div class="req-icon orange"><i class="bi bi-camera"></i></div>
-<h3 data-i18n="tut.auto_9">Kamera</h3>
-<div class="req-value">≥ 8 MP</div>
-<p data-i18n="tut.auto_10">Kamera belakang dengan autofokus untuk AR</p>
-</div>
-</div>
-</div>
-<!-- Extra Requirements -->
-<div class="row gy-3 mb-2" data-aos="fade-up" data-aos-delay="100">
-<div class="col-md-6">
-<div class="d-flex align-items-start gap-3 p-3" style="background:#f8fafd; border-radius:12px; border:1px solid #edf2f7;">
-<i class="bi bi-wifi" style="font-size:22px; color:var(--accent-color); margin-top:2px;"></i>
-<div>
-<strong style="color:var(--heading-color); font-size:14px;">Koneksi Internet</strong>
-<p data-i18n="tut.auto_11" style="font-size:13px; margin:4px 0 0; color:#6c757d;">Diperlukan untuk pengunduhan awal dan
-                        pembaruan layanan ARCore. Setelah terinstal, tidak memerlukan internet.</p>
-</div>
-</div>
-</div>
-<div class="col-md-6">
-<div class="d-flex align-items-start gap-3 p-3" style="background:#f8fafd; border-radius:12px; border:1px solid #edf2f7;">
-<i class="bi bi-badge-ar" style="font-size:22px; color:var(--accent-color); margin-top:2px;"></i>
-<div>
-<strong style="color:var(--heading-color); font-size:14px;">Dukungan ARCore</strong>
-<p style="font-size:13px; margin:4px 0 0; color:#6c757d;">Perangkat harus mendukung Google ARCore
-                        atau jika tetap error di unninstall saja aplikasi yang terbaru
-                        (Layanan Google Play For AR). Cek di <a data-i18n="tut.auto_12" href="https://developers.google.com/ar/devices" style="color:var(--accent-color);" target="_blank" rel="noopener noreferrer">daftar perangkat ARCore</a>.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-<hr style="margin: 50px 0; border-color: color-mix(in srgb, var(--default-color), transparent 90%);"/>
-<!-- ════ INSTALASI ════ -->
-<div id="instalasi">
-<div class="tut-section-title">
-<span class="label" data-i18n="tut.inst_label">Langkah Demi Langkah</span>
-<h2 data-i18n="tut.inst_title">Cara Mengunduh &amp; Menginstal</h2>
-<p data-i18n="tut.inst_sub">Ikuti langkah-langkah berikut untuk menginstal JawaLens di perangkat Android Anda.</p>
-</div>
-<div class="step-timeline" data-aos="fade-up">
-<!-- Step 1 -->
-<div class="step-item">
-<div class="step-number">1</div>
-<div class="step-body">
-<h3 data-i18n="tut.auto_13">Buka Tautan Unduhan Resmi</h3>
-<p data-i18n="tut.auto_14">Kunjungi halaman utama JawaLens dan klik tombol <strong>"Download App"</strong>, atau langsung
-                      akses tautan resmi kami di <a href="https://s.id/jawalens" style="color:var(--accent-color); font-weight:600;" target="_blank" rel="noopener noreferrer">s.id/jawalens</a>.</p>
-<span class="step-badge badge-info" data-i18n="tut.auto_15"><i class="bi bi-info-circle me-1"></i> Selalu unduh dari sumber
-                      resmi untuk keamanan data Anda</span>
-<img alt="Membuka link unduhan JawaLens" class="step-img mt-3" src="/assets/img/websid.webp" width="628" height="900" decoding="async" loading="lazy" />
-</div>
-</div>
-<!-- Step 2 -->
-<div class="step-item">
-<div class="step-number">2</div>
-<div class="step-body">
-<h3 data-i18n="tut.auto_16">Unduh File APK</h3>
-<p data-i18n="tut.auto_17">Setelah halaman terbuka, klik tombol unduhan. Browser Anda akan mulai mengunduh file <code style="background:#f0f0f0; padding:2px 6px; border-radius:4px; font-size:13px;">JawaLens.apk</code>.
-                      Tunggu hingga proses unduhan selesai. Anda dapat memantau progresnya di notifikasi atau panel
-                      unduhan browser.</p>
-<span class="step-badge badge-warning" data-i18n="tut.auto_18"><i class="bi bi-exclamation-triangle me-1"></i> Pastikan
-                      koneksi internet stabil saat mengunduh</span>
-</div>
-</div>
-<!-- Step 3 -->
-<div class="step-item">
-<div class="step-number">3</div>
-<div class="step-body">
-<h3 data-i18n="tut.auto_19">Aktifkan Izin Sumber Tidak Dikenal</h3>
-<p data-i18n="tut.auto_20">Karena JawaLens diinstal di luar Play Store, Anda perlu mengaktifkan izin instalasi dari sumber
-                      tidak dikenal:</p>
-<ol style="font-size:14.5px; line-height:2; padding-left:20px; color:color-mix(in srgb, var(--default-color), transparent 20%);">
-<li data-i18n="tut.auto_21">Buka <strong>Pengaturan</strong> di ponsel Anda</li>
-<li data-i18n="tut.auto_22">Pilih <strong>Keamanan</strong> atau <strong>Privasi</strong></li>
-<li data-i18n="tut.auto_23">Aktifkan opsi <strong>"Izinkan dari sumber ini"</strong> atau <strong>"Sumber Tidak
-                          Dikenal"</strong></li>
-<li data-i18n="tut.auto_24">Atau saat diminta saat membuka file APK, ketuk <strong>"Pengaturan"</strong> lalu aktifkan
-                        izin untuk browser/pengelola file Anda</li>
-</ol>
-<span class="step-badge badge-warning" data-i18n="tut.auto_25"><i class="bi bi-shield-exclamation me-1"></i> Anda dapat
-                      menonaktifkan kembali izin ini setelah instalasi selesai</span>
-</div>
-</div>
-<!-- Step 4 -->
-<div class="step-item">
-<div class="step-number">4</div>
-<div class="step-body">
-<h3 data-i18n="tut.auto_26">Buka &amp; Instal File APK</h3>
-<p data-i18n="tut.auto_27">Buka notifikasi unduhan atau gunakan aplikasi <strong>File Manager</strong> untuk menemukan file
-                      APK yang telah diunduh. Ketuk file tersebut dan pilih <strong>"Instal"</strong> ketika muncul
-                      dialog konfirmasi.</p>
-<div class="screenshot-gallery">
-<a class="screenshot-thumb glightbox" data-description='Dialog konfirmasi instalasi JawaLens — Ketuk &lt;strong&gt;"Instal"&lt;/strong&gt; untuk melanjutkan.' data-gallery="step4" href="/assets/img/install2.webp">
-<img alt="Konfirmasi instalasi JawaLens" src="/assets/img/install2.webp" width="702" height="1600" decoding="async" loading="lazy" />
-<span class="thumb-caption" data-i18n="tut.auto_28">Ketuk Instal</span>
-</a>
-</div>
-<p data-i18n="tut.auto_29" style="font-size:12px; color:color-mix(in srgb, var(--default-color), transparent 45%); margin-top:8px; margin-bottom:0;">
-<i class="bi bi-zoom-in me-1" style="color:var(--accent-color);"></i>Ketuk gambar untuk
-                      memperbesar.
+              <a class="toc-link" href="#penggunaan">
+                <i class="bi bi-chevron-right"></i> Cara Penggunaan
+              </a>
+              <a class="toc-link" href="#troubleshooting">
+                <i class="bi bi-chevron-right"></i> Troubleshooting
+              </a>
+              <a class="toc-link" href="#faq-tut">
+                <i class="bi bi-chevron-right"></i> FAQ
+              </a>
+              <a class="toc-link" href="#dukungan">
+                <i class="bi bi-chevron-right"></i> Dukungan
+              </a>
+            </div>
+            <!-- Download -->
+            <div class="sidebar-card" data-aos="fade-left" data-aos-delay="150">
+              <h2>
+                <i
+                  class="bi bi-download me-2"
+                  style="color:var(--accent-color);"
+                ></i>
+                Unduh Aplikasi
+              </h2>
+              <p style="font-size:13px; color:color-mix(in srgb, var(--default-color), transparent 40%); margin-bottom:14px;">
+                Unduh JawaLens dari tautan resmi kami untuk keamanan yang
+                terjamin.
+              </p>
+              <a class="dl-btn" href="/download/">
+                <i class="bi bi-android2" style="font-size:18px;"></i>
+                Download APK Resmi
+              </a>
+            </div>
+            <!-- Resources -->
+            <div class="sidebar-card" data-aos="fade-left" data-aos-delay="200">
+              <h2>
+                <i
+                  class="bi bi-folder2-open me-2"
+                  style="color:var(--accent-color);"
+                ></i>
+                Sumber Daya
+              </h2>
+              <a
+                class="toc-link"
+                href="https://drive.google.com/drive/folders/1MDt4A9cGzWgT4-pa1eWscdNIC5xlZDIW"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="bi bi-file-earmark-image"></i> File Marker AR
+              </a>
+              <a class="toc-link" href="/keamanan/">
+                <i class="bi bi-shield-check"></i> Cek Keamanan Aplikasi
+              </a>
+              <a class="toc-link" href="/haki/">
+                <i class="bi bi-award"></i> Sertifikasi HAKI
+              </a>
+            </div>
+            <!-- Help Box -->
+            <div
+              class="sidebar-card dark-card"
+              data-aos="fade-left"
+              data-aos-delay="250"
+            >
+              <h2 style="border-bottom-color: rgba(255,255,255,0.2);">
+                <i class="bi bi-headset me-2"></i>Butuh Bantuan?
+              </h2>
+              <p style="font-size:13px; margin-bottom:14px;">
+                Tim kami siap membantu Anda. Hubungi melalui Instagram:
+              </p>
+              <a
+                class="contact-link"
+                href="https://www.instagram.com/jawalens_/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="bi bi-instagram"></i> @jawalens_
+              </a>
+              <a
+                class="contact-link"
+                href="https://www.instagram.com/pktc.usd/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="bi bi-instagram"></i> @pktc.usd
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- ── MAIN CONTENT ── -->
+        <div class="col-lg-9 order-lg-first">
+          <!-- ════ PERSYARATAN SISTEM ════ -->
+          <div id="persyaratan">
+            <div class="tut-section-title">
+              <span class="label" data-i18n="tut.req_label">
+                Langkah Pertama
+              </span>
+              <h2 data-i18n="tut.req_title">Persyaratan Sistem</h2>
+              <p data-i18n="tut.req_sub">
+                Pastikan perangkat Anda memenuhi spesifikasi minimum berikut
+                sebelum menginstal JawaLens.
+              </p>
+            </div>
+            <div class="row gy-4 mb-5" data-aos="fade-up">
+              <div class="col-sm-6 col-xl-3">
+                <div class="req-card">
+                  <div class="req-icon maroon">
+                    <i class="bi bi-android2"></i>
+                  </div>
+                  <h3 data-i18n="tut.auto_3">Versi Android</h3>
+                  <div class="req-value">10.0+</div>
+                  <p data-i18n="tut.auto_4">
+                    Android Quince Tart atau yang lebih baru
+                  </p>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="req-card">
+                  <div class="req-icon blue">
+                    <i class="bi bi-memory"></i>
+                  </div>
+                  <h3 data-i18n="tut.auto_5">RAM Minimum</h3>
+                  <div class="req-value">2 GB</div>
+                  <p data-i18n="tut.auto_6">
+                    Disarankan 3 GB atau lebih untuk performa optimal
+                  </p>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="req-card">
+                  <div class="req-icon green">
+                    <i class="bi bi-hdd"></i>
+                  </div>
+                  <h3 data-i18n="tut.auto_7">Ruang Penyimpanan</h3>
+                  <div class="req-value">100 MB</div>
+                  <p data-i18n="tut.auto_8">
+                    Ruang kosong yang dibutuhkan untuk instalasi
+                  </p>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="req-card">
+                  <div class="req-icon orange">
+                    <i class="bi bi-camera"></i>
+                  </div>
+                  <h3 data-i18n="tut.auto_9">Kamera</h3>
+                  <div class="req-value">≥ 8 MP</div>
+                  <p data-i18n="tut.auto_10">
+                    Kamera belakang dengan autofokus untuk AR
+                  </p>
+                </div>
+              </div>
+            </div>
+            <!-- Extra Requirements -->
+            <div class="row gy-3 mb-2" data-aos="fade-up" data-aos-delay="100">
+              <div class="col-md-6">
+                <div
+                  class="d-flex align-items-start gap-3 p-3"
+                  style="background:#f8fafd; border-radius:12px; border:1px solid #edf2f7;"
+                >
+                  <i
+                    class="bi bi-wifi"
+                    style="font-size:22px; color:var(--accent-color); margin-top:2px;"
+                  ></i>
+                  <div>
+                    <strong style="color:var(--heading-color); font-size:14px;">
+                      Koneksi Internet
+                    </strong>
+                    <p
+                      data-i18n="tut.auto_11"
+                      style="font-size:13px; margin:4px 0 0; color:#6c757d;"
+                    >
+                      Diperlukan untuk pengunduhan awal dan pembaruan layanan
+                      ARCore. Setelah terinstal, tidak memerlukan internet.
                     </p>
-</div>
-</div>
-<!-- Step 5 -->
-<div class="step-item">
-<div class="step-number">5</div>
-<div class="step-body">
-<h3 data-i18n="tut.auto_30">Izinkan Akses Kamera</h3>
-<p data-i18n="tut.auto_31">Saat pertama kali membuka JawaLens, sistem akan meminta izin akses kamera. Ketuk
-                      <strong>"Izinkan"</strong> agar fitur Augmented Reality dapat berfungsi dengan optimal.
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div
+                  class="d-flex align-items-start gap-3 p-3"
+                  style="background:#f8fafd; border-radius:12px; border:1px solid #edf2f7;"
+                >
+                  <i
+                    class="bi bi-badge-ar"
+                    style="font-size:22px; color:var(--accent-color); margin-top:2px;"
+                  ></i>
+                  <div>
+                    <strong style="color:var(--heading-color); font-size:14px;">
+                      Dukungan ARCore
+                    </strong>
+                    <p style="font-size:13px; margin:4px 0 0; color:#6c757d;">
+                      Perangkat harus mendukung Google ARCore atau jika tetap
+                      error di unninstall saja aplikasi yang terbaru (Layanan
+                      Google Play For AR). Cek di{" "}
+                      <a
+                        data-i18n="tut.auto_12"
+                        href="https://developers.google.com/ar/devices"
+                        style="color:var(--accent-color);"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        daftar perangkat ARCore
+                      </a>
+                      .
                     </p>
-<span class="step-badge badge-info" data-i18n="tut.auto_32"><i class="bi bi-camera me-1"></i> Akses kamera wajib untuk fitur
-                      AR transliterasi aksara</span>
-</div>
-</div>
-<!-- Step 6 -->
-<div class="step-item">
-<div class="step-number">6</div>
-<div class="step-body">
-<h3 data-i18n="tut.auto_33">Instalasi Selesai! 🎉</h3>
-<p data-i18n="tut.auto_34">Aplikasi JawaLens kini telah terinstal di perangkat Anda. Ikon aplikasi akan muncul di layar
-                      utama atau laci aplikasi. Buka aplikasi dan mulailah menjelajahi aksara Jawa dengan teknologi AR!
-                    </p>
-<div class="screenshot-gallery">
-<a class="screenshot-thumb glightbox" data-description='Instalasi JawaLens berhasil! — Ketuk &lt;strong&gt;"Buka"&lt;/strong&gt; untuk langsung menggunakan aplikasi, atau &lt;strong&gt;"Selesai"&lt;/strong&gt; untuk kembali ke layar utama.' data-gallery="step6" href="/assets/img/install5.webp">
-<img alt="Instalasi JawaLens berhasil" src="/assets/img/install5.webp" width="702" height="1600" decoding="async" loading="lazy" />
-<span class="thumb-caption" data-i18n="tut.auto_35">Selesai!</span>
-</a>
-</div>
-<p data-i18n="tut.auto_36" style="font-size:12px; color:color-mix(in srgb, var(--default-color), transparent 45%); margin-top:8px; margin-bottom:0;">
-<i class="bi bi-zoom-in me-1" style="color:var(--accent-color);"></i>Ketuk gambar untuk
-                      memperbesar.
-                    </p>
-</div>
-</div>
-</div><!-- /step-timeline -->
-</div>
-<hr style="margin: 50px 0; border-color: color-mix(in srgb, var(--default-color), transparent 90%);"/>
-<!-- ════ CARA PENGGUNAAN ════ -->
-<div id="penggunaan">
-<div class="tut-section-title">
-<span class="label" data-i18n="tut.use_label">Mulai Menggunakan</span>
-<h2 data-i18n="tut.use_title">Cara Menggunakan JawaLens</h2>
-<p data-i18n="tut.auto_37">Setelah terinstal, ikuti langkah-langkah ini untuk mulai menscan aksara Jawa secara real-time.</p>
-</div>
-<div class="row gy-4 mb-4" data-aos="fade-up">
-<div class="col-sm-6 col-lg-4">
-<div class="usage-card">
-<div class="usage-num">1</div>
-<i class="bi bi-phone-flip usage-icon"></i>
-<h3 data-i18n="tut.auto_38">Buka Aplikasi</h3>
-<p data-i18n="tut.auto_39">Cari dan buka aplikasi <strong>JawaLens</strong> dari layar utama atau laci aplikasi perangkat
-                      Anda.</p>
-</div>
-</div>
-<div class="col-sm-6 col-lg-4">
-<div class="usage-card">
-<div class="usage-num">2</div>
-<i class="bi bi-play-btn usage-icon"></i>
-<h3 data-i18n="tut.auto_40">Klik Tombol "Play"</h3>
-<p data-i18n="tut.auto_41">Pada layar utama aplikasi, ketuk tombol <strong>"Play"</strong> untuk mengaktifkan mode kamera
-                      AR.</p>
-</div>
-</div>
-<div class="col-sm-6 col-lg-4">
-<div class="usage-card">
-<div class="usage-num">3</div>
-<i class="bi bi-file-earmark-image usage-icon"></i>
-<h3 data-i18n="tut.auto_42">Siapkan Marker</h3>
-<p data-i18n="tut.auto_43">Buka file marker aksara Jawa dari <a href="https://drive.google.com/file/d/1jtLMVwIZ4vrJN5Dk7vHBJNaHceZvPtMD/view" style="color:var(--accent-color);" target="_blank" rel="noopener noreferrer">link resmi marker</a> kami. Tampilkan di layar lain atau
-                      cetak.</p>
-</div>
-</div>
-<div class="col-sm-6 col-lg-4">
-<div class="usage-card">
-<div class="usage-num">4</div>
-<i class="bi bi-camera-video usage-icon"></i>
-<h3 data-i18n="tut.auto_44">Arahkan Kamera ke Marker</h3>
-<p data-i18n="tut.auto_45">Arahkan kamera belakang ponsel Anda ke marker aksara Jawa. Pastikan marker terlihat jelas dan
-                      pencahayaan cukup.</p>
-</div>
-</div>
-<div class="col-sm-6 col-lg-4">
-<div class="usage-card">
-<div class="usage-num">5</div>
-<i class="bi bi-badge-ar usage-icon"></i>
-<h3 data-i18n="tut.auto_46">Lihat Hasil AR</h3>
-<p data-i18n="tut.auto_47">Transliterasi aksara Jawa ke Latin akan muncul secara real-time di atas marker melalui teknologi
-                      Augmented Reality.</p>
-</div>
-</div>
-<div class="col-sm-6 col-lg-4">
-<div class="usage-card">
-<div class="usage-num">6</div>
-<i class="bi bi-arrow-repeat usage-icon"></i>
-<h3 data-i18n="tut.auto_48">Ganti Marker</h3>
-<p data-i18n="tut.auto_49">Untuk menscan marker berbeda, tutup kamera sebentar lalu arahkan ke marker baru, atau tekan
-                      tombol <strong>Kembali</strong> untuk memulai ulang.</p>
-</div>
-</div>
-</div>
-<!-- Usage Tips Box -->
-<div class="p-4 mt-2" data-aos="fade-up" style="background: color-mix(in srgb, var(--accent-color), transparent 92%); border-radius:16px; border-left: 4px solid var(--accent-color);">
-<h3 class="h6" data-i18n="tut.auto_50" style="color:var(--heading-color); font-weight:700; margin-bottom:10px;">
-<i class="bi bi-lightbulb-fill me-2" style="color:var(--accent-color);"></i>Tips untuk Hasil Terbaik
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cara Cek Versi Android -->
+            <div
+              class="mt-4 p-4 cek-android-box"
+              data-aos="fade-up"
+              data-aos-delay="150"
+            >
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i
+                  class="bi bi-phone-fill"
+                  style="font-size:20px; color:var(--accent-color);"
+                ></i>
+                <h3
+                  class="h5 fw-bold mb-0"
+                  style="color:var(--heading-color);"
+                  data-text-id="Cara Mengecek Versi Android di HP"
+                  data-text-en="How to Check Your Phone's Android Version"
+                >
+                  Cara Mengecek Versi Android di HP
                 </h3>
-<ul style="margin:0; padding-left:20px; font-size:14px; color:color-mix(in srgb, var(--default-color), transparent 20%); line-height:2;">
-<li data-i18n="tut.auto_51">Pastikan pencahayaan ruangan cukup terang, hindari bayangan pada marker</li>
-<li data-i18n="tut.auto_52">Pegang ponsel dengan stabil saat menscan marker</li>
-<li data-i18n="tut.auto_53">Jarak ideal antara kamera dan marker adalah <strong>15–30 cm</strong></li>
-<li data-i18n="tut.auto_54">Marker tidak boleh terlipat atau rusak agar dapat dikenali dengan akurat</li>
-<li data-i18n="tut.auto_55">Gunakan layar dengan kecerahan tinggi jika menampilkan marker dari perangkat lain</li>
-</ul>
-</div>
-</div>
-<hr style="margin: 50px 0; border-color: color-mix(in srgb, var(--default-color), transparent 90%);"/>
-<!-- ════ TROUBLESHOOTING ════ -->
-<div id="troubleshooting">
-<div class="tut-section-title">
-<span class="label" data-i18n="tut.trb_label">Mengatasi Masalah</span>
-<h2 data-i18n="tut.trb_title">Troubleshooting &amp; Solusi Error</h2>
-<p data-i18n="tut.auto_56">Temukan solusi cepat untuk masalah umum yang mungkin Anda temui saat instalasi atau penggunaan.</p>
-</div>
-<!-- Error 1: Kamera Gelap -->
-<div class="trouble-card open" data-aos="fade-up" data-aos-delay="50">
-<button class="trouble-header" onclick="toggleTrouble(this)">
-<div class="trouble-icon-wrap red"><i class="bi bi-camera-video-off"></i></div>
-<div class="trouble-title">
-<h3 data-i18n="tut.auto_57">Kamera Gelap / Layar Hitam Saat Membuka AR</h3>
-<span class="error-tag" data-i18n="tut.auto_58">Error kamera tidak muncul gambar saat mode Play diaktifkan</span>
-</div>
-<div class="trouble-toggle"><i class="bi bi-chevron-down"></i></div>
-</button>
-<div class="trouble-body">
-<p data-i18n="tut.auto_59"><strong>Penyebab:</strong> Perangkat Anda belum menginstal atau memiliki versi <em>Layanan Google
-                      Play For AR (ARCore)</em> yang sudah kadaluarsa.</p>
-<p data-i18n="tut.auto_60"><strong>Solusi:</strong></p>
-<ol>
-<li data-i18n="tut.auto_61">Buka <strong>Google Play Store</strong> di ponsel Anda</li>
-<li data-i18n="tut.auto_62">Ketik dan cari <strong>"Google Play Services for AR"</strong> atau klik tautan langsung:
-                      <a href="https://play.google.com/store/apps/details?id=com.google.ar.core" style="color:var(--accent-color); font-weight:600;" target="_blank" rel="noopener noreferrer"> Google Play For AR</a>
-</li>
-<li data-i18n="tut.auto_63">Klik <strong>"Instal"</strong> atau <strong>"Perbarui"</strong> jika sudah terinstal</li>
-<li data-i18n="tut.auto_64">Setelah instalasi selesai, buka kembali aplikasi JawaLens</li>
-</ol>
-<img alt="Install ARCore untuk mengatasi kamera gelap" class="solution-img" src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" width="800" height="533" decoding="async" loading="lazy" />
-<div class="tip-box" data-i18n="tut.auto_65">
-<i class="bi bi-info-circle me-2"></i>
-                    Jika perangkat Anda tidak terdaftar sebagai perangkat yang mendukung ARCore, fitur AR tidak dapat
-                    berjalan. Silakan cek <a href="https://developers.google.com/ar/devices" style="color:var(--accent-color);" target="_blank" rel="noopener noreferrer">daftar perangkat ARCore resmi</a>.
-                  </div>
-</div>
-</div>
-<!-- Error 2: Hasil Tersangkut -->
-<div class="trouble-card" data-aos="fade-up" data-aos-delay="100">
-<button class="trouble-header" onclick="toggleTrouble(this)">
-<div class="trouble-icon-wrap orange"><i class="bi bi-arrow-repeat"></i></div>
-<div class="trouble-title">
-<h3 data-i18n="tut.auto_66">Hasil Transliterasi Tersangkut / Tidak Berganti</h3>
-<span class="error-tag" data-i18n="tut.auto_67">AR menampilkan transliterasi marker lama padahal sudah diarahkan ke marker
-                      baru</span>
-</div>
-<div class="trouble-toggle"><i class="bi bi-chevron-down"></i></div>
-</button>
-<div class="trouble-body">
-<p data-i18n="tut.auto_68"><strong>Penyebab:</strong> Sistem AR belum mereset status pelacakan marker sebelumnya.</p>
-<p data-i18n="tut.auto_69"><strong>Solusi Cepat (Cara 1):</strong></p>
-<ol>
-<li data-i18n="tut.auto_70">Tutup kamera ponsel dengan tangan Anda sebentar hingga layar menjadi gelap</li>
-<li data-i18n="tut.auto_71">Buka kembali tangan Anda dan arahkan kamera ke marker yang baru</li>
-<li data-i18n="tut.auto_72">Sistem AR akan mereset dan mengenali marker baru</li>
-</ol>
-<p class="mt-3" data-i18n="tut.auto_73"><strong>Solusi Alternatif (Cara 2):</strong></p>
-<ol>
-<li data-i18n="tut.auto_74">Tekan tombol <strong>Kembali</strong> (back) di bagian bawah kiri layar ponsel</li>
-<li data-i18n="tut.auto_75">Aplikasi akan kembali ke menu utama</li>
-<li data-i18n="tut.auto_76">Ketuk kembali tombol <strong>"Play"</strong></li>
-<li data-i18n="tut.auto_77">Arahkan kamera ke marker yang diinginkan</li>
-</ol>
-<div class="tip-box" data-i18n="tut.auto_78">
-<i class="bi bi-lightbulb me-2"></i>
-                    Metode ini paling efektif bila Anda ingin berganti antara lebih dari 2 marker secara cepat.
-                  </div>
-</div>
-</div>
-<!-- Error 3: Instalasi Gagal / Google Play Protect -->
-<div class="trouble-card" data-aos="fade-up" data-aos-delay="150">
-<button class="trouble-header" onclick="toggleTrouble(this)">
-<div class="trouble-icon-wrap orange"><i class="bi bi-shield-exclamation"></i></div>
-<div class="trouble-title">
-<h3 data-i18n="tut.auto_79">Google Play Protect Memblokir Instalasi</h3>
-<span class="error-tag" data-i18n="tut.auto_80">Muncul pesan "Aplikasi yang tidak aman diblokir" saat mencoba menginstal
-                      JawaLens</span>
-</div>
-<div class="trouble-toggle"><i class="bi bi-chevron-down"></i></div>
-</button>
-<div class="trouble-body">
-<p data-i18n="tut.auto_81"><strong>Penyebab:</strong> Google Play Protect mendeteksi JawaLens sebagai aplikasi dari luar Play
-                    Store dan menampilkan peringatan keamanan. Ini adalah <strong>perilaku normal</strong> untuk semua
-                    APK yang diinstal secara manual (sideload) dan <strong>bukan berarti aplikasi berbahaya</strong>.
-                    JawaLens telah diuji bebas dari virus — lihat <a href="/keamanan/" style="color:var(--accent-color);">halaman Keamanan Aplikasi</a> untuk bukti lengkap.</p>
-<p data-i18n="tut.auto_82"><strong>Langkah-langkah Mengatasinya:</strong></p>
-<!-- Screenshot gallery -- klik untuk zoom/lightbox -->
-<div class="screenshot-gallery mb-3">
-<a class="screenshot-thumb glightbox" data-description='Langkah 1 — Saat file APK selesai diunduh, ketuk file tersebut. Pilih &lt;strong&gt;"Installer paket"&lt;/strong&gt; dari dialog "Buka dengan" yang muncul.' data-gallery="play-protect" href="/assets/img/install1.webp">
-<img alt="Pilih Installer paket" src="/assets/img/install1.webp" width="702" height="1600" decoding="async" loading="lazy" />
-<span class="thumb-caption" data-i18n="tut.auto_83">1. Pilih Installer</span>
-</a>
-<a class="screenshot-thumb glightbox" data-description='Langkah 2 — Dialog konfirmasi instalasi akan muncul. Ketuk tombol &lt;strong&gt;"Instal"&lt;/strong&gt; untuk melanjutkan.' data-gallery="play-protect" href="/assets/img/install2.webp">
-<img alt="Konfirmasi instalasi" src="/assets/img/install2.webp" width="702" height="1600" decoding="async" loading="lazy" />
-<span class="thumb-caption" data-i18n="tut.auto_84">2. Konfirmasi</span>
-</a>
-<a class="screenshot-thumb glightbox" data-description='Langkah 3 — Google Play Protect menampilkan peringatan "Aplikasi yang tidak aman diblokir". Ketuk &lt;strong&gt;"Detail selengkapnya"&lt;/strong&gt; untuk menampilkan opsi lanjutan.' data-gallery="play-protect" href="/assets/img/install3.webp">
-<img alt="Play Protect memblokir" src="/assets/img/install3.webp" width="702" height="1600" decoding="async" loading="lazy" />
-<span class="thumb-caption" data-i18n="tut.auto_85">3. Klik Detail</span>
-</a>
-<a class="screenshot-thumb glightbox" data-description='Langkah 4 — Setelah detail terbuka, ketuk tombol &lt;strong&gt;"Tetap instal"&lt;/strong&gt; untuk melanjutkan instalasi meskipun ada peringatan Play Protect.' data-gallery="play-protect" href="/assets/img/install4.webp">
-<img alt="Klik Tetap instal" src="/assets/img/install4.webp" width="702" height="1600" decoding="async" loading="lazy" />
-<span class="thumb-caption" data-i18n="tut.auto_86">4. Tetap Instal</span>
-</a>
-<a class="screenshot-thumb glightbox" data-description='Langkah 5 — Instalasi berhasil! Dialog &lt;strong&gt;"Aplikasi terinstal"&lt;/strong&gt; akan muncul. Ketuk &lt;strong&gt;"Buka"&lt;/strong&gt; untuk langsung menggunakan JawaLens, atau &lt;strong&gt;"Selesai"&lt;/strong&gt; untuk kembali.' data-gallery="play-protect" href="/assets/img/install5.webp">
-<img alt="Instalasi berhasil" src="/assets/img/install5.webp" width="702" height="1600" decoding="async" loading="lazy" />
-<span class="thumb-caption" data-i18n="tut.auto_87">5. Selesai!</span>
-</a>
-</div>
-<p data-i18n="tut.auto_88" style="font-size:12px; color:color-mix(in srgb, var(--default-color), transparent 45%); margin-bottom:14px;">
-<i class="bi bi-zoom-in me-1" style="color:var(--accent-color);"></i>
-                    Ketuk gambar untuk memperbesar dan melihat detail setiap langkah.
+              </div>
+              <p
+                class="mb-3"
+                style="font-size:14px; color:color-mix(in srgb, var(--default-color), transparent 20%);"
+                data-text-id="Sebelum mengunduh aplikasi, pastikan versi Android pada perangkat Anda minimal Android 10.0 ke atas dengan mengikuti langkah berikut:"
+                data-text-en="Before downloading the app, make sure your device runs Android 10.0 or newer by following these steps:"
+              >
+                Sebelum mengunduh aplikasi, pastikan versi Android pada
+                perangkat Anda minimal Android 10.0 ke atas dengan mengikuti
+                langkah berikut:
+              </p>
+
+              <ol class="cek-android-steps mb-3">
+                <li
+                  data-text-id="Buka aplikasi Pengaturan (Settings) di ponsel Android Anda."
+                  data-text-en="Open the Settings app on your Android phone."
+                >
+                  Buka aplikasi Pengaturan (Settings) di ponsel Android Anda.
+                </li>
+                <li
+                  data-text-id="Gulir ke bawah lalu pilih menu Tentang Ponsel (About Phone)."
+                  data-text-en="Scroll down and tap About Phone."
+                >
+                  Gulir ke bawah lalu pilih menu Tentang Ponsel (About Phone).
+                </li>
+                <li
+                  data-text-id="Ketuk Informasi Perangkat Lunak (Software Information) — pada beberapa merek HP menu ini langsung tampil di halaman Tentang Ponsel."
+                  data-text-en="Tap Software Information (on some phone brands this appears directly under About Phone)."
+                >
+                  Ketuk Informasi Perangkat Lunak (Software Information) — pada
+                  beberapa merek HP menu ini langsung tampil di halaman Tentang
+                  Ponsel.
+                </li>
+                <li
+                  data-text-id="Lihat bagian Versi Android (Android Version). Pastikan nilainya minimal 10.0 atau lebih baru."
+                  data-text-en="Check the Android Version field and make sure it is 10.0 or newer."
+                >
+                  Lihat bagian Versi Android (Android Version). Pastikan
+                  nilainya minimal 10.0 atau lebih baru.
+                </li>
+              </ol>
+
+              <!-- Ganti gambar default cek-android-1.webp, cek-android-2.webp, cek-android-3.webp di folder public/assets/img/ -->
+              <div class="screenshot-gallery">
+                <a
+                  class="screenshot-thumb glightbox"
+                  data-description="Langkah 1 — Buka menu Pengaturan (Settings) lalu pilih Tentang Ponsel."
+                  data-gallery="cek-android"
+                  href="/assets/img/versi-android-1.webp"
+                >
+                  <img
+                    alt="Buka Pengaturan dan Tentang Ponsel"
+                    src="/assets/img/versi-android-1.webp"
+                    width="702"
+                    height="1600"
+                    decoding="async"
+                    loading="lazy"
+                  />
+                  <span
+                    class="thumb-caption"
+                    data-text-id="1. Pengaturan"
+                    data-text-en="1. Settings"
+                  >
+                    1. Pengaturan
+                  </span>
+                </a>
+                <a
+                  class="screenshot-thumb glightbox"
+                  data-description="Langkah 2 — Pastikan Versi Android minimal 10.0 atau lebih baru."
+                  data-gallery="cek-android"
+                  href="/assets/img/versi-android-2.webp"
+                >
+                  <img
+                    alt="Lihat Versi Android"
+                    src="/assets/img/versi-android-2.webp"
+                    width="702"
+                    height="1600"
+                    decoding="async"
+                    loading="lazy"
+                  />
+                  <span
+                    class="thumb-caption"
+                    data-text-id="2. Versi Android"
+                    data-text-en="2. Android Version"
+                  >
+                    2. Versi Android
+                  </span>
+                </a>
+
+                <!-- cara cek lainnya -->
+                <a
+                  class="screenshot-thumb glightbox"
+                  data-description="Langkah Lainnya 1 — Sesuaikan cara pengecekan versi Android sesuai merek HP Anda. Misalnya, di beberapa merek HP menu Informasi Perangkat Lunak langsung tampil di halaman Tentang Ponsel."
+                  data-gallery="cek-android"
+                  href="/assets/img/versi-android-lainnya-1.webp"
+                >
+                  <img
+                    alt="Lihat Versi Android"
+                    src="/assets/img/versi-android-lainnya-1.webp"
+                    width="702"
+                    height="1600"
+                    decoding="async"
+                    loading="lazy"
+                  />
+                  <span
+                    class="thumb-caption"
+                    data-text-id="Pengecekan Versi Android Lainnya"
+                    data-text-en="Alternative Android Version Check"
+                  >
+                    Pengecekan Versi Android Lainnya
+                  </span>
+                </a>
+                <a
+                  class="screenshot-thumb glightbox"
+                  data-description="Langkah Lainnya 2 — Sesuaikan cara pengecekan versi Android sesuai merek HP Anda. Misalnya, di beberapa merek HP menu Informasi Perangkat Lunak langsung tampil di halaman Tentang Ponsel."
+                  data-gallery="cek-android"
+                  href="/assets/img/versi-android-lainnya-2.webp"
+                >
+                  <img
+                    alt="Lihat Versi Android"
+                    src="/assets/img/versi-android-lainnya-2.webp"
+                    width="702"
+                    height="1600"
+                    decoding="async"
+                    loading="lazy"
+                  />
+                  <span
+                    class="thumb-caption"
+                    data-text-id="Pengecekan Versi Android Lainnya"
+                    data-text-en="Alternative Android Version Check"
+                  >
+                    Pengecekan Versi Android Lainnya
+                  </span>
+                </a>
+              </div>
+              <p
+                class="mt-2 mb-0"
+                style="font-size:12px; color:color-mix(in srgb, var(--default-color), transparent 45%);"
+                data-text-id="Ketuk gambar untuk memperbesar."
+                data-text-en="Tap image to enlarge."
+              >
+                <i
+                  class="bi bi-zoom-in me-1"
+                  style="color:var(--accent-color);"
+                ></i>
+                Ketuk gambar untuk memperbesar.
+              </p>
+            </div>
+          </div>
+          <hr style="margin: 50px 0; border-color: color-mix(in srgb, var(--default-color), transparent 90%);" />
+          <!-- ════ INSTALASI ════ -->
+          <div id="instalasi">
+            <div class="tut-section-title">
+              <span class="label" data-i18n="tut.inst_label">
+                Langkah Demi Langkah
+              </span>
+              <h2 data-i18n="tut.inst_title">
+                Cara Mengunduh &amp; Menginstal
+              </h2>
+              <p data-i18n="tut.inst_sub">
+                Ikuti langkah-langkah berikut untuk menginstal JawaLens di
+                perangkat Android Anda.
+              </p>
+            </div>
+            <div class="step-timeline" data-aos="fade-up">
+              <!-- Step 1 -->
+              <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-body">
+                  <h3 data-i18n="tut.auto_13">Buka Tautan Unduhan Resmi</h3>
+                  <p data-i18n="tut.auto_14">
+                    Kunjungi halaman utama JawaLens dan klik tombol{" "}
+                    <strong>"Download App"</strong>, atau langsung akses tautan
+                    resmi kami di{" "}
+                    <a
+                      href="https://s.id/jawalens"
+                      style="color:var(--accent-color); font-weight:600;"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      s.id/jawalens
+                    </a>
+                    .
                   </p>
-<ol>
-<li data-i18n="tut.auto_89">Ketuk file APK yang sudah diunduh → pilih <strong>"Installer paket"</strong></li>
-<li data-i18n="tut.auto_90">Ketuk <strong>"Instal"</strong> pada dialog konfirmasi</li>
-<li data-i18n="tut.auto_91">Saat peringatan Play Protect muncul, ketuk <strong>"Detail selengkapnya"</strong></li>
-<li data-i18n="tut.auto_92">Ketuk <strong>"Tetap instal"</strong> — JawaLens aman untuk diinstal</li>
-<li data-i18n="tut.auto_93">Ketuk <strong>"Buka"</strong> untuk langsung menggunakan aplikasi</li>
-</ol>
-<div class="tip-box" data-i18n="tut.auto_94">
-<i class="bi bi-shield-check me-2"></i>
-                    Peringatan Play Protect muncul karena JawaLens tidak didistribusikan melalui Play Store, bukan
-                    karena mengandung virus. Selama Anda mengunduh dari tautan resmi <a href="https://s.id/jawalens" style="color:var(--accent-color); font-weight:600;" target="_blank" rel="noopener noreferrer">s.id/jawalens</a>, aplikasi
-                    100% aman digunakan.
-                  </div>
-</div>
-</div>
-<!-- Error 4: Instalasi Gagal -->
-<div class="trouble-card" data-aos="fade-up" data-aos-delay="170">
-<button class="trouble-header" onclick="toggleTrouble(this)">
-<div class="trouble-icon-wrap blue"><i class="bi bi-x-circle"></i></div>
-<div class="trouble-title">
-<h3 data-i18n="tut.auto_95">Instalasi Gagal / "Aplikasi Tidak Terinstal"</h3>
-<span class="error-tag" data-i18n="tut.auto_96">Muncul pesan "App not installed" atau proses instalasi berhenti di tengah
-                      jalan</span>
-</div>
-<div class="trouble-toggle"><i class="bi bi-chevron-down"></i></div>
-</button>
-<div class="trouble-body">
-<p data-i18n="tut.auto_97"><strong>Penyebab umum:</strong></p>
-<ul>
-<li data-i18n="tut.auto_98">Izin instalasi dari sumber tidak dikenal belum diaktifkan</li>
-<li data-i18n="tut.auto_99">File APK yang diunduh tidak lengkap atau rusak (corrupt)</li>
-<li data-i18n="tut.auto_100">Penyimpanan internal perangkat penuh</li>
-<li data-i18n="tut.auto_101">Versi Android tidak kompatibel (di bawah 7.0)</li>
-</ul>
-<p data-i18n="tut.auto_102"><strong>Solusi:</strong></p>
-<ol>
-<li data-i18n="tut.auto_103">Periksa dan aktifkan <strong>Izin Sumber Tidak Dikenal</strong> di Pengaturan → Keamanan
-                      (lihat
-                      Langkah 3 di bagian Instalasi)</li>
-<li data-i18n="tut.auto_104">Hapus file APK yang sudah diunduh, lalu unduh ulang dari tautan resmi</li>
-<li data-i18n="tut.auto_105">Bebaskan ruang penyimpanan minimal <strong>200 MB</strong> di memori internal</li>
-<li data-i18n="tut.auto_106">Pastikan versi Android Anda adalah <strong>7.0 (Nougat) atau lebih baru</strong></li>
-</ol>
-<div class="tip-box" data-i18n="tut.auto_107">
-<i class="bi bi-info-circle me-2"></i>
-                    Jika masalah berlanjut, coba restart perangkat Anda terlebih dahulu sebelum mencoba instalasi ulang.
-                  </div>
-</div>
-</div>
-<!-- Error 4: App Crash -->
-<div class="trouble-card" data-aos="fade-up" data-aos-delay="200">
-<button class="trouble-header" onclick="toggleTrouble(this)">
-<div class="trouble-icon-wrap purple"><i class="bi bi-lightning-charge"></i></div>
-<div class="trouble-title">
-<h3 data-i18n="tut.auto_108">Aplikasi Tiba-Tiba Menutup / Crash</h3>
-<span class="error-tag" data-i18n="tut.auto_109">Aplikasi berhenti sendiri saat dibuka atau saat sedang digunakan</span>
-</div>
-<div class="trouble-toggle"><i class="bi bi-chevron-down"></i></div>
-</button>
-<div class="trouble-body">
-<p data-i18n="tut.auto_110"><strong>Penyebab:</strong> RAM perangkat penuh, cache aplikasi menumpuk, atau konflik dengan versi
-                    sebelumnya.</p>
-<p data-i18n="tut.auto_111"><strong>Solusi:</strong></p>
-<ol>
-<li data-i18n="tut.auto_112">Tutup semua aplikasi yang berjalan di latar belakang untuk membebaskan RAM</li>
-<li data-i18n="tut.auto_113">Buka <strong>Pengaturan → Aplikasi → JawaLens</strong></li>
-<li data-i18n="tut.auto_114">Ketuk <strong>"Hapus Cache"</strong> lalu coba buka kembali</li>
-<li data-i18n="tut.auto_115">Jika masih crash, ketuk <strong>"Hapus Data"</strong> dan buka ulang aplikasi</li>
-<li data-i18n="tut.auto_116">Sebagai langkah terakhir, uninstal dan instal ulang JawaLens dari tautan resmi</li>
-</ol>
-<img alt="Pengaturan aplikasi untuk clear cache" class="solution-img" src="https://images.unsplash.com/photo-1584824486509-112e4181ff6b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" width="800" height="533" decoding="async" loading="lazy" />
-<div class="tip-box" data-i18n="tut.auto_117">
-<i class="bi bi-lightbulb me-2"></i>
-                    Restart ponsel Anda setelah membersihkan cache untuk hasil yang lebih efektif.
-                  </div>
-</div>
-</div>
-<!-- Error 5: Izin Kamera Ditolak -->
-<div class="trouble-card" data-aos="fade-up" data-aos-delay="250">
-<button class="trouble-header" onclick="toggleTrouble(this)">
-<div class="trouble-icon-wrap green"><i class="bi bi-camera-video-off-fill"></i></div>
-<div class="trouble-title">
-<h3 data-i18n="tut.auto_118">Izin Kamera Ditolak / Tidak Bisa Akses Kamera</h3>
-<span class="error-tag" data-i18n="tut.auto_119">Aplikasi tidak dapat membuka kamera karena izin tidak diberikan
-                      sebelumnya</span>
-</div>
-<div class="trouble-toggle"><i class="bi bi-chevron-down"></i></div>
-</button>
-<div class="trouble-body">
-<p data-i18n="tut.auto_120"><strong>Penyebab:</strong> Izin akses kamera untuk JawaLens pernah ditolak atau belum diberikan.
+                  <span class="step-badge badge-info" data-i18n="tut.auto_15">
+                    <i class="bi bi-info-circle me-1"></i> Selalu unduh dari
+                    sumber resmi untuk keamanan data Anda
+                  </span>
+                  <img
+                    alt="Membuka link unduhan JawaLens"
+                    class="step-img mt-3"
+                    src="/assets/img/websid.webp"
+                    width="628"
+                    height="900"
+                    decoding="async"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <!-- Step 2 -->
+              <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-body">
+                  <h3 data-i18n="tut.auto_16">Unduh File APK</h3>
+                  <p data-i18n="tut.auto_17">
+                    Setelah halaman terbuka, klik tombol unduhan. Browser Anda
+                    akan mulai mengunduh file{" "}
+                    <code style="background:#f0f0f0; padding:2px 6px; border-radius:4px; font-size:13px;">
+                      JawaLens.apk
+                    </code>
+                    . Tunggu hingga proses unduhan selesai. Anda dapat memantau
+                    progresnya di notifikasi atau panel unduhan browser.
                   </p>
-<p data-i18n="tut.auto_121"><strong>Solusi:</strong></p>
-<ol>
-<li data-i18n="tut.auto_122">Buka <strong>Pengaturan</strong> di ponsel Anda</li>
-<li data-i18n="tut.auto_123">Pilih <strong>Aplikasi</strong> atau <strong>Manajemen Aplikasi</strong></li>
-<li data-i18n="tut.auto_124">Cari dan ketuk <strong>JawaLens</strong></li>
-<li data-i18n="tut.auto_125">Pilih <strong>Izin</strong> (Permissions)</li>
-<li data-i18n="tut.auto_126">Aktifkan izin <strong>Kamera</strong> menjadi <strong>"Izinkan"</strong></li>
-<li data-i18n="tut.auto_127">Kembali dan buka ulang aplikasi JawaLens</li>
-</ol>
-<div class="tip-box" data-i18n="tut.auto_128">
-<i class="bi bi-info-circle me-2"></i>
-                    Di beberapa perangkat, Anda juga dapat memberikan izin langsung saat aplikasi memintanya kembali
-                    setelah dibuka ulang.
-                  </div>
-</div>
-</div>
-<!-- Error 6: ARCore Tidak Kompatibel -->
-<div class="trouble-card" data-aos="fade-up" data-aos-delay="300">
-<button class="trouble-header" onclick="toggleTrouble(this)">
-<div class="trouble-icon-wrap red"><i class="bi bi-phone-vibrate"></i></div>
-<div class="trouble-title">
-<h3 data-i18n="tut.auto_129">Perangkat Tidak Mendukung AR / ARCore Tidak Kompatibel</h3>
-<span class="error-tag" data-i18n="tut.auto_130">Muncul pesan "Your device doesn't support AR" atau fitur AR tidak
-                      berjalan</span>
-</div>
-<div class="trouble-toggle"><i class="bi bi-chevron-down"></i></div>
-</button>
-<div class="trouble-body">
-<p data-i18n="tut.auto_131"><strong>Penyebab:</strong> Perangkat Android Anda tidak masuk dalam daftar perangkat yang didukung
-                    oleh Google ARCore, atau driver kamera tidak kompatibel dengan library AR.</p>
-<p data-i18n="tut.auto_132"><strong>Cara Mengecek Kompatibilitas:</strong></p>
-<ol>
-<li data-i18n="tut.auto_133">Kunjungi <a href="https://developers.google.com/ar/devices" style="color:var(--accent-color);" target="_blank" rel="noopener noreferrer">halaman resmi daftar perangkat ARCore</a></li>
-<li data-i18n="tut.auto_134">Cari nama model perangkat Anda di daftar tersebut</li>
-<li data-i18n="tut.auto_135">Jika perangkat Anda terdaftar, coba update sistem Android ke versi terbaru</li>
-</ol>
-<p data-i18n="tut.auto_136"><strong>Jika Perangkat Tidak Kompatibel:</strong></p>
-<ul>
-<li data-i18n="tut.auto_137">Sayangnya fitur AR tidak dapat berjalan di perangkat yang tidak mendukung ARCore</li>
-<li data-i18n="tut.auto_138">Kami merekomendasikan penggunaan perangkat dengan Android 8.0+ dan dukungan ARCore resmi</li>
-<li data-i18n="tut.auto_139">Hubungi tim kami melalui Instagram untuk rekomendasi perangkat yang kompatibel</li>
-</ul>
-<div class="tip-box" data-i18n="tut.auto_140">
-<i class="bi bi-info-circle me-2"></i>
-                    Sebagian besar smartphone flagship dan mid-range keluaran 2018 ke atas sudah mendukung ARCore.
-                  </div>
-</div>
-</div>
-<!-- Error 7: Marker Tidak Terdeteksi -->
-<div class="trouble-card" data-aos="fade-up" data-aos-delay="350">
-<button class="trouble-header" onclick="toggleTrouble(this)">
-<div class="trouble-icon-wrap orange"><i class="bi bi-search"></i></div>
-<div class="trouble-title">
-<h3 data-i18n="tut.auto_141">Marker Tidak Terdeteksi / AR Tidak Muncul</h3>
-<span class="error-tag" data-i18n="tut.auto_142">Kamera aktif namun tidak ada overlay AR yang muncul saat diarahkan ke
-                      marker</span>
-</div>
-<div class="trouble-toggle"><i class="bi bi-chevron-down"></i></div>
-</button>
-<div class="trouble-body">
-<p data-i18n="tut.auto_143"><strong>Penyebab umum:</strong></p>
-<ul>
-<li data-i18n="tut.auto_144">Marker terlalu kecil atau beresolusi rendah</li>
-<li data-i18n="tut.auto_145">Pencahayaan terlalu redup atau terlalu silau (refleksi)</li>
-<li data-i18n="tut.auto_146">Marker mengalami distorsi, terlipat, atau tertutup sebagian</li>
-<li data-i18n="tut.auto_147">Jarak kamera terlalu jauh atau terlalu dekat dari marker</li>
-</ul>
-<p data-i18n="tut.auto_148"><strong>Solusi:</strong></p>
-<ol>
-<li data-i18n="tut.auto_149">Pastikan marker dicetak minimal ukuran <strong>A5 (14.8 × 21 cm)</strong> atau tampilkan di
-                      layar berukuran besar</li>
-<li data-i18n="tut.auto_150">Tingkatkan pencahayaan ruangan atau gunakan cahaya buatan yang merata</li>
-<li data-i18n="tut.auto_151">Hindari permukaan mengkilap yang memantulkan cahaya berlebihan</li>
-<li data-i18n="tut.auto_152">Coba jarak <strong>15–30 cm</strong> antara kamera dan marker</li>
-<li data-i18n="tut.auto_153">Pastikan marker tidak terlipat dan terlihat penuh di frame kamera</li>
-<li data-i18n="tut.auto_154">Unduh ulang file marker dari <a href="https://drive.google.com/file/d/1jtLMVwIZ4vrJN5Dk7vHBJNaHceZvPtMD/view" style="color:var(--accent-color);" target="_blank" rel="noopener noreferrer">tautan resmi</a> jika marker yang digunakan terlihat buram
+                  <span
+                    class="step-badge badge-warning"
+                    data-i18n="tut.auto_18"
+                  >
+                    <i class="bi bi-exclamation-triangle me-1"></i> Pastikan
+                    koneksi internet stabil saat mengunduh
+                  </span>
+                </div>
+              </div>
+              <!-- Step 3 -->
+              <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-body">
+                  <h3 data-i18n="tut.auto_19">
+                    Aktifkan Izin Sumber Tidak Dikenal
+                  </h3>
+                  <p data-i18n="tut.auto_20">
+                    Karena JawaLens diinstal di luar Play Store, Anda perlu
+                    mengaktifkan izin instalasi dari sumber tidak dikenal:
+                  </p>
+                  <ol style="font-size:14.5px; line-height:2; padding-left:20px; color:color-mix(in srgb, var(--default-color), transparent 20%);">
+                    <li data-i18n="tut.auto_21">
+                      Buka <strong>Pengaturan</strong> di ponsel Anda
                     </li>
-</ol>
-<div class="tip-box" data-i18n="tut.auto_155">
-<i class="bi bi-lightbulb me-2"></i>
-                    Gunakan mode potret (portrait) saat menscan dan pastikan marker berada tepat di tengah layar untuk
-                    deteksi yang lebih akurat.
+                    <li data-i18n="tut.auto_22">
+                      Pilih <strong>Keamanan</strong> atau{" "}
+                      <strong>Privasi</strong>
+                    </li>
+                    <li data-i18n="tut.auto_23">
+                      Aktifkan opsi <strong>"Izinkan dari sumber ini"</strong>{" "}
+                      atau <strong>"Sumber Tidak Dikenal"</strong>
+                    </li>
+                    <li data-i18n="tut.auto_24">
+                      Atau saat diminta saat membuka file APK, ketuk{" "}
+                      <strong>"Pengaturan"</strong> lalu aktifkan izin untuk
+                      browser/pengelola file Anda
+                    </li>
+                  </ol>
+                  <span
+                    class="step-badge badge-warning"
+                    data-i18n="tut.auto_25"
+                  >
+                    <i class="bi bi-shield-exclamation me-1"></i> Anda dapat
+                    menonaktifkan kembali izin ini setelah instalasi selesai
+                  </span>
+                </div>
+              </div>
+              <!-- Step 4 -->
+              <div class="step-item">
+                <div class="step-number">4</div>
+                <div class="step-body">
+                  <h3 data-i18n="tut.auto_26">Buka &amp; Instal File APK</h3>
+                  <p data-i18n="tut.auto_27">
+                    Buka notifikasi unduhan atau gunakan aplikasi{" "}
+                    <strong>File Manager</strong> untuk menemukan file APK yang
+                    telah diunduh. Ketuk file tersebut dan pilih{" "}
+                    <strong>"Instal"</strong> ketika muncul dialog konfirmasi.
+                  </p>
+                  <div class="screenshot-gallery">
+                    <a
+                      class="screenshot-thumb glightbox"
+                      data-description='Dialog konfirmasi instalasi JawaLens — Ketuk &lt;strong&gt;"Instal"&lt;/strong&gt; untuk melanjutkan.'
+                      data-gallery="step4"
+                      href="/assets/img/install2.webp"
+                    >
+                      <img
+                        alt="Konfirmasi instalasi JawaLens"
+                        src="/assets/img/install2.webp"
+                        width="702"
+                        height="1600"
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="thumb-caption" data-i18n="tut.auto_28">
+                        Ketuk Instal
+                      </span>
+                    </a>
                   </div>
-</div>
-</div>
-</div><!-- /troubleshooting -->
-<hr style="margin: 50px 0; border-color: color-mix(in srgb, var(--default-color), transparent 90%);"/>
-<!-- ════ FAQ ════ -->
-<div id="faq-tut">
-<div class="tut-section-title">
-<span class="label" data-i18n="tut.faq_label">Pertanyaan Umum</span>
-<h2 data-i18n="tut.faq_title">FAQ Instalasi &amp; Penggunaan</h2>
-<p data-i18n="tut.auto_156">Jawaban atas pertanyaan yang paling sering diajukan seputar JawaLens.</p>
-</div>
-<div data-aos="fade-up">
-<div class="faq-item">
-<div class="faq-question" onclick="toggleFaq(this)">
-<h3 data-i18n="tut.auto_157">Apakah JawaLens tersedia di Google Play Store?</h3>
-<i class="bi bi-plus-circle faq-toggle"></i>
-</div>
-<div class="faq-answer" data-i18n="tut.auto_158">
-                    Saat ini JawaLens hanya tersedia sebagai file APK yang dapat diunduh langsung dari tautan resmi kami
-                    di <a href="https://s.id/jawalens" style="color:var(--accent-color);" target="_blank" rel="noopener noreferrer">s.id/jawalens</a>. Kami berencana untuk merilisnya di Google
-                    Play Store di masa mendatang.
+                  <p
+                    data-i18n="tut.auto_29"
+                    style="font-size:12px; color:color-mix(in srgb, var(--default-color), transparent 45%); margin-top:8px; margin-bottom:0;"
+                  >
+                    <i
+                      class="bi bi-zoom-in me-1"
+                      style="color:var(--accent-color);"
+                    ></i>
+                    Ketuk gambar untuk memperbesar.
+                  </p>
+                </div>
+              </div>
+              <!-- Step 5 -->
+              <div class="step-item">
+                <div class="step-number">5</div>
+                <div class="step-body">
+                  <h3 data-i18n="tut.auto_30">Izinkan Akses Kamera</h3>
+                  <p data-i18n="tut.auto_31">
+                    Saat pertama kali membuka JawaLens, sistem akan meminta izin
+                    akses kamera. Ketuk
+                    <strong>"Izinkan"</strong> agar fitur Augmented Reality
+                    dapat berfungsi dengan optimal.
+                  </p>
+                  <span class="step-badge badge-info" data-i18n="tut.auto_32">
+                    <i class="bi bi-camera me-1"></i> Akses kamera wajib untuk
+                    fitur AR transliterasi aksara
+                  </span>
+                </div>
+              </div>
+              <!-- Step 6 -->
+              <div class="step-item">
+                <div class="step-number">6</div>
+                <div class="step-body">
+                  <h3 data-i18n="tut.auto_33">Instalasi Selesai! 🎉</h3>
+                  <p data-i18n="tut.auto_34">
+                    Aplikasi JawaLens kini telah terinstal di perangkat Anda.
+                    Ikon aplikasi akan muncul di layar utama atau laci aplikasi.
+                    Buka aplikasi dan mulailah menjelajahi aksara Jawa dengan
+                    teknologi AR!
+                  </p>
+                  <div class="screenshot-gallery">
+                    <a
+                      class="screenshot-thumb glightbox"
+                      data-description='Instalasi JawaLens berhasil! — Ketuk &lt;strong&gt;"Buka"&lt;/strong&gt; untuk langsung menggunakan aplikasi, atau &lt;strong&gt;"Selesai"&lt;/strong&gt; untuk kembali ke layar utama.'
+                      data-gallery="step6"
+                      href="/assets/img/install5.webp"
+                    >
+                      <img
+                        alt="Instalasi JawaLens berhasil"
+                        src="/assets/img/install5.webp"
+                        width="702"
+                        height="1600"
+                        decoding="async"
+                        loading="lazy"
+                      />
+                      <span class="thumb-caption" data-i18n="tut.auto_35">
+                        Selesai!
+                      </span>
+                    </a>
                   </div>
-</div>
-<div class="faq-item">
-<div class="faq-question" onclick="toggleFaq(this)">
-<h3 data-i18n="tut.auto_159">Apakah JawaLens bisa digunakan tanpa koneksi internet?</h3>
-<i class="bi bi-plus-circle faq-toggle"></i>
-</div>
-<div class="faq-answer" data-i18n="tut.auto_160">
-                    Ya! Setelah aplikasi dan ARCore terinstal, JawaLens dapat digunakan secara offline tanpa koneksi
-                    internet. Internet hanya diperlukan saat proses pengunduhan dan instalasi awal.
-                  </div>
-</div>
-<div class="faq-item">
-<div class="faq-question" onclick="toggleFaq(this)">
-<h3 data-i18n="tut.auto_161">Apakah JawaLens aman dan tidak mengandung virus?</h3>
-<i class="bi bi-plus-circle faq-toggle"></i>
-</div>
-<div class="faq-answer" data-i18n="tut.auto_162">
-                    JawaLens telah diuji menggunakan VirusTotal dan Jotti's Malware Scan dan dinyatakan bersih dari
-                    virus maupun malware. Kami juga telah mendapatkan sertifikasi HAKI. Lihat halaman <a data-i18n="nav.security" href="/keamanan/" style="color:var(--accent-color);">Keamanan Aplikasi</a> untuk bukti
-                    lengkap. Pastikan selalu unduh dari sumber resmi kami.
-                  </div>
-</div>
-<div class="faq-item">
-<div class="faq-question" onclick="toggleFaq(this)">
-<h3 data-i18n="tut.auto_163">Berapa banyak aksara Jawa yang dapat dikenali JawaLens?</h3>
-<i class="bi bi-plus-circle faq-toggle"></i>
-</div>
-<div class="faq-answer" data-i18n="tut.auto_164">
-                    JawaLens mendukung pengenalan aksara Jawa Hanacaraka (20 aksara dasar) beserta sandhangan dan
-                    pasangannya melalui marker yang tersedia. Jumlah aksara yang didukung akan terus berkembang di
-                    pembaruan berikutnya.
-                  </div>
-</div>
-<div class="faq-item">
-<div class="faq-question" onclick="toggleFaq(this)">
-<h3 data-i18n="tut.auto_165">Apakah JawaLens bisa digunakan di iPhone / iOS?</h3>
-<i class="bi bi-plus-circle faq-toggle"></i>
-</div>
-<div class="faq-answer" data-i18n="tut.auto_166">
-                    Saat ini JawaLens hanya tersedia untuk platform Android. Dukungan untuk iOS (iPhone) sedang dalam
-                    tahap pengembangan dan akan diumumkan melalui media sosial resmi kami.
-                  </div>
-</div>
-<div class="faq-item">
-<div class="faq-question" onclick="toggleFaq(this)">
-<h3 data-i18n="tut.auto_167">Di mana saya bisa mendapatkan file marker untuk JawaLens?</h3>
-<i class="bi bi-plus-circle faq-toggle"></i>
-</div>
-<div class="faq-answer" data-i18n="tut.auto_168">
-                    File marker tersedia secara gratis di Google Drive kami. Akses melalui tautan: <a href="https://drive.google.com/drive/folders/1MDt4A9cGzWgT4-pa1eWscdNIC5xlZDIW" style="color:var(--accent-color);" target="_blank" rel="noopener noreferrer">Folder Marker JawaLens</a>. Anda dapat menampilkannya di layar
-                    atau mencetaknya.
-                  </div>
-</div>
-<div class="faq-item">
-<div class="faq-question" onclick="toggleFaq(this)">
-<h3 data-i18n="tut.auto_169">Bagaimana cara memperbarui aplikasi JawaLens ke versi terbaru?</h3>
-<i class="bi bi-plus-circle faq-toggle"></i>
-</div>
-<div class="faq-answer" data-i18n="tut.auto_170">
-                    Untuk memperbarui JawaLens, unduh APK versi terbaru dari tautan resmi kami dan instal di atas versi
-                    yang sudah ada. Anda tidak perlu menghapus aplikasi lama — prosesnya akan menggantikan (update)
-                    secara otomatis. Pantau media sosial kami untuk notifikasi pembaruan.
-                  </div>
-</div>
-</div>
-</div><!-- /faq -->
-</div><!-- /col main content -->
-</div><!-- /row -->
-</div><!-- /container -->
-</section>
-<!-- ══════ CTA BANNER ══════ -->
-<section class="tut-section" id="dukungan" style="scroll-margin-top: 100px;">
-<div class="container">
-<div class="cta-banner" data-aos="zoom-in">
-<h2 data-i18n="tut.cta_title">Siap Menjelajahi Aksara Jawa?</h2>
-<p data-i18n="tut.cta_desc">Unduh JawaLens sekarang dan mulai perjalanan Anda mengenal warisan budaya Nusantara melalui teknologi AR yang inovatif.</p>
-<a class="btn-white" href="/download/">
-<span data-i18n="tut.cta_btn"><i class="bi bi-android2 me-2"></i>Download JawaLens — Gratis!</span>
-</a>
-</div>
-<!-- Official Links JawaLens -->
-<div class="mt-5 pt-2" data-aos="fade-up" id="tautan-resmi" style="scroll-margin-top: 100px;">
-<div class="text-center mb-4">
-<span class="section-badge"><i class="bi bi-link-45deg"></i> <span data-i18n="tut.official_badge">Tautan Resmi</span></span>
-<h3 class="fw-bold" data-i18n="tut.official_title" style="color: var(--heading-color);">Link Official JawaLens</h3>
-<p class="text-muted mx-auto" data-i18n="tut.official_sub" style="max-width: 600px; font-size: 14.5px;">
-              Akses kanal resmi JawaLens untuk informasi aplikasi, repositori kode, serta koleksi marker AR terbaru.
+                  <p
+                    data-i18n="tut.auto_36"
+                    style="font-size:12px; color:color-mix(in srgb, var(--default-color), transparent 45%); margin-top:8px; margin-bottom:0;"
+                  >
+                    <i
+                      class="bi bi-zoom-in me-1"
+                      style="color:var(--accent-color);"
+                    ></i>
+                    Ketuk gambar untuk memperbesar.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <!-- /step-timeline -->
+          </div>
+          <hr style="margin: 50px 0; border-color: color-mix(in srgb, var(--default-color), transparent 90%);" />
+          <!-- ════ CARA PENGGUNAAN ════ -->
+          <div id="penggunaan">
+            <div class="tut-section-title">
+              <span class="label" data-i18n="tut.use_label">
+                Mulai Menggunakan
+              </span>
+              <h2 data-i18n="tut.use_title">Cara Menggunakan JawaLens</h2>
+              <p data-i18n="tut.auto_37">
+                Setelah terinstal, ikuti langkah-langkah ini untuk mulai menscan
+                aksara Jawa secara real-time.
+              </p>
+            </div>
+            <div class="row gy-4 mb-4" data-aos="fade-up">
+              <div class="col-sm-6 col-lg-4">
+                <div class="usage-card">
+                  <div class="usage-num">1</div>
+                  <i class="bi bi-phone-flip usage-icon"></i>
+                  <h3 data-i18n="tut.auto_38">Buka Aplikasi</h3>
+                  <p data-i18n="tut.auto_39">
+                    Cari dan buka aplikasi <strong>JawaLens</strong> dari layar
+                    utama atau laci aplikasi perangkat Anda.
+                  </p>
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-4">
+                <div class="usage-card">
+                  <div class="usage-num">2</div>
+                  <i class="bi bi-play-btn usage-icon"></i>
+                  <h3 data-i18n="tut.auto_40">Klik Tombol "Play"</h3>
+                  <p data-i18n="tut.auto_41">
+                    Pada layar utama aplikasi, ketuk tombol{" "}
+                    <strong>"Play"</strong> untuk mengaktifkan mode kamera AR.
+                  </p>
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-4">
+                <div class="usage-card">
+                  <div class="usage-num">3</div>
+                  <i class="bi bi-file-earmark-image usage-icon"></i>
+                  <h3 data-i18n="tut.auto_42">Siapkan Marker</h3>
+                  <p data-i18n="tut.auto_43">
+                    Buka file marker aksara Jawa dari{" "}
+                    <a
+                      href="https://drive.google.com/file/d/1jtLMVwIZ4vrJN5Dk7vHBJNaHceZvPtMD/view"
+                      style="color:var(--accent-color);"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      link resmi marker
+                    </a>{" "}
+                    kami. Tampilkan di layar lain atau cetak.
+                  </p>
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-4">
+                <div class="usage-card">
+                  <div class="usage-num">4</div>
+                  <i class="bi bi-camera-video usage-icon"></i>
+                  <h3 data-i18n="tut.auto_44">Arahkan Kamera ke Marker</h3>
+                  <p data-i18n="tut.auto_45">
+                    Arahkan kamera belakang ponsel Anda ke marker aksara Jawa.
+                    Pastikan marker terlihat jelas dan pencahayaan cukup.
+                  </p>
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-4">
+                <div class="usage-card">
+                  <div class="usage-num">5</div>
+                  <i class="bi bi-badge-ar usage-icon"></i>
+                  <h3 data-i18n="tut.auto_46">Lihat Hasil AR</h3>
+                  <p data-i18n="tut.auto_47">
+                    Transliterasi aksara Jawa ke Latin akan muncul secara
+                    real-time di atas marker melalui teknologi Augmented
+                    Reality.
+                  </p>
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-4">
+                <div class="usage-card">
+                  <div class="usage-num">6</div>
+                  <i class="bi bi-arrow-repeat usage-icon"></i>
+                  <h3 data-i18n="tut.auto_48">Ganti Marker</h3>
+                  <p data-i18n="tut.auto_49">
+                    Untuk menscan marker berbeda, tutup kamera sebentar lalu
+                    arahkan ke marker baru, atau tekan tombol{" "}
+                    <strong>Kembali</strong> untuk memulai ulang.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <!-- Usage Tips Box -->
+            <div
+              class="p-4 mt-2"
+              data-aos="fade-up"
+              style="background: color-mix(in srgb, var(--accent-color), transparent 92%); border-radius:16px; border-left: 4px solid var(--accent-color);"
+            >
+              <h3
+                class="h6"
+                data-i18n="tut.auto_50"
+                style="color:var(--heading-color); font-weight:700; margin-bottom:10px;"
+              >
+                <i
+                  class="bi bi-lightbulb-fill me-2"
+                  style="color:var(--accent-color);"
+                ></i>
+                Tips untuk Hasil Terbaik
+              </h3>
+              <ul style="margin:0; padding-left:20px; font-size:14px; color:color-mix(in srgb, var(--default-color), transparent 20%); line-height:2;">
+                <li data-i18n="tut.auto_51">
+                  Pastikan pencahayaan ruangan cukup terang, hindari bayangan
+                  pada marker
+                </li>
+                <li data-i18n="tut.auto_52">
+                  Pegang ponsel dengan stabil saat menscan marker
+                </li>
+                <li data-i18n="tut.auto_53">
+                  Jarak ideal antara kamera dan marker adalah{" "}
+                  <strong>15–30 cm</strong>
+                </li>
+                <li data-i18n="tut.auto_54">
+                  Marker tidak boleh terlipat atau rusak agar dapat dikenali
+                  dengan akurat
+                </li>
+                <li data-i18n="tut.auto_55">
+                  Gunakan layar dengan kecerahan tinggi jika menampilkan marker
+                  dari perangkat lain
+                </li>
+              </ul>
+            </div>
+          </div>
+          <hr style="margin: 50px 0; border-color: color-mix(in srgb, var(--default-color), transparent 90%);" />
+          <!-- ════ TROUBLESHOOTING ════ -->
+          <div id="troubleshooting">
+            <div class="tut-section-title">
+              <span class="label" data-i18n="tut.trb_label">
+                Mengatasi Masalah
+              </span>
+              <h2 data-i18n="tut.trb_title">
+                Troubleshooting &amp; Solusi Error
+              </h2>
+              <p data-i18n="tut.auto_56">
+                Temukan solusi cepat untuk masalah umum yang mungkin Anda temui
+                saat instalasi atau penggunaan.
+              </p>
+            </div>
+            <!-- Error 1: Kamera Gelap -->
+            <div
+              class="trouble-card open"
+              data-aos="fade-up"
+              data-aos-delay="50"
+            >
+              <button class="trouble-header" onclick="toggleTrouble(this)">
+                <div class="trouble-icon-wrap red">
+                  <i class="bi bi-camera-video-off"></i>
+                </div>
+                <div class="trouble-title">
+                  <h3 data-i18n="tut.auto_57">
+                    Kamera Gelap / Layar Hitam Saat Membuka AR
+                  </h3>
+                  <span class="error-tag" data-i18n="tut.auto_58">
+                    Error kamera tidak muncul gambar saat mode Play diaktifkan
+                  </span>
+                </div>
+                <div class="trouble-toggle">
+                  <i class="bi bi-chevron-down"></i>
+                </div>
+              </button>
+              <div class="trouble-body">
+                <p data-i18n="tut.auto_59">
+                  <strong>Penyebab:</strong> Perangkat Anda belum menginstal
+                  atau memiliki versi{" "}
+                  <em>Layanan Google Play For AR (ARCore)</em> yang sudah
+                  kadaluarsa.
+                </p>
+                <p data-i18n="tut.auto_60">
+                  <strong>Solusi:</strong>
+                </p>
+                <ol>
+                  <li data-i18n="tut.auto_61">
+                    Buka <strong>Google Play Store</strong> di ponsel Anda
+                  </li>
+                  <li data-i18n="tut.auto_62">
+                    Ketik dan cari{" "}
+                    <strong>"Google Play Services for AR"</strong> atau klik
+                    tautan langsung:
+                    <a
+                      href="https://play.google.com/store/apps/details?id=com.google.ar.core"
+                      style="color:var(--accent-color); font-weight:600;"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {" "}
+                      Google Play For AR
+                    </a>
+                  </li>
+                  <li data-i18n="tut.auto_63">
+                    Klik <strong>"Instal"</strong> atau{" "}
+                    <strong>"Perbarui"</strong> jika sudah terinstal
+                  </li>
+                  <li data-i18n="tut.auto_64">
+                    Setelah instalasi selesai, buka kembali aplikasi JawaLens
+                  </li>
+                </ol>
+                <img
+                  alt="Install ARCore untuk mengatasi kamera gelap"
+                  class="solution-img"
+                  src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+                  width="800"
+                  height="533"
+                  decoding="async"
+                  loading="lazy"
+                />
+                <div class="tip-box" data-i18n="tut.auto_65">
+                  <i class="bi bi-info-circle me-2"></i>
+                  Jika perangkat Anda tidak terdaftar sebagai perangkat yang
+                  mendukung ARCore, fitur AR tidak dapat berjalan. Silakan cek{" "}
+                  <a
+                    href="https://developers.google.com/ar/devices"
+                    style="color:var(--accent-color);"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    daftar perangkat ARCore resmi
+                  </a>
+                  .
+                </div>
+              </div>
+            </div>
+            <!-- Error 2: Hasil Tersangkut -->
+            <div class="trouble-card" data-aos="fade-up" data-aos-delay="100">
+              <button class="trouble-header" onclick="toggleTrouble(this)">
+                <div class="trouble-icon-wrap orange">
+                  <i class="bi bi-arrow-repeat"></i>
+                </div>
+                <div class="trouble-title">
+                  <h3 data-i18n="tut.auto_66">
+                    Hasil Transliterasi Tersangkut / Tidak Berganti
+                  </h3>
+                  <span class="error-tag" data-i18n="tut.auto_67">
+                    AR menampilkan transliterasi marker lama padahal sudah
+                    diarahkan ke marker baru
+                  </span>
+                </div>
+                <div class="trouble-toggle">
+                  <i class="bi bi-chevron-down"></i>
+                </div>
+              </button>
+              <div class="trouble-body">
+                <p data-i18n="tut.auto_68">
+                  <strong>Penyebab:</strong> Sistem AR belum mereset status
+                  pelacakan marker sebelumnya.
+                </p>
+                <p data-i18n="tut.auto_69">
+                  <strong>Solusi Cepat (Cara 1):</strong>
+                </p>
+                <ol>
+                  <li data-i18n="tut.auto_70">
+                    Tutup kamera ponsel dengan tangan Anda sebentar hingga layar
+                    menjadi gelap
+                  </li>
+                  <li data-i18n="tut.auto_71">
+                    Buka kembali tangan Anda dan arahkan kamera ke marker yang
+                    baru
+                  </li>
+                  <li data-i18n="tut.auto_72">
+                    Sistem AR akan mereset dan mengenali marker baru
+                  </li>
+                </ol>
+                <p class="mt-3" data-i18n="tut.auto_73">
+                  <strong>Solusi Alternatif (Cara 2):</strong>
+                </p>
+                <ol>
+                  <li data-i18n="tut.auto_74">
+                    Tekan tombol <strong>Kembali</strong> (back) di bagian bawah
+                    kiri layar ponsel
+                  </li>
+                  <li data-i18n="tut.auto_75">
+                    Aplikasi akan kembali ke menu utama
+                  </li>
+                  <li data-i18n="tut.auto_76">
+                    Ketuk kembali tombol <strong>"Play"</strong>
+                  </li>
+                  <li data-i18n="tut.auto_77">
+                    Arahkan kamera ke marker yang diinginkan
+                  </li>
+                </ol>
+                <div class="tip-box" data-i18n="tut.auto_78">
+                  <i class="bi bi-lightbulb me-2"></i>
+                  Metode ini paling efektif bila Anda ingin berganti antara
+                  lebih dari 2 marker secara cepat.
+                </div>
+              </div>
+            </div>
+            <!-- Error 3: Instalasi Gagal / Google Play Protect -->
+            <div class="trouble-card" data-aos="fade-up" data-aos-delay="150">
+              <button class="trouble-header" onclick="toggleTrouble(this)">
+                <div class="trouble-icon-wrap orange">
+                  <i class="bi bi-shield-exclamation"></i>
+                </div>
+                <div class="trouble-title">
+                  <h3 data-i18n="tut.auto_79">
+                    Google Play Protect Memblokir Instalasi
+                  </h3>
+                  <span class="error-tag" data-i18n="tut.auto_80">
+                    Muncul pesan "Aplikasi yang tidak aman diblokir" saat
+                    mencoba menginstal JawaLens
+                  </span>
+                </div>
+                <div class="trouble-toggle">
+                  <i class="bi bi-chevron-down"></i>
+                </div>
+              </button>
+              <div class="trouble-body">
+                <p data-i18n="tut.auto_81">
+                  <strong>Penyebab:</strong> Google Play Protect mendeteksi
+                  JawaLens sebagai aplikasi dari luar Play Store dan menampilkan
+                  peringatan keamanan. Ini adalah{" "}
+                  <strong>perilaku normal</strong> untuk semua APK yang diinstal
+                  secara manual (sideload) dan{" "}
+                  <strong>bukan berarti aplikasi berbahaya</strong>. JawaLens
+                  telah diuji bebas dari virus — lihat{" "}
+                  <a href="/keamanan/" style="color:var(--accent-color);">
+                    halaman Keamanan Aplikasi
+                  </a>{" "}
+                  untuk bukti lengkap.
+                </p>
+                <p data-i18n="tut.auto_82">
+                  <strong>Langkah-langkah Mengatasinya:</strong>
+                </p>
+                <!-- Screenshot gallery -- klik untuk zoom/lightbox -->
+                <div class="screenshot-gallery mb-3">
+                  <a
+                    class="screenshot-thumb glightbox"
+                    data-description='Langkah 1 — Saat file APK selesai diunduh, ketuk file tersebut. Pilih &lt;strong&gt;"Installer paket"&lt;/strong&gt; dari dialog "Buka dengan" yang muncul.'
+                    data-gallery="play-protect"
+                    href="/assets/img/install1.webp"
+                  >
+                    <img
+                      alt="Pilih Installer paket"
+                      src="/assets/img/install1.webp"
+                      width="702"
+                      height="1600"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span class="thumb-caption" data-i18n="tut.auto_83">
+                      1. Pilih Installer
+                    </span>
+                  </a>
+                  <a
+                    class="screenshot-thumb glightbox"
+                    data-description='Langkah 2 — Dialog konfirmasi instalasi akan muncul. Ketuk tombol &lt;strong&gt;"Instal"&lt;/strong&gt; untuk melanjutkan.'
+                    data-gallery="play-protect"
+                    href="/assets/img/install2.webp"
+                  >
+                    <img
+                      alt="Konfirmasi instalasi"
+                      src="/assets/img/install2.webp"
+                      width="702"
+                      height="1600"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span class="thumb-caption" data-i18n="tut.auto_84">
+                      2. Konfirmasi
+                    </span>
+                  </a>
+                  <a
+                    class="screenshot-thumb glightbox"
+                    data-description='Langkah 3 — Google Play Protect menampilkan peringatan "Aplikasi yang tidak aman diblokir". Ketuk &lt;strong&gt;"Detail selengkapnya"&lt;/strong&gt; untuk menampilkan opsi lanjutan.'
+                    data-gallery="play-protect"
+                    href="/assets/img/install3.webp"
+                  >
+                    <img
+                      alt="Play Protect memblokir"
+                      src="/assets/img/install3.webp"
+                      width="702"
+                      height="1600"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span class="thumb-caption" data-i18n="tut.auto_85">
+                      3. Klik Detail
+                    </span>
+                  </a>
+                  <a
+                    class="screenshot-thumb glightbox"
+                    data-description='Langkah 4 — Setelah detail terbuka, ketuk tombol &lt;strong&gt;"Tetap instal"&lt;/strong&gt; untuk melanjutkan instalasi meskipun ada peringatan Play Protect.'
+                    data-gallery="play-protect"
+                    href="/assets/img/install4.webp"
+                  >
+                    <img
+                      alt="Klik Tetap instal"
+                      src="/assets/img/install4.webp"
+                      width="702"
+                      height="1600"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span class="thumb-caption" data-i18n="tut.auto_86">
+                      4. Tetap Instal
+                    </span>
+                  </a>
+                  <a
+                    class="screenshot-thumb glightbox"
+                    data-description='Langkah 5 — Instalasi berhasil! Dialog &lt;strong&gt;"Aplikasi terinstal"&lt;/strong&gt; akan muncul. Ketuk &lt;strong&gt;"Buka"&lt;/strong&gt; untuk langsung menggunakan JawaLens, atau &lt;strong&gt;"Selesai"&lt;/strong&gt; untuk kembali.'
+                    data-gallery="play-protect"
+                    href="/assets/img/install5.webp"
+                  >
+                    <img
+                      alt="Instalasi berhasil"
+                      src="/assets/img/install5.webp"
+                      width="702"
+                      height="1600"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                    <span class="thumb-caption" data-i18n="tut.auto_87">
+                      5. Selesai!
+                    </span>
+                  </a>
+                </div>
+                <p
+                  data-i18n="tut.auto_88"
+                  style="font-size:12px; color:color-mix(in srgb, var(--default-color), transparent 45%); margin-bottom:14px;"
+                >
+                  <i
+                    class="bi bi-zoom-in me-1"
+                    style="color:var(--accent-color);"
+                  ></i>
+                  Ketuk gambar untuk memperbesar dan melihat detail setiap
+                  langkah.
+                </p>
+                <ol>
+                  <li data-i18n="tut.auto_89">
+                    Ketuk file APK yang sudah diunduh → pilih{" "}
+                    <strong>"Installer paket"</strong>
+                  </li>
+                  <li data-i18n="tut.auto_90">
+                    Ketuk <strong>"Instal"</strong> pada dialog konfirmasi
+                  </li>
+                  <li data-i18n="tut.auto_91">
+                    Saat peringatan Play Protect muncul, ketuk{" "}
+                    <strong>"Detail selengkapnya"</strong>
+                  </li>
+                  <li data-i18n="tut.auto_92">
+                    Ketuk <strong>"Tetap instal"</strong> — JawaLens aman untuk
+                    diinstal
+                  </li>
+                  <li data-i18n="tut.auto_93">
+                    Ketuk <strong>"Buka"</strong> untuk langsung menggunakan
+                    aplikasi
+                  </li>
+                </ol>
+                <div class="tip-box" data-i18n="tut.auto_94">
+                  <i class="bi bi-shield-check me-2"></i>
+                  Peringatan Play Protect muncul karena JawaLens tidak
+                  didistribusikan melalui Play Store, bukan karena mengandung
+                  virus. Selama Anda mengunduh dari tautan resmi{" "}
+                  <a
+                    href="https://s.id/jawalens"
+                    style="color:var(--accent-color); font-weight:600;"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    s.id/jawalens
+                  </a>
+                  , aplikasi 100% aman digunakan.
+                </div>
+              </div>
+            </div>
+            <!-- Error 4: Instalasi Gagal -->
+            <div class="trouble-card" data-aos="fade-up" data-aos-delay="170">
+              <button class="trouble-header" onclick="toggleTrouble(this)">
+                <div class="trouble-icon-wrap blue">
+                  <i class="bi bi-x-circle"></i>
+                </div>
+                <div class="trouble-title">
+                  <h3 data-i18n="tut.auto_95">
+                    Instalasi Gagal / "Aplikasi Tidak Terinstal"
+                  </h3>
+                  <span class="error-tag" data-i18n="tut.auto_96">
+                    Muncul pesan "App not installed" atau proses instalasi
+                    berhenti di tengah jalan
+                  </span>
+                </div>
+                <div class="trouble-toggle">
+                  <i class="bi bi-chevron-down"></i>
+                </div>
+              </button>
+              <div class="trouble-body">
+                <p data-i18n="tut.auto_97">
+                  <strong>Penyebab umum:</strong>
+                </p>
+                <ul>
+                  <li data-i18n="tut.auto_98">
+                    Izin instalasi dari sumber tidak dikenal belum diaktifkan
+                  </li>
+                  <li data-i18n="tut.auto_99">
+                    File APK yang diunduh tidak lengkap atau rusak (corrupt)
+                  </li>
+                  <li data-i18n="tut.auto_100">
+                    Penyimpanan internal perangkat penuh
+                  </li>
+                  <li data-i18n="tut.auto_101">
+                    Versi Android tidak kompatibel (di bawah 10.0)
+                  </li>
+                </ul>
+                <p data-i18n="tut.auto_102">
+                  <strong>Solusi:</strong>
+                </p>
+                <ol>
+                  <li data-i18n="tut.auto_103">
+                    Periksa dan aktifkan{" "}
+                    <strong>Izin Sumber Tidak Dikenal</strong> di Pengaturan →
+                    Keamanan (lihat Langkah 3 di bagian Instalasi)
+                  </li>
+                  <li data-i18n="tut.auto_104">
+                    Hapus file APK yang sudah diunduh, lalu unduh ulang dari
+                    tautan resmi
+                  </li>
+                  <li data-i18n="tut.auto_105">
+                    Bebaskan ruang penyimpanan minimal <strong>200 MB</strong>{" "}
+                    di memori internal
+                  </li>
+                  <li data-i18n="tut.auto_106">
+                    Pastikan versi Android Anda adalah{" "}
+                    <strong>10.0 (Quince Tart) atau lebih baru</strong>
+                  </li>
+                </ol>
+                <div class="tip-box" data-i18n="tut.auto_107">
+                  <i class="bi bi-info-circle me-2"></i>
+                  Jika masalah berlanjut, coba restart perangkat Anda terlebih
+                  dahulu sebelum mencoba instalasi ulang.
+                </div>
+              </div>
+            </div>
+            <!-- Error 4: App Crash -->
+            <div class="trouble-card" data-aos="fade-up" data-aos-delay="200">
+              <button class="trouble-header" onclick="toggleTrouble(this)">
+                <div class="trouble-icon-wrap purple">
+                  <i class="bi bi-lightning-charge"></i>
+                </div>
+                <div class="trouble-title">
+                  <h3 data-i18n="tut.auto_108">
+                    Aplikasi Tiba-Tiba Menutup / Crash
+                  </h3>
+                  <span class="error-tag" data-i18n="tut.auto_109">
+                    Aplikasi berhenti sendiri saat dibuka atau saat sedang
+                    digunakan
+                  </span>
+                </div>
+                <div class="trouble-toggle">
+                  <i class="bi bi-chevron-down"></i>
+                </div>
+              </button>
+              <div class="trouble-body">
+                <p data-i18n="tut.auto_110">
+                  <strong>Penyebab:</strong> RAM perangkat penuh, cache aplikasi
+                  menumpuk, atau konflik dengan versi sebelumnya.
+                </p>
+                <p data-i18n="tut.auto_111">
+                  <strong>Solusi:</strong>
+                </p>
+                <ol>
+                  <li data-i18n="tut.auto_112">
+                    Tutup semua aplikasi yang berjalan di latar belakang untuk
+                    membebaskan RAM
+                  </li>
+                  <li data-i18n="tut.auto_113">
+                    Buka <strong>Pengaturan → Aplikasi → JawaLens</strong>
+                  </li>
+                  <li data-i18n="tut.auto_114">
+                    Ketuk <strong>"Hapus Cache"</strong> lalu coba buka kembali
+                  </li>
+                  <li data-i18n="tut.auto_115">
+                    Jika masih crash, ketuk <strong>"Hapus Data"</strong> dan
+                    buka ulang aplikasi
+                  </li>
+                  <li data-i18n="tut.auto_116">
+                    Sebagai langkah terakhir, uninstal dan instal ulang JawaLens
+                    dari tautan resmi
+                  </li>
+                </ol>
+                <img
+                  alt="Pengaturan aplikasi untuk clear cache"
+                  class="solution-img"
+                  src="https://images.unsplash.com/photo-1584824486509-112e4181ff6b?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+                  width="800"
+                  height="533"
+                  decoding="async"
+                  loading="lazy"
+                />
+                <div class="tip-box" data-i18n="tut.auto_117">
+                  <i class="bi bi-lightbulb me-2"></i>
+                  Restart ponsel Anda setelah membersihkan cache untuk hasil
+                  yang lebih efektif.
+                </div>
+              </div>
+            </div>
+            <!-- Error 5: Izin Kamera Ditolak -->
+            <div class="trouble-card" data-aos="fade-up" data-aos-delay="250">
+              <button class="trouble-header" onclick="toggleTrouble(this)">
+                <div class="trouble-icon-wrap green">
+                  <i class="bi bi-camera-video-off-fill"></i>
+                </div>
+                <div class="trouble-title">
+                  <h3 data-i18n="tut.auto_118">
+                    Izin Kamera Ditolak / Tidak Bisa Akses Kamera
+                  </h3>
+                  <span class="error-tag" data-i18n="tut.auto_119">
+                    Aplikasi tidak dapat membuka kamera karena izin tidak
+                    diberikan sebelumnya
+                  </span>
+                </div>
+                <div class="trouble-toggle">
+                  <i class="bi bi-chevron-down"></i>
+                </div>
+              </button>
+              <div class="trouble-body">
+                <p data-i18n="tut.auto_120">
+                  <strong>Penyebab:</strong> Izin akses kamera untuk JawaLens
+                  pernah ditolak atau belum diberikan.
+                </p>
+                <p data-i18n="tut.auto_121">
+                  <strong>Solusi:</strong>
+                </p>
+                <ol>
+                  <li data-i18n="tut.auto_122">
+                    Buka <strong>Pengaturan</strong> di ponsel Anda
+                  </li>
+                  <li data-i18n="tut.auto_123">
+                    Pilih <strong>Aplikasi</strong> atau{" "}
+                    <strong>Manajemen Aplikasi</strong>
+                  </li>
+                  <li data-i18n="tut.auto_124">
+                    Cari dan ketuk <strong>JawaLens</strong>
+                  </li>
+                  <li data-i18n="tut.auto_125">
+                    Pilih <strong>Izin</strong> (Permissions)
+                  </li>
+                  <li data-i18n="tut.auto_126">
+                    Aktifkan izin <strong>Kamera</strong> menjadi{" "}
+                    <strong>"Izinkan"</strong>
+                  </li>
+                  <li data-i18n="tut.auto_127">
+                    Kembali dan buka ulang aplikasi JawaLens
+                  </li>
+                </ol>
+                <div class="tip-box" data-i18n="tut.auto_128">
+                  <i class="bi bi-info-circle me-2"></i>
+                  Di beberapa perangkat, Anda juga dapat memberikan izin
+                  langsung saat aplikasi memintanya kembali setelah dibuka
+                  ulang.
+                </div>
+              </div>
+            </div>
+            <!-- Error 6: ARCore Tidak Kompatibel -->
+            <div class="trouble-card" data-aos="fade-up" data-aos-delay="300">
+              <button class="trouble-header" onclick="toggleTrouble(this)">
+                <div class="trouble-icon-wrap red">
+                  <i class="bi bi-phone-vibrate"></i>
+                </div>
+                <div class="trouble-title">
+                  <h3 data-i18n="tut.auto_129">
+                    Perangkat Tidak Mendukung AR / ARCore Tidak Kompatibel
+                  </h3>
+                  <span class="error-tag" data-i18n="tut.auto_130">
+                    Muncul pesan "Your device doesn't support AR" atau fitur AR
+                    tidak berjalan
+                  </span>
+                </div>
+                <div class="trouble-toggle">
+                  <i class="bi bi-chevron-down"></i>
+                </div>
+              </button>
+              <div class="trouble-body">
+                <p data-i18n="tut.auto_131">
+                  <strong>Penyebab:</strong> Perangkat Android Anda tidak masuk
+                  dalam daftar perangkat yang didukung oleh Google ARCore, atau
+                  driver kamera tidak kompatibel dengan library AR.
+                </p>
+                <p data-i18n="tut.auto_132">
+                  <strong>Cara Mengecek Kompatibilitas:</strong>
+                </p>
+                <ol>
+                  <li data-i18n="tut.auto_133">
+                    Kunjungi{" "}
+                    <a
+                      href="https://developers.google.com/ar/devices"
+                      style="color:var(--accent-color);"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      halaman resmi daftar perangkat ARCore
+                    </a>
+                  </li>
+                  <li data-i18n="tut.auto_134">
+                    Cari nama model perangkat Anda di daftar tersebut
+                  </li>
+                  <li data-i18n="tut.auto_135">
+                    Jika perangkat Anda terdaftar, coba update sistem Android ke
+                    versi terbaru
+                  </li>
+                </ol>
+                <p data-i18n="tut.auto_136">
+                  <strong>Jika Perangkat Tidak Kompatibel:</strong>
+                </p>
+                <ul>
+                  <li data-i18n="tut.auto_137">
+                    Sayangnya fitur AR tidak dapat berjalan di perangkat yang
+                    tidak mendukung ARCore
+                  </li>
+                  <li data-i18n="tut.auto_138">
+                    Kami merekomendasikan penggunaan perangkat dengan Android
+                    8.0+ dan dukungan ARCore resmi
+                  </li>
+                  <li data-i18n="tut.auto_139">
+                    Hubungi tim kami melalui Instagram untuk rekomendasi
+                    perangkat yang kompatibel
+                  </li>
+                </ul>
+                <div class="tip-box" data-i18n="tut.auto_140">
+                  <i class="bi bi-info-circle me-2"></i>
+                  Sebagian besar smartphone flagship dan mid-range keluaran 2018
+                  ke atas sudah mendukung ARCore.
+                </div>
+              </div>
+            </div>
+            <!-- Error 7: Marker Tidak Terdeteksi -->
+            <div class="trouble-card" data-aos="fade-up" data-aos-delay="350">
+              <button class="trouble-header" onclick="toggleTrouble(this)">
+                <div class="trouble-icon-wrap orange">
+                  <i class="bi bi-search"></i>
+                </div>
+                <div class="trouble-title">
+                  <h3 data-i18n="tut.auto_141">
+                    Marker Tidak Terdeteksi / AR Tidak Muncul
+                  </h3>
+                  <span class="error-tag" data-i18n="tut.auto_142">
+                    Kamera aktif namun tidak ada overlay AR yang muncul saat
+                    diarahkan ke marker
+                  </span>
+                </div>
+                <div class="trouble-toggle">
+                  <i class="bi bi-chevron-down"></i>
+                </div>
+              </button>
+              <div class="trouble-body">
+                <p data-i18n="tut.auto_143">
+                  <strong>Penyebab umum:</strong>
+                </p>
+                <ul>
+                  <li data-i18n="tut.auto_144">
+                    Marker terlalu kecil atau beresolusi rendah
+                  </li>
+                  <li data-i18n="tut.auto_145">
+                    Pencahayaan terlalu redup atau terlalu silau (refleksi)
+                  </li>
+                  <li data-i18n="tut.auto_146">
+                    Marker mengalami distorsi, terlipat, atau tertutup sebagian
+                  </li>
+                  <li data-i18n="tut.auto_147">
+                    Jarak kamera terlalu jauh atau terlalu dekat dari marker
+                  </li>
+                </ul>
+                <p data-i18n="tut.auto_148">
+                  <strong>Solusi:</strong>
+                </p>
+                <ol>
+                  <li data-i18n="tut.auto_149">
+                    Pastikan marker dicetak minimal ukuran{" "}
+                    <strong>A5 (14.8 × 21 cm)</strong> atau tampilkan di layar
+                    berukuran besar
+                  </li>
+                  <li data-i18n="tut.auto_150">
+                    Tingkatkan pencahayaan ruangan atau gunakan cahaya buatan
+                    yang merata
+                  </li>
+                  <li data-i18n="tut.auto_151">
+                    Hindari permukaan mengkilap yang memantulkan cahaya
+                    berlebihan
+                  </li>
+                  <li data-i18n="tut.auto_152">
+                    Coba jarak <strong>15–30 cm</strong> antara kamera dan
+                    marker
+                  </li>
+                  <li data-i18n="tut.auto_153">
+                    Pastikan marker tidak terlipat dan terlihat penuh di frame
+                    kamera
+                  </li>
+                  <li data-i18n="tut.auto_154">
+                    Unduh ulang file marker dari{" "}
+                    <a
+                      href="https://drive.google.com/file/d/1jtLMVwIZ4vrJN5Dk7vHBJNaHceZvPtMD/view"
+                      style="color:var(--accent-color);"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      tautan resmi
+                    </a>{" "}
+                    jika marker yang digunakan terlihat buram
+                  </li>
+                </ol>
+                <div class="tip-box" data-i18n="tut.auto_155">
+                  <i class="bi bi-lightbulb me-2"></i>
+                  Gunakan mode potret (portrait) saat menscan dan pastikan
+                  marker berada tepat di tengah layar untuk deteksi yang lebih
+                  akurat.
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- /troubleshooting -->
+          <hr style="margin: 50px 0; border-color: color-mix(in srgb, var(--default-color), transparent 90%);" />
+          <!-- ════ FAQ ════ -->
+          <div id="faq-tut">
+            <div class="tut-section-title">
+              <span class="label" data-i18n="tut.faq_label">
+                Pertanyaan Umum
+              </span>
+              <h2 data-i18n="tut.faq_title">FAQ Instalasi &amp; Penggunaan</h2>
+              <p data-i18n="tut.auto_156">
+                Jawaban atas pertanyaan yang paling sering diajukan seputar
+                JawaLens.
+              </p>
+            </div>
+            <div data-aos="fade-up">
+              <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                  <h3 data-i18n="tut.auto_157">
+                    Apakah JawaLens tersedia di Google Play Store?
+                  </h3>
+                  <i class="bi bi-plus-circle faq-toggle"></i>
+                </div>
+                <div class="faq-answer" data-i18n="tut.auto_158">
+                  Saat ini JawaLens hanya tersedia sebagai file APK yang dapat
+                  diunduh langsung dari tautan resmi kami di{" "}
+                  <a
+                    href="https://s.id/jawalens"
+                    style="color:var(--accent-color);"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    s.id/jawalens
+                  </a>
+                  . Kami berencana untuk merilisnya di Google Play Store di masa
+                  mendatang.
+                </div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                  <h3 data-i18n="tut.auto_159">
+                    Apakah JawaLens bisa digunakan tanpa koneksi internet?
+                  </h3>
+                  <i class="bi bi-plus-circle faq-toggle"></i>
+                </div>
+                <div class="faq-answer" data-i18n="tut.auto_160">
+                  Ya! Setelah aplikasi dan ARCore terinstal, JawaLens dapat
+                  digunakan secara offline tanpa koneksi internet. Internet
+                  hanya diperlukan saat proses pengunduhan dan instalasi awal.
+                </div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                  <h3 data-i18n="tut.auto_161">
+                    Apakah JawaLens aman dan tidak mengandung virus?
+                  </h3>
+                  <i class="bi bi-plus-circle faq-toggle"></i>
+                </div>
+                <div class="faq-answer" data-i18n="tut.auto_162">
+                  JawaLens telah diuji menggunakan VirusTotal dan Jotti's
+                  Malware Scan dan dinyatakan bersih dari virus maupun malware.
+                  Kami juga telah mendapatkan sertifikasi HAKI. Lihat halaman{" "}
+                  <a
+                    data-i18n="nav.security"
+                    href="/keamanan/"
+                    style="color:var(--accent-color);"
+                  >
+                    Keamanan Aplikasi
+                  </a>{" "}
+                  untuk bukti lengkap. Pastikan selalu unduh dari sumber resmi
+                  kami.
+                </div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                  <h3 data-i18n="tut.auto_163">
+                    Berapa banyak aksara Jawa yang dapat dikenali JawaLens?
+                  </h3>
+                  <i class="bi bi-plus-circle faq-toggle"></i>
+                </div>
+                <div class="faq-answer" data-i18n="tut.auto_164">
+                  JawaLens mendukung pengenalan aksara Jawa Hanacaraka (20
+                  aksara dasar) beserta sandhangan dan pasangannya melalui
+                  marker yang tersedia. Jumlah aksara yang didukung akan terus
+                  berkembang di pembaruan berikutnya.
+                </div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                  <h3 data-i18n="tut.auto_165">
+                    Apakah JawaLens bisa digunakan di iPhone / iOS?
+                  </h3>
+                  <i class="bi bi-plus-circle faq-toggle"></i>
+                </div>
+                <div class="faq-answer" data-i18n="tut.auto_166">
+                  Saat ini JawaLens hanya tersedia untuk platform Android.
+                  Dukungan untuk iOS (iPhone) sedang dalam tahap pengembangan
+                  dan akan diumumkan melalui media sosial resmi kami.
+                </div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                  <h3 data-i18n="tut.auto_167">
+                    Di mana saya bisa mendapatkan file marker untuk JawaLens?
+                  </h3>
+                  <i class="bi bi-plus-circle faq-toggle"></i>
+                </div>
+                <div class="faq-answer" data-i18n="tut.auto_168">
+                  File marker tersedia secara gratis di Google Drive kami. Akses
+                  melalui tautan:{" "}
+                  <a
+                    href="https://drive.google.com/drive/folders/1MDt4A9cGzWgT4-pa1eWscdNIC5xlZDIW"
+                    style="color:var(--accent-color);"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Folder Marker JawaLens
+                  </a>
+                  . Anda dapat menampilkannya di layar atau mencetaknya.
+                </div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                  <h3 data-i18n="tut.auto_169">
+                    Bagaimana cara memperbarui aplikasi JawaLens ke versi
+                    terbaru?
+                  </h3>
+                  <i class="bi bi-plus-circle faq-toggle"></i>
+                </div>
+                <div class="faq-answer" data-i18n="tut.auto_170">
+                  Untuk memperbarui JawaLens, unduh APK versi terbaru dari
+                  tautan resmi kami dan instal di atas versi yang sudah ada.
+                  Anda tidak perlu menghapus aplikasi lama — prosesnya akan
+                  menggantikan (update) secara otomatis. Pantau media sosial
+                  kami untuk notifikasi pembaruan.
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- /faq -->
+        </div>
+        <!-- /col main content -->
+      </div>
+      <!-- /row -->
+    </div>
+    <!-- /container -->
+  </section>
+  <!-- ══════ CTA BANNER ══════ -->
+  <section class="tut-section" id="dukungan" style="scroll-margin-top: 100px;">
+    <div class="container">
+      <div class="cta-banner" data-aos="zoom-in">
+        <h2 data-i18n="tut.cta_title">Siap Menjelajahi Aksara Jawa?</h2>
+        <p data-i18n="tut.cta_desc">
+          Unduh JawaLens sekarang dan mulai perjalanan Anda mengenal warisan
+          budaya Nusantara melalui teknologi AR yang inovatif.
+        </p>
+        <a class="btn-white" href="/download/">
+          <span data-i18n="tut.cta_btn">
+            <i class="bi bi-android2 me-2"></i>Download JawaLens — Gratis!
+          </span>
+        </a>
+      </div>
+      <!-- Official Links JawaLens -->
+      <div
+        class="mt-5 pt-2"
+        data-aos="fade-up"
+        id="tautan-resmi"
+        style="scroll-margin-top: 100px;"
+      >
+        <div class="text-center mb-4">
+          <span class="section-badge">
+            <i class="bi bi-link-45deg"></i>{" "}
+            <span data-i18n="tut.official_badge">Tautan Resmi</span>
+          </span>
+          <h3
+            class="fw-bold"
+            data-i18n="tut.official_title"
+            style="color: var(--heading-color);"
+          >
+            Link Official JawaLens
+          </h3>
+          <p
+            class="text-muted mx-auto"
+            data-i18n="tut.official_sub"
+            style="max-width: 600px; font-size: 14.5px;"
+          >
+            Akses kanal resmi JawaLens untuk informasi aplikasi, repositori
+            kode, serta koleksi marker AR terbaru.
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <a
+              class="text-decoration-none d-block h-100"
+              href="https://jawalens.github.io/"
+              rel="noopener noreferrer"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="req-card text-center h-100">
+                <div class="req-icon maroon mx-auto">
+                  <i class="bi bi-globe2"></i>
+                </div>
+                <h3 data-i18n="tut.link_web_t">Website Resmi</h3>
+                <p class="mb-2" data-i18n="tut.link_web_d">
+                  Portal utama informasi aplikasi dan tim JawaLens.
+                </p>
+                <span style="color: var(--accent-color); font-weight: 600; font-size: 13px; word-break: break-all;">
+                  jawalens.github.io
+                </span>
+              </div>
+            </a>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <a
+              class="text-decoration-none d-block h-100"
+              href="https://s.id/jawalens"
+              rel="noopener noreferrer"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="req-card text-center h-100">
+                <div class="req-icon blue mx-auto">
+                  <i class="bi bi-info-circle-fill"></i>
+                </div>
+                <h4 class="h5" data-i18n="tut.link_info_t">
+                  Info Lengkap
+                </h4>
+                <p class="mb-2" data-i18n="tut.link_info_d">
+                  Tautan unduhan APK versi terbaru dan log pembaruan.
+                </p>
+                <span style="color: var(--accent-color); font-weight: 600; font-size: 13px; word-break: break-all;">
+                  s.id/jawalens
+                </span>
+              </div>
+            </a>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <a
+              class="text-decoration-none d-block h-100"
+              href="https://github.com/ritaWidiarti/JawalensMarker"
+              rel="noopener noreferrer"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="req-card text-center h-100">
+                <div class="req-icon orange mx-auto">
+                  <i class="bi bi-qr-code-scan"></i>
+                </div>
+                <h4 class="h5" data-i18n="tut.link_marker_t">
+                  Info Marker
+                </h4>
+                <p class="mb-2" data-i18n="tut.link_marker_d">
+                  Repositori resmi marker Aksara Jawa untuk pemindaian AR.
+                </p>
+                <span style="color: var(--accent-color); font-weight: 600; font-size: 13px; word-break: break-all;">
+                  github.com/ritaWidiarti/JawalensMarker
+                </span>
+              </div>
+            </a>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <a
+              class="text-decoration-none d-block h-100"
+              href="https://github.com/JawaLens"
+              rel="noopener noreferrer"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="req-card text-center h-100">
+                <div class="req-icon green mx-auto">
+                  <i class="bi bi-github"></i>
+                </div>
+                <h4 class="h5" data-i18n="tut.link_github_t">
+                  Info GitHub
+                </h4>
+                <p class="mb-2" data-i18n="tut.link_github_d">
+                  Organisasi GitHub resmi pengembangan proyek JawaLens.
+                </p>
+                <span style="color: var(--accent-color); font-weight: 600; font-size: 13px; word-break: break-all;">
+                  github.com/JawaLens
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- Support Cards -->
+      <div class="row gy-4 mt-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div style="background:var(--surface-color); border-radius:16px; padding:28px 24px; border:1px solid color-mix(in srgb, var(--default-color), transparent 88%); text-align:center; height:100%;">
+            <i
+              class="bi bi-instagram"
+              style="font-size:36px; color:var(--accent-color); margin-bottom:12px; display:block;"
+            ></i>
+            <h4
+              class="h6"
+              data-i18n="tut.sup_ig_t"
+              style="color:var(--heading-color); font-weight:700; margin-bottom:8px;"
+            >
+              Instagram Resmi
+            </h4>
+            <p
+              data-i18n="tut.auto_171"
+              style="font-size:13px; color:color-mix(in srgb, var(--default-color), transparent 40%); margin-bottom:14px;"
+            >
+              Ikuti akun kami untuk update terbaru, tips penggunaan, dan info
+              pembaruan aplikasi.
             </p>
-</div>
-<div class="row g-4">
-<div class="col-lg-3 col-md-6">
-<a class="text-decoration-none d-block h-100" href="https://jawalens.github.io/" rel="noopener noreferrer" target="_blank" rel="noopener noreferrer">
-<div class="req-card text-center h-100">
-<div class="req-icon maroon mx-auto"><i class="bi bi-globe2"></i></div>
-<h3 data-i18n="tut.link_web_t">Website Resmi</h3>
-<p class="mb-2" data-i18n="tut.link_web_d">Portal utama informasi aplikasi dan tim JawaLens.</p>
-<span style="color: var(--accent-color); font-weight: 600; font-size: 13px; word-break: break-all;">jawalens.github.io</span>
-</div>
-</a>
-</div>
-<div class="col-lg-3 col-md-6">
-<a class="text-decoration-none d-block h-100" href="https://s.id/jawalens" rel="noopener noreferrer" target="_blank" rel="noopener noreferrer">
-<div class="req-card text-center h-100">
-<div class="req-icon blue mx-auto"><i class="bi bi-info-circle-fill"></i></div>
-<h4 class="h5" data-i18n="tut.link_info_t">Info Lengkap</h4>
-<p class="mb-2" data-i18n="tut.link_info_d">Tautan unduhan APK versi terbaru dan log pembaruan.</p>
-<span style="color: var(--accent-color); font-weight: 600; font-size: 13px; word-break: break-all;">s.id/jawalens</span>
-</div>
-</a>
-</div>
-<div class="col-lg-3 col-md-6">
-<a class="text-decoration-none d-block h-100" href="https://github.com/ritaWidiarti/JawalensMarker" rel="noopener noreferrer" target="_blank" rel="noopener noreferrer">
-<div class="req-card text-center h-100">
-<div class="req-icon orange mx-auto"><i class="bi bi-qr-code-scan"></i></div>
-<h4 class="h5" data-i18n="tut.link_marker_t">Info Marker</h4>
-<p class="mb-2" data-i18n="tut.link_marker_d">Repositori resmi marker Aksara Jawa untuk pemindaian AR.</p>
-<span style="color: var(--accent-color); font-weight: 600; font-size: 13px; word-break: break-all;">github.com/ritaWidiarti/JawalensMarker</span>
-</div>
-</a>
-</div>
-<div class="col-lg-3 col-md-6">
-<a class="text-decoration-none d-block h-100" href="https://github.com/JawaLens" rel="noopener noreferrer" target="_blank" rel="noopener noreferrer">
-<div class="req-card text-center h-100">
-<div class="req-icon green mx-auto"><i class="bi bi-github"></i></div>
-<h4 class="h5" data-i18n="tut.link_github_t">Info GitHub</h4>
-<p class="mb-2" data-i18n="tut.link_github_d">Organisasi GitHub resmi pengembangan proyek JawaLens.</p>
-<span style="color: var(--accent-color); font-weight: 600; font-size: 13px; word-break: break-all;">github.com/JawaLens</span>
-</div>
-</a>
-</div>
-</div>
-</div>
-<!-- Support Cards -->
-<div class="row gy-4 mt-4">
-<div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-<div style="background:var(--surface-color); border-radius:16px; padding:28px 24px; border:1px solid color-mix(in srgb, var(--default-color), transparent 88%); text-align:center; height:100%;">
-<i class="bi bi-instagram" style="font-size:36px; color:var(--accent-color); margin-bottom:12px; display:block;"></i>
-<h4 class="h6" data-i18n="tut.sup_ig_t" style="color:var(--heading-color); font-weight:700; margin-bottom:8px;">Instagram Resmi</h4>
-<p data-i18n="tut.auto_171" style="font-size:13px; color:color-mix(in srgb, var(--default-color), transparent 40%); margin-bottom:14px;">
-                Ikuti akun kami untuk update terbaru, tips penggunaan, dan info pembaruan aplikasi.</p>
-<a href="https://www.instagram.com/jawalens_/" style="color:var(--accent-color); font-weight:600; font-size:14px;" target="_blank" rel="noopener noreferrer">@jawalens_</a>
-</div>
-</div>
-<div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-<div style="background:var(--surface-color); border-radius:16px; padding:28px 24px; border:1px solid color-mix(in srgb, var(--default-color), transparent 88%); text-align:center; height:100%;">
-<i class="bi bi-people-fill" style="font-size:36px; color:var(--accent-color); margin-bottom:12px; display:block;"></i>
-<h4 class="h6" data-i18n="tut.sup_team_t" style="color:var(--heading-color); font-weight:700; margin-bottom:8px;">Tim Pengembang</h4>
-<p data-i18n="tut.auto_172" style="font-size:13px; color:color-mix(in srgb, var(--default-color), transparent 40%); margin-bottom:14px;">
-                Dikembangkan bersama Pusat Keunggulan Teknologi Cerdas Universitas Sanata Dharma.</p>
-<a href="https://www.instagram.com/pktc.usd/" style="color:var(--accent-color); font-weight:600; font-size:14px;" target="_blank" rel="noopener noreferrer">@pktc.usd</a>
-</div>
-</div>
-<div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-<div style="background:var(--surface-color); border-radius:16px; padding:28px 24px; border:1px solid color-mix(in srgb, var(--default-color), transparent 88%); text-align:center; height:100%;">
-<i class="bi bi-star-fill" style="font-size:36px; color:#f5a623; margin-bottom:12px; display:block;"></i>
-<h4 class="h6" data-i18n="tut.sup_rate_t" style="color:var(--heading-color); font-weight:700; margin-bottom:8px;">Beri Penilaian</h4>
-<p data-i18n="tut.auto_173" style="font-size:13px; color:color-mix(in srgb, var(--default-color), transparent 40%); margin-bottom:14px;">
-                Bantu kami berkembang dengan memberikan penilaian dan masukan Anda tentang JawaLens.</p>
-<a data-i18n="tut.sup_rate_btn" href="https://s.id/PenilaianJawaLens" style="color:var(--accent-color); font-weight:600; font-size:14px;" target="_blank" rel="noopener noreferrer">Beri Penilaian Sekarang</a>
-</div>
-</div>
-</div>
-</div>
-</section>
+            <a
+              href="https://www.instagram.com/jawalens_/"
+              style="color:var(--accent-color); font-weight:600; font-size:14px;"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @jawalens_
+            </a>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div style="background:var(--surface-color); border-radius:16px; padding:28px 24px; border:1px solid color-mix(in srgb, var(--default-color), transparent 88%); text-align:center; height:100%;">
+            <i
+              class="bi bi-people-fill"
+              style="font-size:36px; color:var(--accent-color); margin-bottom:12px; display:block;"
+            ></i>
+            <h4
+              class="h6"
+              data-i18n="tut.sup_team_t"
+              style="color:var(--heading-color); font-weight:700; margin-bottom:8px;"
+            >
+              Tim Pengembang
+            </h4>
+            <p
+              data-i18n="tut.auto_172"
+              style="font-size:13px; color:color-mix(in srgb, var(--default-color), transparent 40%); margin-bottom:14px;"
+            >
+              Dikembangkan bersama Pusat Keunggulan Teknologi Cerdas Universitas
+              Sanata Dharma.
+            </p>
+            <a
+              href="https://www.instagram.com/pktc.usd/"
+              style="color:var(--accent-color); font-weight:600; font-size:14px;"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @pktc.usd
+            </a>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div style="background:var(--surface-color); border-radius:16px; padding:28px 24px; border:1px solid color-mix(in srgb, var(--default-color), transparent 88%); text-align:center; height:100%;">
+            <i
+              class="bi bi-star-fill"
+              style="font-size:36px; color:#f5a623; margin-bottom:12px; display:block;"
+            ></i>
+            <h4
+              class="h6"
+              data-i18n="tut.sup_rate_t"
+              style="color:var(--heading-color); font-weight:700; margin-bottom:8px;"
+            >
+              Beri Penilaian
+            </h4>
+            <p
+              data-i18n="tut.auto_173"
+              style="font-size:13px; color:color-mix(in srgb, var(--default-color), transparent 40%); margin-bottom:14px;"
+            >
+              Bantu kami berkembang dengan memberikan penilaian dan masukan Anda
+              tentang JawaLens.
+            </p>
+            <a
+              data-i18n="tut.sup_rate_btn"
+              href="https://s.id/PenilaianJawaLens"
+              style="color:var(--accent-color); font-weight:600; font-size:14px;"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Beri Penilaian Sekarang
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <Fragment slot="scripts">
-    <script is:inline>// Accordion: Troubleshooting cards
-    function toggleTrouble(btn) {
-      const card = btn.closest('.trouble-card');
-      const isOpen = card.classList.contains('open');
-      // Close all others
-      document.querySelectorAll('.trouble-card.open').forEach(c => c.classList.remove('open'));
-      if (!isOpen) card.classList.add('open');
-    }
-
-    // Accordion: FAQ
-    function toggleFaq(questionEl) {
-      const item = questionEl.closest('.faq-item');
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
-      if (!isOpen) item.classList.add('open');
-    }
-
-    // Quick Nav active highlight on scroll
-    (function () {
-      const sections = ['persyaratan', 'instalasi', 'penggunaan', 'troubleshooting', 'faq-tut', 'dukungan'];
-      const chips = document.querySelectorAll('.quick-nav .chip');
-
-      function updateActiveChip() {
-        let current = '';
-        sections.forEach(id => {
-          const el = document.getElementById(id);
-          if (el) {
-            const rect = el.getBoundingClientRect();
-            if (rect.top <= 200) current = id;
-          }
-        });
-        chips.forEach(chip => {
-          chip.classList.remove('active');
-          if (chip.getAttribute('href') === '#' + current) {
-            chip.classList.add('active');
-          }
-        });
+    <script is:inline>
+      // Accordion: Troubleshooting cards
+      function toggleTrouble(btn) {
+        const card = btn.closest(".trouble-card");
+        const isOpen = card.classList.contains("open");
+        // Close all others
+        document
+          .querySelectorAll(".trouble-card.open")
+          .forEach((c) => c.classList.remove("open"));
+        if (!isOpen) card.classList.add("open");
       }
 
-      window.addEventListener('scroll', updateActiveChip, { passive: true });
-      updateActiveChip();
-    })();
-  </script>
+      // Accordion: FAQ
+      function toggleFaq(questionEl) {
+        const item = questionEl.closest(".faq-item");
+        const isOpen = item.classList.contains("open");
+        document
+          .querySelectorAll(".faq-item.open")
+          .forEach((i) => i.classList.remove("open"));
+        if (!isOpen) item.classList.add("open");
+      }
+
+      // Quick Nav active highlight on scroll
+      (function () {
+        const sections = [
+          "persyaratan",
+          "instalasi",
+          "penggunaan",
+          "troubleshooting",
+          "faq-tut",
+          "dukungan",
+        ];
+        const chips = document.querySelectorAll(".quick-nav .chip");
+
+        function updateActiveChip() {
+          let current = "";
+          sections.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) {
+              const rect = el.getBoundingClientRect();
+              if (rect.top <= 200) current = id;
+            }
+          });
+          chips.forEach((chip) => {
+            chip.classList.remove("active");
+            if (chip.getAttribute("href") === "#" + current) {
+              chip.classList.add("active");
+            }
+          });
+        }
+
+        window.addEventListener("scroll", updateActiveChip, { passive: true });
+        updateActiveChip();
+      })();
+    </script>
   </Fragment>
 </BaseLayout>

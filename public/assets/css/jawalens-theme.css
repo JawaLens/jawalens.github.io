@@ -1333,3 +1333,27 @@ button.mobile-nav-toggle {
     border-radius: 18px;
   }
 }
+
+/* Tutorial - Cek Versi Android */
+.cek-android-box {
+  background: var(--surface-color, #ffffff);
+  border-radius: 16px;
+  border: 1px solid rgba(125, 20, 24, 0.14);
+  box-shadow: 0 8px 24px rgba(28, 20, 18, 0.04);
+}
+
+[data-theme="dark"] .cek-android-box {
+  background: #1f1b1a;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.cek-android-steps {
+  padding-left: 1.25rem;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--default-color);
+}
+
+.cek-android-steps li + li {
+  margin-top: 4px;
+}
