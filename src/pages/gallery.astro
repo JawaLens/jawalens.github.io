@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Tambahkan atau ubah foto galeri JawaLens pada daftar di bawah ini
+const galleryItems = [
+  {
+    src: '/assets/img/tim.webp',
+    width: 1200,
+    height: 800,
+    category: 'team',
+    titleKey: 'gal.item1_t',
+    title: 'Tim Peneliti & Pengembang JawaLens',
+    descKey: 'gal.item1_d',
+    desc: 'Kolaborasi dosen, peneliti, dan mahasiswa Universitas Sanata Dharma.',
+  },
+  {
+    src: '/assets/img/apps.webp',
+    width: 608,
+    height: 1203,
+    category: 'app',
+    titleKey: 'gal.item2_t',
+    title: 'Tampilan Aplikasi JawaLens',
+    descKey: 'gal.item2_d',
+    desc: 'Antarmuka kamera Augmented Reality untuk transliterasi Aksara Jawa.',
+  },
+  {
+    src: '/assets/img/features-illustration-1.webp',
+    width: 1216,
+    height: 832,
+    category: 'app',
+    titleKey: 'gal.item3_t',
+    title: 'Fitur Transliterasi Real-Time',
+    descKey: 'gal.item3_d',
+    desc: 'Deteksi marker aksara Jawa ke huruf Latin secara langsung.',
+  },
+  {
+    src: '/assets/img/features-illustration-2.webp',
+    width: 1216,
+    height: 832,
+    category: 'docs',
+    titleKey: 'gal.item4_t',
+    title: 'Alur Penggunaan JawaLens',
+    descKey: 'gal.item4_d',
+    desc: 'Panduan ringkas mengarahkan kamera ke marker aksara Jawa.',
+  },
+  {
+    src: '/assets/img/install2.webp',
+    width: 702,
+    height: 1600,
+    category: 'docs',
+    titleKey: 'gal.item5_t',
+    title: 'Proses Instalasi APK Android',
+    descKey: 'gal.item5_d',
+    desc: 'Tampilan konfirmasi pemasangan aplikasi JawaLens di perangkat Android.',
+  },
+  {
+    src: '/assets/img/virus_total1.webp',
+    width: 1366,
+    height: 713,
+    category: 'docs',
+    titleKey: 'gal.item6_t',
+    title: 'Verifikasi Keamanan VirusTotal',
+    descKey: 'gal.item6_d',
+    desc: 'Hasil pemindaian APK JawaLens yang bersih dan aman digunakan.',
+  },
+];
+---
+
+<BaseLayout
+  title="Galeri JawaLens — Dokumentasi & Aplikasi"
+  description="Galeri dokumentasi tim, tampilan antarmuka aplikasi Augmented Reality JawaLens, serta panduan visual penggunaan."
+  keywords="galeri JawaLens, dokumentasi JawaLens, screenshot aplikasi JawaLens, foto tim JawaLens"
+  canonical="https://jawalens.github.io/gallery/"
+  bodyClass="service-details-page"
+  activePage="gallery"
+>
+  <!-- Page Title -->
+  <div class="page-title light-background">
+    <div class="container">
+      <h1 data-i18n="gal.page_title">Galeri JawaLens</h1>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li class="current" data-i18n="gal.page_title">Galeri JawaLens</li>
+        </ol>
+      </nav>
+    </div>
+  </div><!-- End Page Title -->
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="service-details section">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-4" data-aos="fade-up">
+        <div class="col-lg-8">
+          <span class="dl-eyebrow" data-i18n="gal.eyebrow">
+            <i class="bi bi-images me-1"></i> Dokumentasi &amp; Tampilan
+          </span>
+          <h2 class="mt-3 mb-3 fw-bold" data-i18n="gal.heading">Dokumentasi JawaLens</h2>
+          <p class="text-muted mb-0" data-i18n="gal.subtitle">
+            Kumpulan dokumentasi tim pengembang, antarmuka aplikasi Augmented Reality, dan materi visual JawaLens. Ketuk gambar untuk memperbesar.
+          </p>
+        </div>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="gal-filters mb-4" data-aos="fade-up" data-aos-delay="100" role="group" aria-label="Filter Galeri">
+        <button type="button" class="gal-filter-btn active" data-filter="all" data-i18n="gal.f_all">Semua</button>
+        <button type="button" class="gal-filter-btn" data-filter="team" data-i18n="gal.f_team">Kegiatan &amp; Tim</button>
+        <button type="button" class="gal-filter-btn" data-filter="app" data-i18n="gal.f_app">Aplikasi</button>
+        <button type="button" class="gal-filter-btn" data-filter="docs" data-i18n="gal.f_docs">Dokumentasi</button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="row g-4" id="jlGalleryGrid">
+        {galleryItems.map((item, idx) => (
+          <div class="col-lg-4 col-md-6 gal-item" data-category={item.category} data-aos="fade-up" data-aos-delay={String(100 + (idx % 3) * 80)}>
+            <article class="gal-card">
+              <a
+                href={item.src}
+                class="gal-thumb glightbox"
+                data-gallery="jawalens-gallery"
+                data-title={item.title}
+                data-description={item.desc}
+              >
+                <img
+                  src={item.src}
+                  width={item.width}
+                  height={item.height}
+                  alt={item.title}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="gal-zoom-badge" aria-hidden="true">
+                  <i class="bi bi-arrows-fullscreen"></i>
+                </span>
+              </a>
+              <div class="gal-body">
+                <h3 class="gal-title" data-i18n={item.titleKey}>{item.title}</h3>
+                <p class="gal-desc mb-0" data-i18n={item.descKey}>{item.desc}</p>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Fragment slot="scripts">
+    <script is:inline>
+      (function () {
+        var btns = document.querySelectorAll('.gal-filter-btn');
+        var items = document.querySelectorAll('.gal-item');
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var filter = btn.getAttribute('data-filter');
+            btns.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            items.forEach(function (el) {
+              var cat = el.getAttribute('data-category');
+              el.style.display = (filter === 'all' || cat === filter) ? '' : 'none';
+            });
+          });
+        });
+      })();
+    </script>
+  </Fragment>
+</BaseLayout>

@@ -30,9 +30,12 @@ const isSub = !isHome;
             <i class="bi bi-chevron-down toggle-dropdown"></i>
           </a>
           <ul>
+            <li><a href="/download/" class={activePage === 'download' ? 'active' : ''} data-i18n="nav.download">Download</a></li>
             <li><a href="/haki/" class={activePage === 'haki' ? 'active' : ''} data-i18n="nav.haki">Sertifikasi HAKI</a></li>
             <li><a href="/keamanan/" class={activePage === 'keamanan' ? 'active' : ''} data-i18n="nav.security">Keamanan Aplikasi</a></li>
             <li><a href="/tutorial/" class={activePage === 'tutorial' ? 'active' : ''} data-i18n="nav.tutorial">Tutorial &amp; Panduan</a></li>
+            <li><a href="/gallery/" class={activePage === 'gallery' ? 'active' : ''} data-i18n="nav.gallery">Galeri</a></li>
+            <li><a href="/aplikasi/pengembangan-jawalens/" class={activePage === 'aplikasi' ? 'active' : ''} data-i18n="nav.scinaja_laksaja">Pengembangan JawaLens</a></li>
           </ul>
         </li>
         <li><a href={isHome ? '#contact' : '/#contact'} data-i18n="nav.contact">Kontak</a></li>
@@ -48,7 +51,7 @@ const isSub = !isHome;
       <button type="button" class="jl-theme-btn" aria-label="Switch to Dark Mode" title="Mode Gelap / Dark Mode">
         <i class="bi bi-moon-stars-fill"></i>
       </button>
-      <a class="btn-getstarted" href="https://s.id/jawalens" target="_blank" rel="noopener noreferrer">
+      <a class="btn-getstarted" href="/download/">
         <i class="bi bi-android2"></i>
         <span data-i18n="nav.download">Download</span>
       </a>

@@ -1,0 +1,272 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const latestRelease = {
+  version: 'JawaLens V1.1.2',
+  updatedAt: '19/05/2026',
+};
+
+const downloadSources = [
+  {
+    id: 'github-v1',
+    name: 'GitHub Release (v1)',
+    badgeKey: 'dl.badge_github_v1',
+    badgeText: 'GitHub • v1',
+    descKey: 'dl.desc_github_v1',
+    descText: 'Unduh file APK JawaLens V1.1.2 varian v1 langsung dari GitHub Releases.',
+    btnKey: 'dl.btn_github_v1',
+    btnText: 'Download V1.1.2 (v1)',
+    url: 'https://github.com/JawaLens/jawalens.github.io/releases/download/Version-LTS_V1.1.2/Jawalens.1.1.2.-.v1.apk',
+    icon: 'bi-github',
+    accentClass: 'dl-card-github',
+  },
+  {
+    id: 'github-v2',
+    name: 'GitHub Release (v2)',
+    badgeKey: 'dl.badge_github_v2',
+    badgeText: 'GitHub • v2',
+    descKey: 'dl.desc_github_v2',
+    descText: 'Unduh file APK JawaLens V1.1.2 varian v2 langsung dari GitHub Releases.',
+    btnKey: 'dl.btn_github_v2',
+    btnText: 'Download V1.1.2 (v2)',
+    url: 'https://github.com/JawaLens/jawalens.github.io/releases/download/Version-LTS_V1.1.2/Jawalens.1.1.2.-.v2.apk',
+    icon: 'bi-github',
+    accentClass: 'dl-card-github',
+  },
+  {
+    id: 'gdrive',
+    name: 'Google Drive',
+    badgeKey: 'dl.badge_gdrive',
+    badgeText: 'Google Drive',
+    descKey: 'dl.desc_gdrive',
+    descText: 'Unduh file APK JawaLens V1.1.2 melalui folder resmi Google Drive.',
+    btnKey: 'dl.btn_gdrive',
+    btnText: 'Download via Google Drive',
+    url: 'https://drive.google.com/drive/folders/1TnzUqCBtScA9_mrDxOjyp8HXwNyJokQc',
+    icon: 'bi-google',
+    accentClass: 'dl-card-gdrive',
+  },
+];
+
+const olderVersions = [
+  {
+    version: 'JawaLens V1.1.1',
+    date: '15/04/2026',
+    source: 'GitHub',
+    icon: 'bi-github',
+    url: 'https://github.com/JawaLens/jawalens.github.io/releases/download/Version-LTS/Jawalens.1.1.1.apk',
+  },
+  {
+    version: 'JawaLens Ver. 1.0.15',
+    date: '27/08/2024',
+    source: 'Google Drive',
+    icon: 'bi-google',
+    url: 'https://drive.google.com/file/d/1O5Wox4XGsRPxzuDo7LzNfog8IbpnrR_b/view?usp=sharing',
+  },
+  {
+    version: 'JawaLens Ver. 1.0.11',
+    date: '30/11/2023',
+    source: 'MediaFire',
+    icon: 'bi-cloud-arrow-down-fill',
+    url: 'https://www.mediafire.com/file/9bq7ves3zmg9eiv/JawaLens_1.0.11.apk/file',
+  },
+  {
+    version: 'JawaLens Ver. 1.0.10',
+    date: '11/11/2023',
+    source: 'MediaFire',
+    icon: 'bi-cloud-arrow-down-fill',
+    url: 'https://www.mediafire.com/file/gpp51uq2syflbzw/Jawa_Lens_1.0.10.apk/file',
+  },
+  {
+    version: 'JawaLens Ver. 1.0.9',
+    date: '11/10/2023',
+    source: 'MediaFire',
+    icon: 'bi-cloud-arrow-down-fill',
+    url: 'https://www.mediafire.com/file/pq8s6dy9e6u6ekz/Jawa_Lens_1.0.9.apk/file',
+  },
+  {
+    version: 'JawaLens Ver. 1.0.8',
+    date: '09/10/2023',
+    source: 'MediaFire',
+    icon: 'bi-cloud-arrow-down-fill',
+    url: 'https://www.mediafire.com/file/c86gsbj4frx2i9h/Jawa_Lens_1.0.8.apk/file',
+  },
+  {
+    version: 'JawaLens Ver. 1.0.7',
+    date: '30/09/2023',
+    source: 'MediaFire',
+    icon: 'bi-cloud-arrow-down-fill',
+    url: 'https://www.mediafire.com/file/kftw1u9fgiebbci/Jawa_Lens_1.0.7.apk/file',
+  },
+  {
+    version: 'JawaLens Ver. 1.0.6',
+    date: '20/09/2023',
+    source: 'MediaFire',
+    icon: 'bi-cloud-arrow-down-fill',
+    url: 'https://www.mediafire.com/file/23q5cndrlwmohao/Jawa_Lens_1.0.6.apk/file',
+  },
+  {
+    version: 'JawaLens Ver. 1.0.5',
+    date: '10/09/2023',
+    source: 'MediaFire',
+    icon: 'bi-cloud-arrow-down-fill',
+    url: 'https://www.mediafire.com/file/t0zwehe57x8siey/Jawa_Lens_1.0.5.apk/file',
+  },
+  {
+    version: 'JawaLens Ver. 1.0.4',
+    date: '30/08/2023',
+    source: 'MediaFire',
+    icon: 'bi-cloud-arrow-down-fill',
+    url: 'https://www.mediafire.com/file/vnuu6be8rzu956x/Jawa_Lens_1.0.4.apk/file',
+  },
+  {
+    version: 'JawaLens Ver. 1.0.3',
+    date: '25/08/2023',
+    source: 'MediaFire',
+    icon: 'bi-cloud-arrow-down-fill',
+    url: 'https://www.mediafire.com/file/agpx9cjaxyhx37w/Jawa_Lens_1.0.3.apk/file',
+  },
+  {
+    version: 'JawaLens Ver. 1.0.2',
+    date: '17/08/2023',
+    source: 'MediaFire',
+    icon: 'bi-cloud-arrow-down-fill',
+    url: 'https://www.mediafire.com/file/hdq254bzxq0t6ts/Jawa_Lens_1.0.2.apk/file',
+  },
+  {
+    version: 'JawaLens Ver. 1.0.1',
+    date: '01/08/2023',
+    source: 'MediaFire',
+    icon: 'bi-cloud-arrow-down-fill',
+    url: 'https://www.mediafire.com/file/xeok5ybn1gdrilj/Jawa_Lens_1.0.1.apk/file',
+  },
+];
+---
+
+<BaseLayout
+  title="Download Aplikasi — JawaLens"
+  description="Unduh APK JawaLens V1.1.2 terbaru melalui GitHub Releases atau Google Drive, serta akses arsip lengkap versi sebelumnya."
+  keywords="download JawaLens, APK JawaLens V1.1.2, JawaLens GitHub, JawaLens Google Drive, JawaLens MediaFire, versi lama JawaLens"
+  canonical="https://jawalens.github.io/download/"
+  bodyClass="service-details-page"
+  activePage="download"
+>
+  <!-- Page Title -->
+  <div class="page-title light-background">
+    <div class="container">
+      <h1 data-i18n="dl.page_title">Download JawaLens</h1>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li class="current" data-i18n="dl.page_title">Download JawaLens</li>
+        </ol>
+      </nav>
+    </div>
+  </div><!-- End Page Title -->
+
+  <!-- Download Sources Section -->
+  <section id="download-sources" class="service-details section">
+    <div class="container">
+      <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+        <div class="col-lg-8">
+          <span class="dl-eyebrow" data-i18n="dl.eyebrow">
+            <i class="bi bi-android2 me-1"></i> {latestRelease.version} • Update {latestRelease.updatedAt}
+          </span>
+          <h2 class="mt-3 mb-3 fw-bold" data-i18n="dl.heading">Unduh Versi Terbaru (V1.1.2)</h2>
+          <p class="text-muted mb-0" data-i18n="dl.subtitle">
+            Pilih salah satu tautan resmi di bawah ini untuk mengunduh APK JawaLens V1.1.2 (v1, v2, atau folder Google Drive).
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        {downloadSources.map((src, idx) => (
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay={String(100 + idx * 100)}>
+            <div class={`dl-source-card ${src.accentClass}`}>
+              <div class="dl-source-top">
+                <div class="dl-source-icon">
+                  <i class={`bi ${src.icon}`}></i>
+                </div>
+                <span class="dl-source-badge" data-i18n={src.badgeKey}>{src.badgeText}</span>
+              </div>
+              <h3 class="dl-source-title">{src.name}</h3>
+              <p class="dl-source-desc" data-i18n={src.descKey}>{src.descText}</p>
+              <a
+                href={src.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary w-100 rounded-pill py-2 fw-semibold dl-source-btn"
+                data-i18n={src.btnKey}
+              >
+                <i class="bi bi-download me-2"></i>{src.btnText}
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Older Versions Archive List -->
+      <div class="row justify-content-center mt-5" data-aos="fade-up" data-aos-delay="150">
+        <div class="col-lg-10">
+          <div class="dl-archive-card">
+            <div class="dl-archive-header">
+              <div>
+                <h2 class="h4 fw-bold mb-1" data-i18n="dl.older_title">
+                  <i class="bi bi-clock-history me-2"></i>Arsip Versi Sebelumnya
+                </h2>
+                <p class="mb-0 small opacity-75" data-i18n="dl.older_desc">
+                  Daftar rilis JawaLens versi terdahulu (V1.1.1 hingga Ver. 1.0.1) melalui GitHub, Google Drive, dan MediaFire.
+                </p>
+              </div>
+            </div>
+
+            <div class="dl-archive-list">
+              {olderVersions.map((item) => (
+                <div class="dl-archive-item">
+                  <div class="dl-archive-meta">
+                    <span class="dl-version-tag">{item.version}</span>
+                    <span class="dl-archive-note">Update at {item.date}</span>
+                  </div>
+                  <div class="dl-archive-links">
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="dl-archive-link-btn"
+                    >
+                      <i class={`bi ${item.icon} me-1`}></i>Download ({item.source})
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Helpful Links Strip -->
+      <div class="row justify-content-center mt-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="col-lg-10">
+          <div class="dl-info-banner">
+            <div class="row align-items-center g-3">
+              <div class="col-md-7">
+                <h2 class="h5 fw-bold mb-1" data-i18n="dl.help_title">Baru pertama kali menginstal APK JawaLens?</h2>
+                <p class="mb-0 small opacity-75" data-i18n="dl.help_desc">
+                  Ikuti panduan langkah demi langkah instalasi, cara mengunduh marker aksara Jawa, dan cek bukti keamanan aplikasi.
+                </p>
+              </div>
+              <div class="col-md-5 d-flex flex-wrap gap-2 justify-content-md-end">
+                <a href="/tutorial/" class="btn btn-outline-cultural btn-sm rounded-pill px-3 py-2" data-i18n="dl.help_tutorial">
+                  <i class="bi bi-book me-1"></i> Panduan Instalasi
+                </a>
+                <a href="/keamanan/" class="btn btn-outline-cultural btn-sm rounded-pill px-3 py-2" data-i18n="dl.help_security">
+                  <i class="bi bi-shield-check me-1"></i> Cek Keamanan
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

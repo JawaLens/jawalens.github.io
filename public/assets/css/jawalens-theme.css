@@ -808,3 +808,331 @@ button.mobile-nav-toggle {
   gap: 8px;
   margin-top: 14px;
 }
+
+/* Download Page Cards */
+.dl-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(125, 20, 24, 0.1);
+  color: var(--accent-color, #7d1418);
+}
+
+[data-theme="dark"] .dl-eyebrow {
+  background: rgba(212, 163, 115, 0.16);
+  color: #f3c892;
+}
+
+.dl-source-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px;
+  border-radius: 20px;
+  background: var(--surface-color, #ffffff);
+  border: 1px solid rgba(125, 20, 24, 0.12);
+  box-shadow: 0 10px 30px rgba(28, 20, 18, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dl-source-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(125, 20, 24, 0.12);
+}
+
+[data-theme="dark"] .dl-source-card {
+  background: #1f1b1a;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.dl-source-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.dl-source-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #ffffff;
+  background: var(--accent-color, #7d1418);
+}
+
+.dl-card-github .dl-source-icon {
+  background: #24292e;
+}
+
+.dl-card-gdrive .dl-source-icon {
+  background: #1a73e8;
+}
+
+.dl-card-mediafire .dl-source-icon {
+  background: #0070f3;
+}
+
+.dl-source-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(125, 20, 24, 0.08);
+  color: var(--accent-color, #7d1418);
+}
+
+[data-theme="dark"] .dl-source-badge {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3c892;
+}
+
+.dl-source-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.dl-source-desc {
+  font-size: 14px;
+  opacity: 0.82;
+  margin-bottom: 22px;
+  flex-grow: 1;
+}
+
+.dl-info-banner {
+  padding: 24px 28px;
+  border-radius: 18px;
+  background: var(--surface-color, #ffffff);
+  border: 1px solid rgba(125, 20, 24, 0.14);
+}
+
+[data-theme="dark"] .dl-info-banner {
+  background: #1f1b1a;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Download Page - Older Versions Archive */
+.dl-archive-card {
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--surface-color, #ffffff);
+  border: 1px solid rgba(125, 20, 24, 0.14);
+  box-shadow: 0 10px 30px rgba(28, 20, 18, 0.05);
+}
+
+[data-theme="dark"] .dl-archive-card {
+  background: #1f1b1a;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dl-archive-header {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(125, 20, 24, 0.1);
+}
+
+[data-theme="dark"] .dl-archive-header {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.dl-archive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dl-archive-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(125, 20, 24, 0.035);
+  border: 1px solid rgba(125, 20, 24, 0.08);
+}
+
+[data-theme="dark"] .dl-archive-item {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.dl-archive-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dl-version-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--accent-color, #7d1418);
+  color: #ffffff;
+}
+
+.dl-archive-note {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.dl-archive-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dl-archive-link-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--accent-color, #7d1418);
+  background: rgba(125, 20, 24, 0.08);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.dl-archive-link-btn:hover {
+  background: var(--accent-color, #7d1418);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .dl-archive-link-btn {
+  color: #f3c892;
+  background: rgba(212, 163, 115, 0.14);
+}
+
+[data-theme="dark"] .dl-archive-link-btn:hover {
+  background: #d4a373;
+  color: #1c1412;
+}
+
+/* Gallery Page */
+.gal-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.gal-filter-btn {
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 20, 24, 0.18);
+  background: var(--surface-color, #ffffff);
+  color: var(--default-color, #2d2522);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gal-filter-btn:hover,
+.gal-filter-btn.active {
+  background: var(--accent-color, #7d1418);
+  border-color: var(--accent-color, #7d1418);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .gal-filter-btn {
+  background: #1f1b1a;
+  color: #f4ece8;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="dark"] .gal-filter-btn.active,
+[data-theme="dark"] .gal-filter-btn:hover {
+  background: #d4a373;
+  border-color: #d4a373;
+  color: #1c1412;
+}
+
+.gal-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface-color, #ffffff);
+  border: 1px solid rgba(125, 20, 24, 0.12);
+  box-shadow: 0 10px 28px rgba(28, 20, 18, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(125, 20, 24, 0.12);
+}
+
+[data-theme="dark"] .gal-card {
+  background: #1f1b1a;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.gal-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #f5efeb;
+}
+
+[data-theme="dark"] .gal-thumb {
+  background: #151211;
+}
+
+.gal-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.gal-card:hover .gal-thumb img {
+  transform: scale(1.04);
+}
+
+.gal-zoom-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(20, 14, 12, 0.72);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.gal-body {
+  padding: 18px 20px;
+}
+
+.gal-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.gal-desc {
+  font-size: 13px;
+  opacity: 0.8;
+}
