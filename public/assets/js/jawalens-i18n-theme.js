@@ -940,6 +940,9 @@
     document.documentElement.lang = resolved;
     localStorage.setItem("jawalens_lang", resolved);
 
+    document.querySelectorAll("[data-text-id][data-text-en]").forEach(function (el) {
+      el.textContent = el.getAttribute(lang === "en" ? "data-text-en" : "data-text-id");
+    });
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       const key = el.getAttribute("data-i18n");
       if (dict[key] !== undefined) {
